@@ -381,13 +381,19 @@
   const esTimer = document.getElementById('es-timer');
   const esFill = document.getElementById('es-fill');
   const esClock = document.getElementById('es-clock');
+  const emzZoom = document.getElementById('eink-mobile-zoom');
+  const emzSc = document.getElementById('emz-shortcuts');
+  const emzTask = document.getElementById('emz-task');
+  const emzTimer = document.getElementById('emz-timer');
+  const emzFill = document.getElementById('emz-fill');
+  const emzClock = document.getElementById('emz-clock');
 
   function updateLocalClock() {
-    if (!esClock) return;
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
-    esClock.textContent = `${hh}:${mm} · Sync 12m`;
+    if (esClock) esClock.textContent = `${hh}:${mm} · Sync 12m`;
+    if (emzClock) emzClock.innerHTML = `${hh}:${mm}<br>Sync 12m`;
   }
   updateLocalClock();
 
@@ -397,17 +403,29 @@
     const d = einkData[key];
     if (!d || !esScreen) return;
     esScreen.classList.add('is-flash');
+    emzZoom?.classList.add('is-flash');
     setTimeout(() => {
       esSc.textContent = d.sc;
       esTask.textContent = d.task;
+      if (emzSc) emzSc.textContent = d.sc;
+      if (emzTask) emzTask.textContent = d.task;
       esScreen.classList.remove('is-flash');
+      emzZoom?.classList.remove('is-flash');
     }, 105);
   }
   document.querySelectorAll('#eink-tabs .bare-tab').forEach(b => b.addEventListener('click', () => setEinkApp(b.dataset.app)));
   document.getElementById('eink-next-btn')?.addEventListener('click', () => setEinkApp(einkOrder[(einkIdx + 1) % einkOrder.length]));
+  emzZoom?.addEventListener('click', () => setEinkApp(einkOrder[(einkIdx + 1) % einkOrder.length]));
+  emzZoom?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEinkApp(einkOrder[(einkIdx + 1) % einkOrder.length]); }
+  });
   document.getElementById('eink-play-btn')?.addEventListener('click', () => {
     pomoPaused = !pomoPaused;
-    if (esScreen) { esScreen.classList.add('is-flash'); setTimeout(() => esScreen.classList.remove('is-flash'), 90); }
+    if (esScreen) {
+      esScreen.classList.add('is-flash');
+      emzZoom?.classList.add('is-flash');
+      setTimeout(() => { esScreen.classList.remove('is-flash'); emzZoom?.classList.remove('is-flash'); }, 90);
+    }
   });
   setInterval(() => {
     updateLocalClock();
@@ -415,8 +433,11 @@
     pomoSec = pomoSec > 0 ? pomoSec - 1 : 25 * 60;
     const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
     const s = String(pomoSec % 60).padStart(2, '0');
+    const pct = `${(((25 * 60 - pomoSec) / (25 * 60)) * 55 + 38).toFixed(1)}%`;
     if (esTimer) esTimer.textContent = `${m}:${s}`;
-    if (esFill) esFill.style.width = `${(((25 * 60 - pomoSec) / (25 * 60)) * 55 + 38).toFixed(1)}%`;
+    if (esFill) esFill.style.width = pct;
+    if (emzTimer) emzTimer.textContent = `${m}:${s}`;
+    if (emzFill) emzFill.style.width = pct;
   }, 1000);
 
   /* ── 7 · AI Stream Console (Synced Physical Keys ↔ Live Interactive AI Workflow Dialog) ── */
@@ -1208,10 +1229,12 @@
   wireWaitlist('hero-waitlist-form', 'hero-email', 'hero-waitlist-note');
   wireWaitlist('bottom-waitlist-form', 'bottom-email', 'bottom-waitlist-note');
   /* ── 10 · Gallery Show More / Less Smooth Expand ── */
+  const scenesSec = document.getElementById('scenes');
   const sceneMoreBtn = document.getElementById('scene-more-btn');
   const sceneMoreWrap = document.getElementById('scene-more-wrap');
   sceneMoreBtn?.addEventListener('click', () => {
     const open = sceneMoreWrap.classList.toggle('is-open');
+    scenesSec?.classList.toggle('is-expanded', open);
     sceneMoreBtn.setAttribute('aria-expanded', String(open));
     sceneMoreBtn.setAttribute('aria-label', open ? 'Show fewer gallery photos' : 'Show more gallery photos');
     sceneMoreWrap.setAttribute('aria-hidden', String(!open));

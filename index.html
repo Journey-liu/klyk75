@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209g" />
+  <link rel="stylesheet" href="styles.css?v=20261209h" />
 </head>
 <body>
 
@@ -520,6 +520,23 @@
             </div>
             <button type="button" class="eink-hw-btn eink-next" id="eink-next-btn" title="Switch active app" aria-label="Next app preset"></button>
           </div>
+
+          <!-- Mobile-only magnified 3-zone live paper E-Ink readout so phones see all 3 zones clearly -->
+          <div class="eink-mobile-zoom" id="eink-mobile-zoom" role="button" tabindex="0" aria-label="Live magnified E-Ink display, tap to switch app">
+            <div class="emz-top">
+              <span class="emz-sc" id="emz-shortcuts">[PS] ⌘+J Layer · B Brush</span>
+            </div>
+            <div class="emz-bot">
+              <div class="emz-mid">
+                <div class="emz-task" id="emz-task">● Retouch Hero Shot</div>
+                <div class="es-bar-row">
+                  <div class="es-track"><i id="emz-fill"></i></div>
+                  <span class="mono emz-timer" id="emz-timer">24:59</span>
+                </div>
+              </div>
+              <div class="emz-right mono" id="emz-clock">--:--<br>Sync 12m</div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -710,7 +727,10 @@
 
           <!-- Interactive Open / Close Lid Stage -->
           <div class="wrist-anim-stage is-open" id="wrist-anim-stage" role="button" tabindex="0" aria-label="Toggle wrist rest lid open or closed">
-            <img class="wrist-tray-base" src="assets/cut/wrist-open.webp" alt="3-piece magnetic wrist rest storage tray" loading="lazy" />
+            <picture class="wrist-tray-pic">
+              <source media="(max-width: 768px)" srcset="assets/cut/wrist-open-main.webp" />
+              <img class="wrist-tray-base" src="assets/cut/wrist-open.webp" alt="3-piece magnetic wrist rest storage tray" loading="lazy" />
+            </picture>
             <img class="wrist-lid-cover" src="assets/cut/wrist-lid.webp" alt="Magnetic lift-off soft-touch lid" loading="lazy" />
           </div>
 
@@ -909,8 +929,8 @@
       <div class="faq-inner reveal">
         <h2 class="mod-h faq-title" data-split-words>FAQ</h2>
         <div class="faq-list" id="faq-list">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-q" aria-expanded="true">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Can every module work independently when detached?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
@@ -1009,6 +1029,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261209g"></script>
+  <script src="app.js?v=20261209h"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209c" />
+  <link rel="stylesheet" href="styles.css?v=20261209d" />
 </head>
 <body>
 
@@ -25,9 +25,9 @@
         <p class="hero-sub">Snap on an AI console, calculator, mixer or E-Ink bar. Detach any module and keep working wirelessly.</p>
       </div>
 
-      <!-- Flagship Interactive 7-Layer Floating Hero Cluster (KV_A2 Default + Preserved V1 Rollback via ?hero=v1) -->
+      <!-- Flagship 7-Layer Floating Hero (V3 Exact KV_A2 Async Float Default · ?hero=v2 / ?hero=v1 preserved) -->
       <div class="hero-kv-stage">
-        <div class="hero-cluster hero-v2" id="hero-cluster" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle spread view of KLYK 75 magnetic modules">
+        <div class="hero-cluster hero-v3" id="hero-cluster" aria-label="KLYK 75 modular wireless keyboard and six magnetic modules">
           <div class="hl-slot hl-eink" data-layer="eink">
             <div class="hl-bob">
               <img src="assets/hero_v2/eink.webp" alt="E-Ink focus bar with 20-degree wedge profile" fetchpriority="high" draggable="false" />
@@ -748,6 +748,7 @@
               <img class="fsw-layer fsw-body" src="assets/fido/sw_body.webp" alt="KLYK 1.1U sapphire fingerprint key" draggable="false" />
               <img class="fsw-layer fsw-knob" src="assets/fido/sw_knob.webp" alt="" draggable="false" />
             </button>
+            <span class="fido-click-hint mono" aria-hidden="true">Click</span>
           </div>
 
           <div class="mod-copy reveal">
@@ -853,100 +854,130 @@
       </div>
     </section>
 
-    <!-- 8 · EDITORIAL REAL-WORKFLOW SCENE COLLAGE (POST-WAITLIST) -->
+    <!-- 8 · EDITORIAL REAL-WORKFLOW SCENE GALLERY (3-PER-ROW × 2 ROWS + SMOOTH EXPAND MORE) -->
     <section class="scenes-sec" id="scenes">
       <div class="scenes-inner">
         <h2 class="scrub-headline center" data-scrub>Built for real desks.</h2>
 
-        <div class="scene-collage">
-          <figure class="scene-tile sc-span-7 reveal">
+        <div class="scene-grid">
+          <figure class="scene-tile reveal">
             <div class="scene-img-wrap"><img src="assets/scenes/01-eink-focus.webp" alt="KLYK 75 with E-Ink focus bar displaying Photoshop shortcuts and focus timer" loading="lazy" /></div>
           </figure>
-          <figure class="scene-tile sc-span-5 reveal" style="--delay:.06s">
+          <figure class="scene-tile reveal" style="--delay:.04s">
             <div class="scene-img-wrap"><img src="assets/scenes/02-codex-voice.webp" alt="Codex AI voice coding desk setup with magnetic AI Stream Console attached on the left" loading="lazy" /></div>
           </figure>
-          <figure class="scene-tile sc-span-5 reveal">
+          <figure class="scene-tile reveal" style="--delay:.08s">
             <div class="scene-img-wrap"><img src="assets/scenes/03-excel-calc.webp" alt="Detached wireless mechanical calculator sending financial totals directly into Excel" loading="lazy" /></div>
           </figure>
-          <figure class="scene-tile sc-span-7 reveal" style="--delay:.06s">
+          <figure class="scene-tile reveal">
             <div class="scene-img-wrap"><img src="assets/scenes/04-codex-desk.webp" alt="Full developer desk setup with AI Stream Console and E-Ink shortcut strip synced to Codex" loading="lazy" /></div>
           </figure>
-          <figure class="scene-tile sc-span-7 reveal">
+          <figure class="scene-tile reveal" style="--delay:.04s">
             <div class="scene-img-wrap"><img src="assets/scenes/05-premiere-audio.webp" alt="Premiere Pro timeline editing with physical metal faders on the Audio Deck" loading="lazy" /></div>
           </figure>
-          <figure class="scene-tile sc-span-5 reveal" style="--delay:.06s">
+          <figure class="scene-tile reveal" style="--delay:.08s">
             <div class="scene-img-wrap"><img src="assets/scenes/06-call-mute.webp" alt="One-tap hardware red MIC MUTE key during a video conference call" loading="lazy" /></div>
           </figure>
-          <figure class="scene-tile sc-span-5 reveal">
-            <div class="scene-img-wrap"><img src="assets/scenes/07-wrist-storage.webp" alt="Lifting the smoked magnetic wrist rest lid to access spare Mac keycaps, receiver and puller" loading="lazy" /></div>
-          </figure>
-          <figure class="scene-tile sc-span-7 reveal" style="--delay:.06s">
-            <div class="scene-img-wrap"><img src="assets/scenes/08-wireless-split.webp" alt="All KLYK 75 magnetic modules detached and arranged wirelessly across a dark desk" loading="lazy" /></div>
-          </figure>
+        </div>
+
+        <div class="scene-more-wrap" id="scene-more-wrap" aria-hidden="true">
+          <div class="scene-more-inner">
+            <div class="scene-grid scene-grid-more">
+              <figure class="scene-tile">
+                <div class="scene-img-wrap"><img src="assets/scenes/07-wrist-storage.webp" alt="Lifting the smoked magnetic wrist rest lid to access spare Mac keycaps, receiver and puller" loading="lazy" /></div>
+              </figure>
+              <figure class="scene-tile">
+                <div class="scene-img-wrap"><img src="assets/scenes/08-wireless-split.webp" alt="All KLYK 75 magnetic modules detached and arranged wirelessly across a dark desk" loading="lazy" /></div>
+              </figure>
+              <figure class="scene-tile">
+                <div class="scene-img-wrap"><img src="assets/scenes/09-full-system.webp" alt="Complete seven-piece KLYK 75 modular keyboard system snapped flush on dark slate" loading="lazy" /></div>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-more-ctrl">
+          <button type="button" class="scene-more-btn" id="scene-more-btn" aria-expanded="false" aria-controls="scene-more-wrap" aria-label="Show more gallery photos">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 9 · FAQ -->
+    <!-- 9 · FAQ (SMOOTH ANIMATED ACCORDION) -->
     <section class="faq-sec" id="faq">
       <div class="faq-inner reveal">
         <h2 class="mod-h faq-title" data-split-words>FAQ</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary class="faq-q">
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-q" aria-expanded="true">
               <span>Can every module work independently when detached?</span>
               <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-a">Yes. Each module carries its own battery and wireless radio—snap them flush for one compact board, or place any module freely anywhere on your desk.</p>
-          </details>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p class="faq-a">Yes. Each module carries its own battery and wireless radio—snap them flush for one compact board, or place any module freely anywhere on your desk.</p>
+            </div></div>
+          </div>
 
-          <details class="faq-item">
-            <summary class="faq-q">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>How does charging work across all modules?</span>
               <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-a">One USB-C cable plugged into the main keyboard charges every attached module at 5V through the three flush gold magnetic pins. The cable routes cleanly out the back through the E-Ink bar's underside channel.</p>
-          </details>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p class="faq-a">One USB-C cable plugged into the main keyboard charges every attached module at 5V through the three flush gold magnetic pins. The cable routes cleanly out the back through the E-Ink bar's underside channel.</p>
+            </div></div>
+          </div>
 
-          <details class="faq-item">
-            <summary class="faq-q">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Is KLYK 75 a mechanical keyboard?</span>
               <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-a">Yes. The 75% host is built on a CNC-machined 6063 aluminum chassis with gasket-mounted hot-swap MX sockets (3-pin &amp; 5-pin compatible) and quiet dye-sub PBT keycaps.</p>
-          </details>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p class="faq-a">Yes. The 75% host is built on a CNC-machined 6063 aluminum chassis with gasket-mounted hot-swap MX sockets (3-pin &amp; 5-pin compatible) and quiet dye-sub PBT keycaps.</p>
+            </div></div>
+          </div>
 
-          <details class="faq-item">
-            <summary class="faq-q">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Do all modules connect through a single wireless receiver?</span>
               <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-a">Yes. One 2.4G micro receiver links the keyboard and all magnetic modules simultaneously at &lt;2ms latency, with Bluetooth 5.3 built in for instant multi-device switching.</p>
-          </details>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p class="faq-a">Yes. One 2.4G micro receiver links the keyboard and all magnetic modules simultaneously at &lt;2ms latency, with Bluetooth 5.3 built in for instant multi-device switching.</p>
+            </div></div>
+          </div>
 
-          <details class="faq-item">
-            <summary class="faq-q">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Does the AI Stream Console require a subscription?</span>
               <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-a">No. Zero subscription and zero vendor lock-in. Map the six glass LCD keys and voice button directly to Claude, Cursor, Codex, ChatGPT, Ollama, Antigravity, ComfyUI, or any custom shortcut.</p>
-          </details>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p class="faq-a">No. Zero subscription and zero vendor lock-in. Map the six glass LCD keys and voice button directly to Claude, Cursor, Codex, ChatGPT, Ollama, Antigravity, ComfyUI, or any custom shortcut.</p>
+            </div></div>
+          </div>
 
-          <details class="faq-item">
-            <summary class="faq-q">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Does it support both macOS and Windows?</span>
               <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-a">Yes. Both layouts are supported natively, and spare Mac Cmd / Opt keycaps, the 2.4G dongle slot, and a keycap puller store inside the magnetic wrist rest.</p>
-          </details>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p class="faq-a">Yes. Both layouts are supported natively, and spare Mac Cmd / Opt keycaps, the 2.4G dongle slot, and a keycap puller store inside the magnetic wrist rest.</p>
+            </div></div>
+          </div>
 
-          <details class="faq-item">
-            <summary class="faq-q">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Can I use the 1.1U fingerprint key on my laptop?</span>
               <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-a">Yes. Lift it out of the keyboard's top-right magnetic bay and slide out the built-in USB-C plug for portable Windows Hello and FIDO2 passkey login on any laptop.</p>
-          </details>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p class="faq-a">Yes. Lift it out of the keyboard's top-right magnetic bay and slide out the built-in USB-C plug for portable Windows Hello and FIDO2 passkey login on any laptop.</p>
+            </div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -958,6 +989,6 @@
     <p class="foot-copy mono">Copyright © 2026 KLYK. All rights reserved.</p>
   </footer>
 
-  <script src="app.js?v=20261209c"></script>
+  <script src="app.js?v=20261209d"></script>
 </body>
 </html>

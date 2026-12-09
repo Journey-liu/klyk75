@@ -1,13 +1,19 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── 0 · Interactive 7-Layer Floating Hero Cluster (KV_A2 Default + Instant ?hero=v1 Rollback) ── */
+  /* ── 0 · 7-Layer Floating Hero Cluster (V3 Open Async Float Default · ?hero=v2 / ?hero=v1 preserved) ── */
   const heroCluster = document.getElementById('hero-cluster');
-  if (heroCluster && new URLSearchParams(window.location.search).get('hero') === 'v1') {
-    const v1Tpl = document.getElementById('hero-v1-tpl');
-    if (v1Tpl) {
-      heroCluster.classList.remove('hero-v2');
-      heroCluster.innerHTML = v1Tpl.innerHTML;
+  const heroMode = new URLSearchParams(window.location.search).get('hero') || 'v3';
+  if (heroCluster) {
+    if (heroMode === 'v1') {
+      const v1Tpl = document.getElementById('hero-v1-tpl');
+      if (v1Tpl) {
+        heroCluster.classList.remove('hero-v3', 'hero-v2');
+        heroCluster.innerHTML = v1Tpl.innerHTML;
+      }
+    } else if (heroMode === 'v2') {
+      heroCluster.classList.remove('hero-v3');
+      heroCluster.classList.add('hero-v2');
     }
   }
   const heroSpreadBtn = document.getElementById('hero-spread-btn');
@@ -21,10 +27,15 @@
     heroSpreadBtn?.setAttribute('aria-pressed', String(heroSpread));
     if (heroSpreadTxt) heroSpreadTxt.textContent = heroSpread ? 'Stack together' : 'Spread modules';
   }
-  heroCluster?.addEventListener('click', () => setHeroSpread(!heroSpread));
-  heroCluster?.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHeroSpread(!heroSpread); }
-  });
+  if (heroCluster && !heroCluster.classList.contains('hero-v3')) {
+    heroCluster.setAttribute('role', 'button');
+    heroCluster.setAttribute('tabindex', '0');
+    heroCluster.setAttribute('aria-pressed', 'false');
+    heroCluster.addEventListener('click', () => setHeroSpread(!heroSpread));
+    heroCluster.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHeroSpread(!heroSpread); }
+    });
+  }
   heroSpreadBtn?.addEventListener('click', () => setHeroSpread(!heroSpread));
 
   /* ── 1 · Split-Word Blur-Rise Reveal ── */
@@ -1155,4 +1166,23 @@
   }
   wireWaitlist('hero-waitlist-form', 'hero-email', 'hero-waitlist-note');
   wireWaitlist('bottom-waitlist-form', 'bottom-email', 'bottom-waitlist-note');
+  /* ── 10 · Gallery Show More / Less Smooth Expand ── */
+  const sceneMoreBtn = document.getElementById('scene-more-btn');
+  const sceneMoreWrap = document.getElementById('scene-more-wrap');
+  sceneMoreBtn?.addEventListener('click', () => {
+    const open = sceneMoreWrap.classList.toggle('is-open');
+    sceneMoreBtn.setAttribute('aria-expanded', String(open));
+    sceneMoreBtn.setAttribute('aria-label', open ? 'Show fewer gallery photos' : 'Show more gallery photos');
+    sceneMoreWrap.setAttribute('aria-hidden', String(!open));
+  });
+
+  /* ── 11 · Smooth Animated FAQ Accordion ── */
+  document.querySelectorAll('#faq-list .faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
 })();

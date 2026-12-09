@@ -2250,13 +2250,18 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 15px;
   border-radius: 999px;
   background: rgba(74, 222, 128, 0.1);
   border: 1px solid rgba(74, 222, 128, 0.28);
   font-size: 19px;
+  font-weight: 500;
+  white-space: nowrap;
   color: #bbf7d0;
   margin-bottom: 18px;
+}
+@media (max-width: 520px) {
+  .survey-dialog { padding: 50px 22px 28px; }
 }
 .survey-badge svg { width: 18px; height: 18px; flex-shrink: 0; }
 .survey-title {

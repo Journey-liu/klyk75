@@ -1418,7 +1418,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .calc-key-cap {
   position: absolute;
   inset: 0;
-  background-image: url("assets/cut/u-calc.webp");
+  background-image: url("assets/cut/u-calc.webp?v=amber");
   background-repeat: no-repeat;
   border-radius: 6px;
   transition: transform 0.09s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.09s;

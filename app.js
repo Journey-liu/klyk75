@@ -1240,6 +1240,98 @@
     sceneMoreWrap.setAttribute('aria-hidden', String(!open));
   });
 
+  /* ── 10B · Swipeable Tech Specs Module Deck (Touch Swipe + Mouse Drag + Tab & Dot Sync) ── */
+  const specsTabsWrap = document.getElementById('specs-tabs');
+  const specsTrack = document.getElementById('specs-track');
+  const specTabs = [...document.querySelectorAll('#specs-tabs .spec-tab')];
+  const specDots = [...document.querySelectorAll('#specs-dots i')];
+  if (specsTrack && specTabs.length) {
+    let specActive = 0;
+    let specLockUntil = 0;
+    const getSpecStep = () => {
+      const c0 = specsTrack.children[0], c1 = specsTrack.children[1];
+      return (c0 && c1) ? (c1.offsetLeft - c0.offsetLeft) : (specsTrack.clientWidth || 1);
+    };
+    function setSpecActive(idx, scrollTab = true) {
+      specActive = Math.max(0, Math.min(specTabs.length - 1, idx));
+      specTabs.forEach((t, i) => {
+        const on = i === specActive;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', String(on));
+        if (on && scrollTab && specsTabsWrap) {
+          const targetLeft = t.offsetLeft - (specsTabsWrap.clientWidth - t.offsetWidth) / 2;
+          specsTabsWrap.scrollLeft = Math.max(0, targetLeft);
+        }
+      });
+      specDots.forEach((d, i) => d.classList.toggle('is-on', i === specActive));
+    }
+    let specRaf = 0;
+    function goToSpec(idx) {
+      const clamped = Math.max(0, Math.min(specTabs.length - 1, idx));
+      const targetX = clamped * getSpecStep();
+      cancelAnimationFrame(specRaf);
+      specLockUntil = Date.now() + 450;
+      setSpecActive(clamped, true);
+      if (reduced || document.hidden) {
+        specsTrack.scrollLeft = targetX;
+        return;
+      }
+      const startX = specsTrack.scrollLeft;
+      const delta = targetX - startX;
+      if (Math.abs(delta) < 1) { specsTrack.scrollLeft = targetX; return; }
+      const t0 = performance.now();
+      const dur = 320;
+      specsTrack.style.scrollSnapType = 'none';
+      function stepAnim(now) {
+        const u = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - u, 3);
+        specsTrack.scrollLeft = startX + delta * ease;
+        if (u < 1) {
+          specRaf = requestAnimationFrame(stepAnim);
+        } else {
+          specsTrack.scrollLeft = targetX;
+          specsTrack.style.scrollSnapType = '';
+        }
+      }
+      specRaf = requestAnimationFrame(stepAnim);
+    }
+    specTabs.forEach((tab, i) => tab.addEventListener('click', () => goToSpec(i)));
+    specDots.forEach((dot, i) => dot.addEventListener('click', () => goToSpec(i)));
+
+    let specScrollT = null;
+    specsTrack.addEventListener('scroll', () => {
+      if (Date.now() < specLockUntil) return;
+      clearTimeout(specScrollT);
+      specScrollT = setTimeout(() => {
+        const idx = Math.round(specsTrack.scrollLeft / getSpecStep());
+        if (idx !== specActive) setSpecActive(idx, true);
+      }, 60);
+    }, { passive: true });
+
+    // Smooth mouse click-and-drag swipe on desktop
+    let sDrag = false, sStartX = 0, sStartLeft = 0;
+    specsTrack.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;
+      sDrag = true;
+      sStartX = e.clientX;
+      sStartLeft = specsTrack.scrollLeft;
+      specsTrack.classList.add('is-drag');
+      specsTrack.setPointerCapture(e.pointerId);
+    });
+    specsTrack.addEventListener('pointermove', e => {
+      if (!sDrag) return;
+      specsTrack.scrollLeft = sStartLeft - (e.clientX - sStartX);
+    });
+    const endSpecDrag = () => {
+      if (!sDrag) return;
+      sDrag = false;
+      specsTrack.classList.remove('is-drag');
+      goToSpec(Math.round(specsTrack.scrollLeft / getSpecStep()));
+    };
+    specsTrack.addEventListener('pointerup', endSpecDrag);
+    specsTrack.addEventListener('pointercancel', endSpecDrag);
+  }
+
   /* ── 11 · Smooth Animated FAQ Accordion ── */
   document.querySelectorAll('#faq-list .faq-q').forEach(btn => {
     btn.addEventListener('click', () => {

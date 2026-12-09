@@ -166,7 +166,7 @@
   const magReplayBtn = document.getElementById('mag-replay-btn');
 
   if (magCamera && magRig && magSide) {
-    const CYCLE_MS = 6200;
+    const CYCLE_MS = 4500;
     const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
     let magStart = performance.now();
@@ -175,7 +175,7 @@
     const magObs = new IntersectionObserver(entries => {
       magInView = entries[0].isIntersecting;
       if (magInView) magStart = performance.now();
-    }, { threshold: 0.2 });
+    }, { threshold: 0.15 });
     if (magBlock) magObs.observe(magBlock);
 
     magReplayBtn?.addEventListener('click', () => {
@@ -184,42 +184,42 @@
 
     function renderMagSnap(now) {
       if (magInView || reduced) {
-        const elapsed = reduced ? 4600 : (now - magStart) % CYCLE_MS;
+        const elapsed = reduced ? 3200 : (now - magStart) % CYCLE_MS;
         let gapPct = 52;
         let zoomProg = 1;
         let beamAlpha = 0;
         let beamScaleY = 0.2;
         let locked = false;
 
-        if (elapsed < 1150) {
+        if (elapsed < 160) {
           gapPct = 52;
           zoomProg = 1;
-        } else if (elapsed < 2350) {
-          const t = easeInOut((elapsed - 1150) / 1200);
+        } else if (elapsed < 1160) {
+          const t = easeInOut((elapsed - 160) / 1000);
           gapPct = 52 - (52 - 14) * t;
           zoomProg = 1;
-        } else if (elapsed < 2520) {
-          const t = (elapsed - 2350) / 170;
+        } else if (elapsed < 1320) {
+          const t = (elapsed - 1160) / 160;
           gapPct = 14 * (1 - t * t * t);
           zoomProg = 1;
-        } else if (elapsed < 2920) {
-          const t = (elapsed - 2520) / 400;
+        } else if (elapsed < 1720) {
+          const t = (elapsed - 1320) / 400;
           gapPct = t < 0.2 ? Math.sin((t / 0.2) * Math.PI) * 1.1 : 0;
           zoomProg = 1;
           locked = true;
           beamAlpha = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
           beamScaleY = Math.min(1, 0.25 + t * 2.2);
-        } else if (elapsed < 4250) {
-          const t = easeOutCubic((elapsed - 2920) / 1330);
+        } else if (elapsed < 2850) {
+          const t = easeOutCubic((elapsed - 1720) / 1130);
           gapPct = 0;
           zoomProg = 1 - t;
           locked = true;
-        } else if (elapsed < 5800) {
+        } else if (elapsed < 4100) {
           gapPct = 0;
           zoomProg = 0;
           locked = true;
         } else {
-          const t = easeInOut((elapsed - 5800) / 400);
+          const t = easeInOut((elapsed - 4100) / 400);
           gapPct = 52 * t;
           zoomProg = t;
         }

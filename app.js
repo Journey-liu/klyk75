@@ -408,22 +408,126 @@
     if (esFill) esFill.style.width = `${(((25 * 60 - pomoSec) / (25 * 60)) * 55 + 38).toFixed(1)}%`;
   }, 1000);
 
-  /* ── 7 · AI Stream Console (Authentic Universal 6 Keys Tactile Feedback) ── */
-  const aiTxt = document.getElementById('ai-action-txt');
-  const aiHits = [...document.querySelectorAll('#hw-ai-live .ai-key-hit')];
-  aiHits.forEach(btn => {
-    btn.addEventListener('click', () => {
-      aiHits.forEach(b => b.classList.remove('is-hit'));
-      btn.classList.add('is-hit');
-      if (aiTxt) aiTxt.textContent = btn.dataset.act;
-      setTimeout(() => btn.classList.remove('is-hit'), 550);
+  /* ── 7 · AI Stream Console (Synced Physical Keys ↔ Live Interactive AI Workflow Dialog) ── */
+  const aiHardware = document.getElementById('hw-ai-live');
+  const aiDemoBox = document.getElementById('ai-demo-box');
+  const aiDemoKey = document.getElementById('ai-demo-key');
+  const aiDemoApp = document.getElementById('ai-demo-app');
+  const aiDemoIn  = document.getElementById('ai-demo-in');
+  const aiDemoOut = document.getElementById('ai-demo-out');
+  const aiKeyBtns = [...document.querySelectorAll('#hw-ai-live [data-ai-key]')];
+
+  const aiScenarios = [
+    {
+      key: 'voice',
+      label: 'AI Voice',
+      app: 'Claude',
+      voice: true,
+      input: '"Refactor auth middleware and add retry logic"',
+      output: 'Updated auth.ts with exponential backoff · 3 tests passing.',
+    },
+    {
+      key: 'code',
+      label: '</> Code',
+      app: 'Cursor',
+      input: 'Selected 42 lines in syncClient.ts',
+      output: 'Converted callbacks to typed async/await with error guards.',
+    },
+    {
+      key: 'rewrite',
+      label: '✦ Rewrite',
+      app: 'ChatGPT',
+      input: '"Just checking in to see if launch assets are done…"',
+      output: '"Are Friday\'s Kickstarter launch assets ready to ship?"',
+    },
+    {
+      key: 'translate',
+      label: 'A↔文 Translate',
+      app: 'Claude',
+      input: '"Snap modules on to share power wirelessly."',
+      output: '"磁吸拼接即享一线共享供电，拆分后无线照常工作。"',
+    },
+    {
+      key: 'summary',
+      label: '☰ Summary',
+      app: 'Ollama',
+      input: 'Design review notes · 1,240 words',
+      output: '• 6 magnetic modules locked  • One 2.4G dongle  • Batch 01 ready',
+    },
+    {
+      key: 'accept',
+      label: '✓ Accept',
+      app: 'Antigravity',
+      input: 'Pending diff · +18 / -6 lines in checkout.tsx',
+      output: 'Applied cleanly to workspace and saved.',
+    },
+    {
+      key: 'terminal',
+      label: '>_ Terminal',
+      app: 'Cursor',
+      input: '$ npm test -- --run',
+      output: '14 passed (0.4s) · Zero errors.',
+    },
+  ];
+
+  if (aiDemoBox && aiDemoKey && aiDemoOut && aiKeyBtns.length) {
+    let aiIdx = 0;
+    let aiTypeTimer = null;
+    let aiAutoTimer = null;
+    let aiInView = false;
+
+    function playAiScenario(index, isManual = false) {
+      aiIdx = (index + aiScenarios.length) % aiScenarios.length;
+      const sc = aiScenarios[aiIdx];
+      clearInterval(aiTypeTimer);
+      clearTimeout(aiAutoTimer);
+
+      // Highlight & physically depress matching button on the left hardware photo
+      aiKeyBtns.forEach(b => b.classList.toggle('is-hit', b.dataset.aiKey === sc.key));
+      aiDemoBox.classList.toggle('is-voice', Boolean(sc.voice));
+      aiDemoKey.textContent = sc.label;
+      if (aiDemoApp) aiDemoApp.textContent = sc.app;
+      if (aiDemoIn) aiDemoIn.textContent = sc.input;
+
+      if (reduced) {
+        aiDemoOut.textContent = sc.output;
+      } else {
+        aiDemoOut.textContent = '';
+        let pos = 0;
+        const chars = [...sc.output];
+        aiTypeTimer = setInterval(() => {
+          pos += 2;
+          aiDemoOut.textContent = chars.slice(0, pos).join('');
+          if (pos >= chars.length) {
+            clearInterval(aiTypeTimer);
+            aiTypeTimer = null;
+          }
+        }, 20);
+      }
+
+      if (aiInView) {
+        aiAutoTimer = setTimeout(() => playAiScenario(aiIdx + 1, false), isManual ? 7500 : 3800);
+      }
+    }
+
+    aiKeyBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const found = aiScenarios.findIndex(s => s.key === btn.dataset.aiKey);
+        if (found >= 0) playAiScenario(found, true);
+      });
     });
-  });
-  document.getElementById('ai-voice-btn')?.addEventListener('click', () => {
-    if (!aiTxt) return;
-    aiTxt.textContent = 'Listening · "Summarize these design notes…"';
-    setTimeout(() => { aiTxt.textContent = 'Sent to active AI · Tap any glass key'; }, 2400);
-  });
+    aiDemoBox.addEventListener('click', () => playAiScenario(aiIdx + 1, true));
+
+    // Start live auto-demo when Module 03 scrolls into view
+    playAiScenario(0, false);
+    new IntersectionObserver(entries => {
+      aiInView = entries[0].isIntersecting;
+      clearTimeout(aiAutoTimer);
+      if (aiInView) {
+        aiAutoTimer = setTimeout(() => playAiScenario(aiIdx + 1, false), 3200);
+      }
+    }, { threshold: 0.2 }).observe(aiHardware || aiDemoBox);
+  }
 
   /* ── 8 · Calculator (True SVG 7-Segment LCD + Real Physical Key Press-Down + Live Chat Quote SEND!) ── */
   const segSvg = document.getElementById('calc-seg-svg');

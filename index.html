@@ -529,14 +529,14 @@
         <div class="mod-split">
           <div class="hw-ai-live reveal" id="hw-ai-live">
             <img src="assets/cut/u-ai.webp" alt="AI Stream Console front view" loading="lazy" />
-            <button type="button" class="ai-hw-trigger" id="ai-voice-btn" title="Hold / Tap orange AI voice key" aria-label="Trigger AI voice"></button>
+            <button type="button" class="ai-hw-trigger" id="ai-voice-btn" data-ai-key="voice" title="Tap orange AI voice key" aria-label="Trigger AI voice"></button>
             <!-- Real Tactile Clickable Hotspots over the 6 Glass LCD Keys (Fixed Authentic Spec Legends) -->
-            <button type="button" class="ai-key-hit k1" data-act="Code · Refactor selection"><span></span></button>
-            <button type="button" class="ai-key-hit k2" data-act="Rewrite · Tighten prose"><span></span></button>
-            <button type="button" class="ai-key-hit k3" data-act="Translate · EN ↔ 中文"><span></span></button>
-            <button type="button" class="ai-key-hit k4" data-act="Summary · Key bullets"><span></span></button>
-            <button type="button" class="ai-key-hit k5" data-act="Accept · Apply diff"><span></span></button>
-            <button type="button" class="ai-key-hit k6" data-act="Terminal · Run last command"><span></span></button>
+            <button type="button" class="ai-key-hit k1" data-ai-key="code" aria-label="Code key"><span></span></button>
+            <button type="button" class="ai-key-hit k2" data-ai-key="rewrite" aria-label="Rewrite key"><span></span></button>
+            <button type="button" class="ai-key-hit k3" data-ai-key="translate" aria-label="Translate key"><span></span></button>
+            <button type="button" class="ai-key-hit k4" data-ai-key="summary" aria-label="Summary key"><span></span></button>
+            <button type="button" class="ai-key-hit k5" data-ai-key="accept" aria-label="Accept key"><span></span></button>
+            <button type="button" class="ai-key-hit k6" data-ai-key="terminal" aria-label="Terminal key"><span></span></button>
           </div>
 
           <div class="mod-copy reveal">
@@ -568,6 +568,19 @@
               <div class="compat-app">
                 <span class="tab-ic ic-comfyui"><img src="assets/logos/comfyui.svg" alt="" draggable="false" /></span>
                 <span>ComfyUI</span>
+              </div>
+            </div>
+
+            <!-- Live Interactive AI Workflow Dialog synced with the physical keys on the left -->
+            <div class="ai-demo-box" id="ai-demo-box" role="region" aria-live="polite" aria-label="Interactive AI key demonstration">
+              <div class="ai-demo-bar">
+                <span class="ai-demo-key mono" id="ai-demo-key">AI Voice</span>
+                <span class="ai-demo-wave" id="ai-demo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="ai-demo-app mono" id="ai-demo-app">Claude</span>
+              </div>
+              <div class="ai-demo-body">
+                <p class="ai-demo-in" id="ai-demo-in"></p>
+                <p class="ai-demo-out"><span id="ai-demo-out"></span><i class="ai-demo-caret" aria-hidden="true"></i></p>
               </div>
             </div>
           </div>
@@ -792,10 +805,18 @@
         <!-- Verified Zero-Defect Studio Macros: 3 Flush Gold Side Pins + 3 LEDs Above Up-Arrow & Hidden Single-Cable Tunnel -->
         <div class="pins-macro-pair">
           <figure class="pins-macro-card">
-            <img src="assets/macro/pins-leds.webp" alt="KLYK 75 flat CNC aluminum side wall with three flush gold pins and three pinhole LEDs above Up arrow" loading="lazy" />
+            <img src="assets/macro/pins-leds.webp" alt="Macro close-up of two KLYK 75 magnetic modules with electric charging current bridging three flush gold pins" loading="lazy" />
           </figure>
-          <figure class="pins-macro-card">
-            <img src="assets/macro/eink-tunnel.webp" alt="Flat 20-degree E-Ink rear showing hidden bottom single-cable tunnel with zero exposed USB plug" loading="lazy" />
+          <figure class="pins-macro-card pins-charge-card">
+            <img src="assets/macro/eink-tunnel.webp" alt="Bottom view of KLYK 75 keyboard, E-Ink bar and AI Console connected with one USB-C cable routed through the center channel charging all modules" loading="lazy" />
+            <span class="pins-charge-badge pcb-eink" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M9.2 1.5L3.5 9h4.3l-1 5.5L12.5 7H8.2l1-5.5z" fill="#7FD0FF"/></svg>
+              <span>Charging</span>
+            </span>
+            <span class="pins-charge-badge pcb-side" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M9.2 1.5L3.5 9h4.3l-1 5.5L12.5 7H8.2l1-5.5z" fill="#7FD0FF"/></svg>
+              <span>Charging</span>
+            </span>
           </figure>
         </div>
 

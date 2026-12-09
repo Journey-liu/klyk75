@@ -1150,18 +1150,59 @@
     requestAnimationFrame(renderTopDown);
   }
 
-  /* ── 12 · Waitlist Forms ── */
+  /* ── 12 · Waitlist Forms (Strict Email Validation + Post-Signup Survey Popup Modal) ── */
+  const SURVEY_URL = 'https://forms.gle/YOUR_SURVEY_LINK'; // Replace with your final survey URL
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  const surveyModal = document.getElementById('survey-modal');
+  const surveyCta = document.getElementById('survey-cta');
+  if (surveyCta && SURVEY_URL) surveyCta.href = SURVEY_URL;
+
+  function openSurveyModal() {
+    if (!surveyModal) return;
+    surveyModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => surveyModal.classList.add('is-open'));
+  }
+  function closeSurveyModal() {
+    if (!surveyModal || surveyModal.hidden) return;
+    surveyModal.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(() => { if (!surveyModal.classList.contains('is-open')) surveyModal.hidden = true; }, 280);
+  }
+  surveyModal?.querySelectorAll('[data-close-survey]').forEach(el => el.addEventListener('click', closeSurveyModal));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && surveyModal && !surveyModal.hidden) closeSurveyModal();
+  });
+
   function wireWaitlist(formId, inputId, noteId) {
     const form = document.getElementById(formId);
     const input = document.getElementById(inputId);
     const note = document.getElementById(noteId);
+    input?.addEventListener('input', () => {
+      form?.classList.remove('is-invalid', 'is-shake');
+      if (note) { note.hidden = true; note.textContent = ''; note.classList.remove('is-err'); }
+    });
     form?.addEventListener('submit', e => {
       e.preventDefault();
-      const mail = input?.value.trim();
-      if (!mail) return;
+      const mail = (input?.value || '').trim();
+      if (!EMAIL_RE.test(mail)) {
+        form.classList.add('is-invalid');
+        form.classList.remove('is-shake');
+        void form.offsetWidth;
+        form.classList.add('is-shake');
+        if (note) {
+          note.textContent = 'Please enter a valid email address.';
+          note.classList.add('is-err');
+          note.hidden = false;
+        }
+        input?.focus();
+        return;
+      }
+      form.classList.remove('is-invalid', 'is-shake');
+      if (note) { note.hidden = true; note.textContent = ''; note.classList.remove('is-err'); }
       try { localStorage.setItem('klyk75_waitlist_email', mail); } catch (_) {}
-      if (note) { note.hidden = false; note.textContent = `✓ Reserved for ${mail} · Batch 01`; note.classList.add('is-done'); }
       input.value = '';
+      openSurveyModal();
     });
   }
   wireWaitlist('hero-waitlist-form', 'hero-email', 'hero-waitlist-note');

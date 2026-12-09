@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209d" />
+  <link rel="stylesheet" href="styles.css?v=20261209f" />
 </head>
 <body>
 
@@ -136,7 +136,7 @@
           <span>Launch soon on</span>
           <img class="ks-logo" src="assets/logos/kickstarter.svg" alt="Kickstarter" draggable="false" />
         </p>
-        <form class="inline-waitlist" id="hero-waitlist-form">
+        <form class="inline-waitlist" id="hero-waitlist-form" novalidate>
           <input type="email" id="hero-email" required placeholder="Enter your email" aria-label="Email address" />
           <button type="submit" class="btn-solid">Sign Up</button>
         </form>
@@ -846,7 +846,7 @@
           <span>Launch soon on</span>
           <img class="ks-logo" src="assets/logos/kickstarter.svg" alt="Kickstarter" draggable="false" />
         </p>
-        <form class="inline-waitlist" id="bottom-waitlist-form">
+        <form class="inline-waitlist" id="bottom-waitlist-form" novalidate>
           <input type="email" id="bottom-email" required placeholder="Enter your email" aria-label="Email address" />
           <button type="submit" class="btn-solid">Sign Up</button>
         </form>
@@ -989,6 +989,26 @@
     <p class="foot-copy mono">Copyright © 2026 KLYK. All rights reserved.</p>
   </footer>
 
-  <script src="app.js?v=20261209e"></script>
+  <!-- Post-Signup Survey Invitation Popup Modal -->
+  <div class="survey-modal" id="survey-modal" role="dialog" aria-modal="true" aria-labelledby="survey-modal-title" hidden>
+    <div class="survey-backdrop" data-close-survey></div>
+    <div class="survey-dialog">
+      <button type="button" class="survey-close" data-close-survey aria-label="Close popup">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="survey-badge mono">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>You're on the list</span>
+      </div>
+      <h3 class="survey-title" id="survey-modal-title">Help shape KLYK 75.</h3>
+      <p class="survey-desc">Take our 1-minute survey to tell us which modules you want most.</p>
+      <div class="survey-actions">
+        <a class="btn-solid survey-cta" id="survey-cta" href="#survey-link" target="_blank" rel="noopener noreferrer">Take the Survey →</a>
+        <button type="button" class="survey-later" data-close-survey>Maybe later</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261209f"></script>
 </body>
 </html>

@@ -1600,12 +1600,12 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   object-fit: fill;
   border-radius: 4px;
   transform: translateY(0) scale(1);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s var(--ease);
+  filter: none;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .wrist-anim-stage.is-open .wrist-lid-cover {
   transform: translateY(-108%) scale(1.015);
-  filter: drop-shadow(0 34px 36px rgba(0, 0, 0, 0.9));
+  filter: none;
 }
 .wrist-ctrl-row { margin-bottom: 32px; }
 
@@ -2423,11 +2423,12 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   }
   .mod-desc {
     margin: 0 auto 14px;
-    max-width: 36ch;
+    width: 100%;
+    max-width: 100%;
     font-size: 14px;
     line-height: 1.5;
     text-align: center;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
   .btn-action, .btn-outline {
     padding: 8px 15px;
@@ -2489,8 +2490,8 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   .detail-carousel { margin-top: 18px; }
   .dc-track { gap: 12px; padding: 4px 16px 10px; scroll-padding-left: 16px; }
   .dc-card { flex: 0 0 74vw; max-width: 285px; }
-  .dc-title { margin: 12px 0 4px; font-size: 15.5px; text-align: center; }
-  .dc-desc { font-size: 13.5px; line-height: 1.45; text-align: center; text-wrap: balance; }
+  .dc-title { margin: 12px 0 4px; font-size: 15.5px; text-align: left; }
+  .dc-desc { font-size: 13.5px; line-height: 1.45; text-align: left; text-wrap: pretty; }
 
   /* 6 · MODULES (Compact Spacing + Strict Title > Copy > Image > Interactive Order) */
   .mod-band { padding: 38px 16px; }
@@ -2511,7 +2512,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   .hw-ai-live, .hw-calc-live, .mod-band.is-flip .hw-calc-live, .hw-audio-live, .fido-switch-col { order: 3; }
 
   /* 01 · Host Keyboard + 3+2 Centered Spec Icons */
-  .host-float { width: 100%; margin: 2px 0 18px; }
+  .host-float { order: 3; width: 100%; margin: 2px 0 18px; }
   .icon-feature-row {
     padding-top: 16px;
     gap: 14px 10px;

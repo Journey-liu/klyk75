@@ -2326,9 +2326,9 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   .hero-eyebrow { margin-bottom: 8px; }
   .hero-brand-logo { height: 22px; }
   .hero-title {
-    font-size: clamp(24px, 6.8vw, 30px);
-    line-height: 1.1;
-    letter-spacing: -0.028em;
+    font-size: clamp(28px, 8.6vw, 38px);
+    line-height: 1.07;
+    letter-spacing: -0.032em;
     text-wrap: balance;
   }
   .hero-sub {

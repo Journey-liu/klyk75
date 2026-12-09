@@ -25,9 +25,60 @@
         <p class="hero-sub">Snap on an AI console, calculator, mixer or E-Ink bar. Detach any module and keep working wirelessly.</p>
       </div>
 
-      <!-- Flagship Interactive 7-Layer Floating Hero Cluster (Async Float + Click-to-Spread + Dynamic Overlap Lighting) -->
+      <!-- Flagship Interactive 7-Layer Floating Hero Cluster (KV_A2 Default + Preserved V1 Rollback via ?hero=v1) -->
       <div class="hero-kv-stage">
-        <div class="hero-cluster" id="hero-cluster" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle spread view of KLYK 75 magnetic modules">
+        <div class="hero-cluster hero-v2" id="hero-cluster" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle spread view of KLYK 75 magnetic modules">
+          <div class="hl-slot hl-eink" data-layer="eink">
+            <div class="hl-bob">
+              <img src="assets/hero_v2/eink.webp" alt="E-Ink focus bar with 20-degree wedge profile" fetchpriority="high" draggable="false" />
+              <span class="hl-occ" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="hl-slot hl-calc" data-layer="calc">
+            <div class="hl-bob">
+              <img src="assets/hero_v2/calc.webp" alt="Wireless mechanical calculator module with 5-degree wedge profile" fetchpriority="high" draggable="false" />
+              <span class="hl-occ" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="hl-slot hl-ai" data-layer="ai">
+            <div class="hl-bob">
+              <img src="assets/hero_v2/ai.webp" alt="AI Stream Console module with knurled dial and 5-degree wedge profile" fetchpriority="high" draggable="false" />
+              <span class="hl-occ" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="hl-slot hl-wrist" data-layer="wrist">
+            <div class="hl-bob">
+              <img src="assets/hero_v2/wrist.webp" alt="Smoked magnetic main wrist rest" fetchpriority="high" draggable="false" />
+              <span class="hl-occ" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="hl-slot hl-host" data-layer="host">
+            <div class="hl-bob">
+              <img src="assets/hero_v2/host.webp" alt="KLYK 75 wireless CNC aluminum 75% keyboard host" fetchpriority="high" draggable="false" />
+              <span class="hl-occ" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="hl-slot hl-wrist-side" data-layer="wrist-side">
+            <div class="hl-bob">
+              <img src="assets/hero_v2/wrist-side.webp" alt="Magnetic modular side wrist rest" fetchpriority="high" draggable="false" />
+              <span class="hl-occ" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="hl-slot hl-audio" data-layer="audio">
+            <div class="hl-bob">
+              <img src="assets/hero_v2/audio.webp" alt="Audio Deck mixer module with rectangular metal faders and 5-degree wedge profile" fetchpriority="high" draggable="false" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Preserved V1 Hero Cluster for instant side-by-side comparison (?hero=v1) or one-step rollback -->
+        <template id="hero-v1-tpl">
           <div class="hl-slot hl-eink" data-layer="eink">
             <div class="hl-bob">
               <img src="assets/hero/eink.webp" alt="E-Ink focus bar with 20-degree wedge profile" fetchpriority="high" draggable="false" />
@@ -75,7 +126,7 @@
               <img src="assets/hero/fido.webp" alt="1.1U sapphire fingerprint key with light-blue fingerprint glyph" fetchpriority="high" draggable="false" />
             </div>
           </div>
-        </div>
+        </template>
 
       </div>
 

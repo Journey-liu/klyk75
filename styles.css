@@ -310,6 +310,125 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   filter: brightness(1.08) drop-shadow(-6px 26px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 18px rgba(127, 208, 255, 0.32));
 }
 
+/* ── HERO V2 (Unified Finalized KV_A2 7-Piece Floating Cluster · Exact Canonical Proportions) ── */
+.hero-cluster.hero-v2 .hl-eink {
+  left: 23.5%; top: 11.5%; width: 48.61%; z-index: 1;
+  --sx: -3.5cqw; --sy: -10.5cqh; --ss: 0.85;
+  --dur: 6.7s; --del: -2.3s; --amp: -5px;
+}
+.hero-cluster.hero-v2 .hl-eink .hl-bob {
+  filter: brightness(0.86) contrast(1.03) drop-shadow(0 18px 22px rgba(0, 0, 0, 0.88));
+}
+.hero-cluster.hero-v2.is-spread .hl-eink .hl-bob {
+  filter: brightness(0.95) contrast(1.02) drop-shadow(0 20px 28px rgba(0, 0, 0, 0.52));
+}
+.hero-cluster.hero-v2 .hl-eink .hl-occ {
+  -webkit-mask-image: url("assets/hero_v2/eink.webp");
+  mask-image: url("assets/hero_v2/eink.webp");
+  background: linear-gradient(184deg, transparent 48%, rgba(0, 0, 0, 0.64) 98%);
+}
+
+.hero-cluster.hero-v2 .hl-calc {
+  left: 65.5%; top: 22%; width: 19.87%; z-index: 2;
+  --sx: 5.5cqw; --sy: -7.5cqh; --ss: 0.88;
+  --dur: 5.3s; --del: -3.9s; --amp: -5.5px;
+}
+.hero-cluster.hero-v2 .hl-calc .hl-bob {
+  filter: brightness(0.78) contrast(1.05) drop-shadow(-8px 18px 22px rgba(0, 0, 0, 0.9));
+}
+.hero-cluster.hero-v2.is-spread .hl-calc .hl-bob {
+  filter: brightness(0.96) contrast(1.02) drop-shadow(6px 22px 28px rgba(0, 0, 0, 0.5));
+}
+.hero-cluster.hero-v2 .hl-calc .hl-occ {
+  -webkit-mask-image: url("assets/hero_v2/calc.webp");
+  mask-image: url("assets/hero_v2/calc.webp");
+  background:
+    radial-gradient(ellipse 76% 86% at 10% 56%, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.42) 50%, transparent 82%),
+    radial-gradient(ellipse 78% 60% at 32% 96%, rgba(0, 0, 0, 0.82) 0%, transparent 72%);
+}
+
+.hero-cluster.hero-v2 .hl-ai {
+  left: 10%; top: 31%; width: 19.01%; z-index: 3;
+  --sx: -7cqw; --sy: -2.5cqh; --ss: 0.92;
+  --dur: 4.9s; --del: -1.7s; --amp: -6.5px;
+}
+.hero-cluster.hero-v2 .hl-ai .hl-bob {
+  filter: brightness(0.82) contrast(1.04) drop-shadow(10px 20px 22px rgba(0, 0, 0, 0.9));
+}
+.hero-cluster.hero-v2.is-spread .hl-ai .hl-bob {
+  filter: brightness(0.99) contrast(1.02) drop-shadow(6px 24px 30px rgba(0, 0, 0, 0.52));
+}
+.hero-cluster.hero-v2 .hl-ai .hl-occ {
+  -webkit-mask-image: url("assets/hero_v2/ai.webp");
+  mask-image: url("assets/hero_v2/ai.webp");
+  background: radial-gradient(ellipse 84% 78% at 96% 24%, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.46) 50%, transparent 84%);
+}
+
+.hero-cluster.hero-v2 .hl-wrist {
+  left: 17.5%; top: 52%; width: 50.69%; z-index: 4;
+  --sx: -5.5cqw; --sy: 16.5cqh; --ss: 0.94;
+  --dur: 6.1s; --del: -2.8s; --amp: -5.5px;
+}
+.hero-cluster.hero-v2 .hl-wrist .hl-bob {
+  filter: brightness(0.8) contrast(1.04) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.92));
+}
+.hero-cluster.hero-v2.is-spread .hl-wrist .hl-bob {
+  filter: brightness(1) contrast(1.02) drop-shadow(0 26px 34px rgba(0, 0, 0, 0.54));
+}
+.hero-cluster.hero-v2 .hl-wrist .hl-occ {
+  -webkit-mask-image: url("assets/hero_v2/wrist.webp");
+  mask-image: url("assets/hero_v2/wrist.webp");
+  background:
+    linear-gradient(186deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.24) 44%, transparent 74%),
+    radial-gradient(ellipse 40% 95% at 98% 60%, rgba(0, 0, 0, 0.82) 0%, transparent 76%);
+}
+
+.hero-cluster.hero-v2 .hl-host {
+  left: 20.5%; top: 22.5%; width: 53%; z-index: 5;
+  --sx: -4.5cqw; --sy: -2cqh; --ss: 0.95;
+  --dur: 5.6s; --del: -0.4s; --amp: -5px;
+}
+.hero-cluster.hero-v2 .hl-host .hl-bob {
+  filter: brightness(1) contrast(1.02) drop-shadow(12px 22px 20px rgba(0, 0, 0, 0.96)) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.88));
+}
+.hero-cluster.hero-v2.is-spread .hl-host .hl-bob {
+  filter: brightness(1.02) contrast(1.02) drop-shadow(6px 30px 36px rgba(0, 0, 0, 0.58));
+}
+.hero-cluster.hero-v2 .hl-host .hl-occ {
+  -webkit-mask-image: url("assets/hero_v2/host.webp");
+  mask-image: url("assets/hero_v2/host.webp");
+  background: radial-gradient(ellipse 40% 66% at 92% 86%, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.34) 52%, transparent 82%);
+}
+
+.hero-cluster.hero-v2 .hl-wrist-side {
+  left: 61.5%; top: 61%; width: 17.29%; z-index: 6;
+  --sx: -0.5cqw; --sy: 14.5cqh; --ss: 1.02;
+  --dur: 5.1s; --del: -1.4s; --amp: -6.5px;
+}
+.hero-cluster.hero-v2 .hl-wrist-side .hl-bob {
+  filter: brightness(0.88) contrast(1.04) drop-shadow(8px 18px 20px rgba(0, 0, 0, 0.94));
+}
+.hero-cluster.hero-v2.is-spread .hl-wrist-side .hl-bob {
+  filter: brightness(1.02) contrast(1.02) drop-shadow(6px 26px 32px rgba(0, 0, 0, 0.56));
+}
+.hero-cluster.hero-v2 .hl-wrist-side .hl-occ {
+  -webkit-mask-image: url("assets/hero_v2/wrist-side.webp");
+  mask-image: url("assets/hero_v2/wrist-side.webp");
+  background: radial-gradient(ellipse 76% 74% at 72% 18%, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.38) 52%, transparent 82%);
+}
+
+.hero-cluster.hero-v2 .hl-audio {
+  left: 65%; top: 40.5%; width: 19.82%; z-index: 7;
+  --sx: 12.5cqw; --sy: 4.5cqh; --ss: 1.06;
+  --dur: 4.4s; --del: -0.9s; --amp: -8.5px;
+}
+.hero-cluster.hero-v2 .hl-audio .hl-bob {
+  filter: brightness(1.02) contrast(1.03) drop-shadow(-18px 20px 18px rgba(0, 0, 0, 0.96)) drop-shadow(-6px 6px 10px rgba(0, 0, 0, 0.88));
+}
+.hero-cluster.hero-v2.is-spread .hl-audio .hl-bob {
+  filter: brightness(1.05) contrast(1.03) drop-shadow(8px 34px 40px rgba(0, 0, 0, 0.68));
+}
+
 /* Subtle Architectural Spread Toggle Anchored Cleanly in Stage Corner */
 .hero-spread-btn {
   position: absolute;

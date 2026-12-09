@@ -1,8 +1,15 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── 0 · Interactive 7-Layer Floating Hero Cluster (Click-to-Spread + Overlap Shadow Shift) ── */
+  /* ── 0 · Interactive 7-Layer Floating Hero Cluster (KV_A2 Default + Instant ?hero=v1 Rollback) ── */
   const heroCluster = document.getElementById('hero-cluster');
+  if (heroCluster && new URLSearchParams(window.location.search).get('hero') === 'v1') {
+    const v1Tpl = document.getElementById('hero-v1-tpl');
+    if (v1Tpl) {
+      heroCluster.classList.remove('hero-v2');
+      heroCluster.innerHTML = v1Tpl.innerHTML;
+    }
+  }
   const heroSpreadBtn = document.getElementById('hero-spread-btn');
   const heroSpreadTxt = document.getElementById('hero-spread-txt');
   let heroSpread = false;

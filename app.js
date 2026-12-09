@@ -1,0 +1,1047 @@
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 0 · Interactive 7-Layer Floating Hero Cluster (Click-to-Spread + Overlap Shadow Shift) ── */
+  const heroCluster = document.getElementById('hero-cluster');
+  const heroSpreadBtn = document.getElementById('hero-spread-btn');
+  const heroSpreadTxt = document.getElementById('hero-spread-txt');
+  let heroSpread = false;
+  function setHeroSpread(next) {
+    heroSpread = next;
+    heroCluster?.classList.toggle('is-spread', heroSpread);
+    heroCluster?.setAttribute('aria-pressed', String(heroSpread));
+    heroSpreadBtn?.classList.toggle('is-spread', heroSpread);
+    heroSpreadBtn?.setAttribute('aria-pressed', String(heroSpread));
+    if (heroSpreadTxt) heroSpreadTxt.textContent = heroSpread ? 'Stack together' : 'Spread modules';
+  }
+  heroCluster?.addEventListener('click', () => setHeroSpread(!heroSpread));
+  heroCluster?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHeroSpread(!heroSpread); }
+  });
+  heroSpreadBtn?.addEventListener('click', () => setHeroSpread(!heroSpread));
+
+  /* ── 1 · Split-Word Blur-Rise Reveal ── */
+  const splitEls = [...document.querySelectorAll('[data-split-words]')];
+  splitEls.forEach(el => {
+    const lines = el.innerHTML.trim().split(/<br\s*\/?>/i);
+    let idx = 0;
+    el.innerHTML = lines.map(line =>
+      line.trim().split(/\s+/).map(word => {
+        const d = (idx++ * 0.065).toFixed(3);
+        return `<span class="w-wrap"><span class="w-inner" style="--d:${d}s">${word}</span></span>`;
+      }).join(' ')
+    ).join('<br>');
+  });
+  const splitObs = new IntersectionObserver(entries => {
+    entries.forEach(ent => {
+      if (ent.isIntersecting) { ent.target.classList.add('is-live'); splitObs.unobserve(ent.target); }
+    });
+  }, { threshold: 0.12 });
+  splitEls.forEach(el => splitObs.observe(el));
+
+  /* ── 2 · Scroll-Scrubbed Character Light-Up ── */
+  const scrubBlocks = [...document.querySelectorAll('[data-scrub]')].map(el => {
+    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    el.innerHTML = [...text].map(ch => ch === ' ' ? ' ' : `<span class="sc-char">${ch}</span>`).join('');
+    return { el, chars: [...el.querySelectorAll('.sc-char')] };
+  });
+
+  /* ── 3 · Generic Scroll Reveals ── */
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(ent => {
+      if (ent.isIntersecting) { ent.target.classList.add('is-in'); revObs.unobserve(ent.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+  /* ── 4 · Seam-Free 01–07 Continuous Looping Magnetic Merge + Subtle Seam Glows ── */
+  const snapSec = document.getElementById('snap');
+  const snapBoard = document.getElementById('snap-board');
+  const snapPieces = [...document.querySelectorAll('.snap-board .pc')];
+  const snapSeams = document.getElementById('snap-seams');
+  const snapToggle = document.getElementById('snap-toggle');
+  const snapToggleTxt = document.getElementById('snap-toggle-txt');
+  const snapWord = document.getElementById('snap-word');
+
+  if (snapBoard && snapPieces.length) {
+    const SNAP_LOOP = 5800; // continuous loop: split -> magnetic snap + seam glow -> hold -> split
+    const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const easeInCubic = t => t * t * t;
+    let snapStart = performance.now();
+    let snapInView = true;
+    let snapCurrentP = 0;
+
+    new IntersectionObserver(entries => {
+      snapInView = entries[0].isIntersecting;
+      if (snapInView) snapStart = performance.now();
+    }, { threshold: 0.12 }).observe(snapSec || snapBoard);
+
+    function applySnap(p, seamGlow) {
+      snapCurrentP = Math.max(0, Math.min(1, p));
+      const spread = 1 - snapCurrentP;
+      snapPieces.forEach(pc => {
+        const dx = parseFloat(pc.dataset.x || 0) * spread;
+        const dy = parseFloat(pc.dataset.y || 0) * spread;
+        const dr = parseFloat(pc.dataset.r || 0) * spread;
+        pc.style.transform = `translate3d(${dx.toFixed(2)}%, ${dy.toFixed(2)}%, 0) rotate(${dr.toFixed(2)}deg)`;
+      });
+      const snapped = snapCurrentP > 0.92;
+      snapBoard.classList.toggle('is-snapped', snapped);
+      if (snapSeams) snapSeams.style.opacity = Math.max(0, Math.min(1, seamGlow)).toFixed(3);
+      if (snapToggleTxt) snapToggleTxt.textContent = snapped ? 'Split apart' : 'Snap together';
+      if (snapWord) snapWord.style.transform = `translate(-50%, -50%) scale(${(1.06 - snapCurrentP * 0.08).toFixed(3)})`;
+    }
+
+    // Clicking the centered button jumps cleanly into the opposite phase and lets the loop continue smoothly
+    snapToggle?.addEventListener('click', () => {
+      const wantSplit = snapCurrentP > 0.5;
+      // Jump straight to start of pull-apart (4150ms) or start of snap-in (1050ms)
+      snapStart = performance.now() - (wantSplit ? 4150 : 1050);
+    });
+
+    function tickSnap(now) {
+      if (snapInView || reduced) {
+        const t = typeof window.__snapT === 'number'
+          ? window.__snapT
+          : (reduced ? 2400 : (now - snapStart) % SNAP_LOOP);
+
+        let p = 0;
+        let seamGlow = 0;
+
+        if (t < 1050) {
+          // Hold detached
+          p = 0;
+          seamGlow = 0;
+        } else if (t < 2050) {
+          // Approach then magnetic pull-in acceleration
+          const u = (t - 1050) / 1000;
+          p = u < 0.72 ? easeInOut(u / 0.72) * 0.74 : 0.74 + 0.26 * easeInCubic((u - 0.72) / 0.28);
+          seamGlow = p > 0.96 ? (p - 0.96) / 0.04 * 0.85 : 0;
+        } else if (t < 4150) {
+          // Snapped together — soft magnetic light shimmer along every seam
+          p = 1;
+          const u = (t - 2050) / 2100;
+          if (u < 0.14) seamGlow = 0.85 + 0.15 * (u / 0.14); // soft impact flare
+          else seamGlow = 0.52 + 0.16 * Math.cos(((u - 0.14) / 0.86) * Math.PI * 1.5); // gentle ambient seam light
+        } else if (t < 5050) {
+          // Smoothly separate back out
+          const u = easeInOut((t - 4150) / 900);
+          p = 1 - u;
+          seamGlow = Math.max(0, 0.45 * (1 - u * 4));
+        } else {
+          p = 0;
+          seamGlow = 0;
+        }
+        applySnap(p, seamGlow);
+      }
+      requestAnimationFrame(tickSnap);
+    }
+    requestAnimationFrame(tickSnap);
+  }
+
+  /* ── 4B · Magnetic Snap-to-Flush Animation (Approach → Sudden Pull → Blue Seam Flash → Camera Pull-Back) ── */
+  const magBlock = document.getElementById('mag-snap-block');
+  const magCamera = document.getElementById('mag-camera');
+  const magRig = document.getElementById('mag-rig');
+  const magSide = document.getElementById('mag-mod-side');
+  const magBeam = document.getElementById('mag-seam-beam');
+  const magReplayBtn = document.getElementById('mag-replay-btn');
+
+  if (magCamera && magRig && magSide) {
+    const CYCLE_MS = 6200;
+    const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    let magStart = performance.now();
+    let magInView = true;
+
+    const magObs = new IntersectionObserver(entries => {
+      magInView = entries[0].isIntersecting;
+      if (magInView) magStart = performance.now();
+    }, { threshold: 0.2 });
+    if (magBlock) magObs.observe(magBlock);
+
+    magReplayBtn?.addEventListener('click', () => {
+      magStart = performance.now();
+    });
+
+    function renderMagSnap(now) {
+      if (magInView || reduced) {
+        const elapsed = reduced ? 4600 : (now - magStart) % CYCLE_MS;
+        let gapPct = 52;
+        let zoomProg = 1;
+        let beamAlpha = 0;
+        let beamScaleY = 0.2;
+        let locked = false;
+
+        if (elapsed < 1150) {
+          gapPct = 52;
+          zoomProg = 1;
+        } else if (elapsed < 2350) {
+          const t = easeInOut((elapsed - 1150) / 1200);
+          gapPct = 52 - (52 - 14) * t;
+          zoomProg = 1;
+        } else if (elapsed < 2520) {
+          const t = (elapsed - 2350) / 170;
+          gapPct = 14 * (1 - t * t * t);
+          zoomProg = 1;
+        } else if (elapsed < 2920) {
+          const t = (elapsed - 2520) / 400;
+          gapPct = t < 0.2 ? Math.sin((t / 0.2) * Math.PI) * 1.1 : 0;
+          zoomProg = 1;
+          locked = true;
+          beamAlpha = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
+          beamScaleY = Math.min(1, 0.25 + t * 2.2);
+        } else if (elapsed < 4250) {
+          const t = easeOutCubic((elapsed - 2920) / 1330);
+          gapPct = 0;
+          zoomProg = 1 - t;
+          locked = true;
+        } else if (elapsed < 5800) {
+          gapPct = 0;
+          zoomProg = 0;
+          locked = true;
+        } else {
+          const t = easeInOut((elapsed - 5800) / 400);
+          gapPct = 52 * t;
+          zoomProg = t;
+        }
+
+        const isMobile = window.innerWidth <= 960;
+        const maxScale = isMobile ? 1.62 : 1.92;
+        const scale = 1 + (maxScale - 1) * zoomProg;
+        const panX = -(20.99 + 0.075 * gapPct) * zoomProg;
+
+        magSide.style.transform = `translate3d(${gapPct.toFixed(2)}%, 0, 0)`;
+        magCamera.style.transform = `scale(${scale.toFixed(4)}) translate3d(${panX.toFixed(2)}%, 0, 0)`;
+        if (magBeam) {
+          magBeam.style.opacity = beamAlpha.toFixed(3);
+          magBeam.style.transform = `translateX(-50%) scaleY(${beamScaleY.toFixed(3)})`;
+        }
+        magRig.classList.toggle('is-locked', locked);
+      }
+      requestAnimationFrame(renderMagSnap);
+    }
+    requestAnimationFrame(renderMagSnap);
+  }
+
+  /* ── 4C · 2.4G Single-Receiver × 6 Wireless Modules Automatic Synchronized Pulse ── */
+  const syncCanvas = document.getElementById('sync-24g-canvas');
+  const syncNodes = [...document.querySelectorAll('#sync-nodes-grid .sync-node')];
+  const rfPulses = [...document.querySelectorAll('.sync-routes-svg .rf-pulse')];
+
+  if (syncCanvas && syncNodes.length) {
+    const pulseMeta = rfPulses.map(path => {
+      const len = path.getTotalLength ? path.getTotalLength() : 280;
+      const dash = Math.max(30, Math.round(len * 0.18));
+      path.style.strokeDasharray = `${dash} ${Math.ceil(len + dash + 40)}`;
+      path.style.strokeDashoffset = `${dash}`;
+      return { len, dash };
+    });
+
+    let pulseRunning = false;
+    function fire24gPulse() {
+      if (pulseRunning) return;
+      pulseRunning = true;
+      syncCanvas.classList.add('is-tx');
+
+      const start = performance.now();
+      const travelMs = 380;
+      (function animRoute(ts) {
+        const t = Math.min(1, (ts - start) / travelMs);
+        rfPulses.forEach((path, i) => {
+          const { len, dash } = pulseMeta[i];
+          const offset = dash - (len + dash) * t;
+          path.style.opacity = t < 0.9 ? '1' : String((1 - t) / 0.1);
+          path.style.strokeDashoffset = offset.toFixed(1);
+        });
+        if (t < 1) {
+          requestAnimationFrame(animRoute);
+        } else {
+          rfPulses.forEach(p => { p.style.opacity = '0'; });
+          syncNodes.forEach(n => n.classList.add('is-flash'));
+          setTimeout(() => {
+            syncNodes.forEach(n => n.classList.remove('is-flash'));
+            syncCanvas.classList.remove('is-tx');
+            pulseRunning = false;
+          }, 780);
+        }
+      })(start);
+    }
+
+    setTimeout(fire24gPulse, 400);
+    setInterval(fire24gPulse, 2300);
+  }
+
+  /* ── 4D · Every Corner Considered — Horizontal Drag & Swipe Detail Carousel ── */
+  const dcTrack = document.getElementById('dc-track');
+  const dcPrev = document.getElementById('dc-prev');
+  const dcNext = document.getElementById('dc-next');
+  const dcBar = document.getElementById('dc-progress-bar');
+
+  if (dcTrack) {
+    function updateDcNav() {
+      const maxScroll = Math.max(1, dcTrack.scrollWidth - dcTrack.clientWidth);
+      const ratio = dcTrack.scrollLeft / maxScroll;
+      if (dcBar) dcBar.style.width = `${Math.max(18, Math.min(100, 18 + ratio * 82)).toFixed(1)}%`;
+      if (dcPrev) dcPrev.disabled = dcTrack.scrollLeft <= 6;
+      if (dcNext) dcNext.disabled = dcTrack.scrollLeft >= maxScroll - 6;
+    }
+
+    const stepCard = dir => {
+      const card = dcTrack.querySelector('.dc-card');
+      const step = card ? card.getBoundingClientRect().width + 24 : 380;
+      dcTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
+    dcPrev?.addEventListener('click', () => stepCard(-1));
+    dcNext?.addEventListener('click', () => stepCard(1));
+    dcTrack.addEventListener('scroll', updateDcNav, { passive: true });
+    window.addEventListener('resize', updateDcNav, { passive: true });
+
+    // Smooth mouse click-and-drag horizontal panning on desktop
+    let dragging = false, dragStartX = 0, dragStartLeft = 0;
+    dcTrack.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartLeft = dcTrack.scrollLeft;
+      dcTrack.classList.add('is-drag');
+      dcTrack.setPointerCapture(e.pointerId);
+    });
+    dcTrack.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      dcTrack.scrollLeft = dragStartLeft - (e.clientX - dragStartX);
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      dcTrack.classList.remove('is-drag');
+    };
+    dcTrack.addEventListener('pointerup', endDrag);
+    dcTrack.addEventListener('pointercancel', endDrag);
+
+    updateDcNav();
+  }
+
+  /* ── 5 · Unified Scroll Frame ── */
+  const driftWords = [...document.querySelectorAll('[data-drift]')];
+  let rafId = 0;
+  function onScrollFrame() {
+    rafId = 0;
+    const vh = window.innerHeight || 900;
+    scrubBlocks.forEach(({ el, chars }) => {
+      const r = el.getBoundingClientRect();
+      const prog = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (vh * 0.56 + r.height * 0.35)));
+      const lit = Math.round(prog * chars.length);
+      for (let i = 0; i < chars.length; i++) chars[i].classList.toggle('is-on', i < lit);
+    });
+    if (!reduced) {
+      driftWords.forEach(w => {
+        const dir = parseFloat(w.dataset.drift || 1);
+        const r = w.parentElement.getBoundingClientRect();
+        const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+        w.style.transform = `translate(-50%, -50%) translateX(${(norm * 60 * dir).toFixed(1)}px)`;
+      });
+    }
+  }
+  window.addEventListener('scroll', () => {
+    if (!rafId) rafId = requestAnimationFrame(onScrollFrame);
+  }, { passive: true });
+  onScrollFrame();
+
+  /* ── 6 · E-Ink Bar (Real Current Local Time + 100% Transparent Buttons) ── */
+  const einkOrder = ['ps', 'fig', 'vs', 'nt'];
+  const einkData = {
+    ps:  { sc: '[PS] ⌘+J Layer · B Brush',    task: '● Retouch Hero Shot' },
+    fig: { sc: '[FIG] ⇧+A Auto Layout · F',   task: '● Design System v3' },
+    vs:  { sc: '[VS] ⌘+P File · ⌘+⇧+F Find',  task: '● Ship USB-C Driver' },
+    nt:  { sc: '[NT] / Heading · ⌘+K Search', task: '● Finish Q4 Deck' },
+  };
+  let einkIdx = 0, pomoPaused = false, pomoSec = 24 * 60 + 59;
+  const esScreen = document.getElementById('eink-screen');
+  const esSc = document.getElementById('es-shortcuts');
+  const esTask = document.getElementById('es-task');
+  const esTimer = document.getElementById('es-timer');
+  const esFill = document.getElementById('es-fill');
+  const esClock = document.getElementById('es-clock');
+
+  function updateLocalClock() {
+    if (!esClock) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    esClock.textContent = `${hh}:${mm} · Sync 12m`;
+  }
+  updateLocalClock();
+
+  function setEinkApp(key) {
+    einkIdx = Math.max(0, einkOrder.indexOf(key));
+    document.querySelectorAll('#eink-tabs .bare-tab').forEach(b => b.classList.toggle('is-on', b.dataset.app === key));
+    const d = einkData[key];
+    if (!d || !esScreen) return;
+    esScreen.classList.add('is-flash');
+    setTimeout(() => {
+      esSc.textContent = d.sc;
+      esTask.textContent = d.task;
+      esScreen.classList.remove('is-flash');
+    }, 105);
+  }
+  document.querySelectorAll('#eink-tabs .bare-tab').forEach(b => b.addEventListener('click', () => setEinkApp(b.dataset.app)));
+  document.getElementById('eink-next-btn')?.addEventListener('click', () => setEinkApp(einkOrder[(einkIdx + 1) % einkOrder.length]));
+  document.getElementById('eink-play-btn')?.addEventListener('click', () => {
+    pomoPaused = !pomoPaused;
+    if (esScreen) { esScreen.classList.add('is-flash'); setTimeout(() => esScreen.classList.remove('is-flash'), 90); }
+  });
+  setInterval(() => {
+    updateLocalClock();
+    if (pomoPaused) return;
+    pomoSec = pomoSec > 0 ? pomoSec - 1 : 25 * 60;
+    const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
+    const s = String(pomoSec % 60).padStart(2, '0');
+    if (esTimer) esTimer.textContent = `${m}:${s}`;
+    if (esFill) esFill.style.width = `${(((25 * 60 - pomoSec) / (25 * 60)) * 55 + 38).toFixed(1)}%`;
+  }, 1000);
+
+  /* ── 7 · AI Stream Console (Authentic Universal 6 Keys Tactile Feedback) ── */
+  const aiTxt = document.getElementById('ai-action-txt');
+  const aiHits = [...document.querySelectorAll('#hw-ai-live .ai-key-hit')];
+  aiHits.forEach(btn => {
+    btn.addEventListener('click', () => {
+      aiHits.forEach(b => b.classList.remove('is-hit'));
+      btn.classList.add('is-hit');
+      if (aiTxt) aiTxt.textContent = btn.dataset.act;
+      setTimeout(() => btn.classList.remove('is-hit'), 550);
+    });
+  });
+  document.getElementById('ai-voice-btn')?.addEventListener('click', () => {
+    if (!aiTxt) return;
+    aiTxt.textContent = 'Listening · "Summarize these design notes…"';
+    setTimeout(() => { aiTxt.textContent = 'Sent to active AI · Tap any glass key'; }, 2400);
+  });
+
+  /* ── 8 · Calculator (True SVG 7-Segment LCD + Real Physical Key Press-Down + Live Chat Quote SEND!) ── */
+  const segSvg = document.getElementById('calc-seg-svg');
+  const chatTyped = document.getElementById('chat-typed');
+  const chatSent = document.getElementById('chat-sent');
+  const chatDot = document.getElementById('chat-dot');
+  const chatComposer = document.getElementById('chat-composer');
+  const chatSendPill = document.getElementById('chat-send-pill');
+  const calcLayer = document.getElementById('calc-keys-layer');
+
+  // Authentic 7-segment digit geometry matching spec-04-calc.webp (crisp beveled segments)
+  const SEG_MAP = {
+    '0': [1,1,1,1,1,1,0], '1': [0,1,1,0,0,0,0], '2': [1,1,0,1,1,0,1], '3': [1,1,1,1,0,0,1],
+    '4': [0,1,1,0,0,1,1], '5': [1,0,1,1,0,1,1], '6': [1,0,1,1,1,1,1], '7': [1,1,1,0,0,0,0],
+    '8': [1,1,1,1,1,1,1], '9': [1,1,1,1,0,1,1], '-': [0,0,0,0,0,0,1], ' ': [0,0,0,0,0,0,0]
+  };
+  function draw7Seg(str) {
+    if (!segSvg) return;
+    // Parse into slots (digit + optional trailing '.' or ',')
+    const chars = [];
+    for (const ch of String(str)) {
+      if ((ch === '.' || ch === ',') && chars.length) { chars[chars.length - 1].punct = ch; }
+      else if (SEG_MAP[ch] !== undefined) { chars.push({ d: ch, punct: '' }); }
+    }
+    const maxSlots = 9;
+    while (chars.length < maxSlots) chars.unshift({ d: ' ', punct: '' });
+    const shown = chars.slice(-maxSlots);
+    const step = 44;
+    let out = '';
+    shown.forEach((slot, idx) => {
+      const ox = 16 + idx * step;
+      const mask = SEG_MAP[slot.d] || SEG_MAP[' '];
+      const polys = [
+        `${ox+5},6 ${ox+29},6 ${ox+25},12 ${ox+9},12`,          // a top
+        `${ox+31},8 ${ox+31},33 ${ox+26},30 ${ox+26},13`,       // b top-right
+        `${ox+31},39 ${ox+31},64 ${ox+26},59 ${ox+26},42`,      // c bot-right
+        `${ox+5},66 ${ox+29},66 ${ox+25},60 ${ox+9},60`,        // d bot
+        `${ox+3},39 ${ox+3},64 ${ox+8},59 ${ox+8},42`,          // e bot-left
+        `${ox+3},8 ${ox+3},33 ${ox+8},30 ${ox+8},13`,           // f top-left
+        `${ox+6},36 ${ox+9},33 ${ox+25},33 ${ox+28},36 ${ox+25},39 ${ox+9},39` // g mid
+      ];
+      polys.forEach((pts, s) => {
+        const on = mask[s];
+        out += `<polygon points="${pts}" fill="${on ? '#141713' : 'rgba(20,23,19,0.06)'}" />`;
+      });
+      if (slot.punct === '.') {
+        out += `<rect x="${ox+34}" y="60" width="5.5" height="6" rx="1" fill="#141713" />`;
+      } else if (slot.punct === ',') {
+        out += `<polygon points="${ox+34},60 ${ox+39.5},60 ${ox+37.5},71 ${ox+33},71" fill="#141713" />`;
+      }
+    });
+    segSvg.innerHTML = out;
+  }
+
+  // Build 19 physical depressible keys over u-calc.webp (exact % coordinates from grid_calc.jpg)
+  const COLS = [5.5, 28.0, 50.4, 73.0];
+  const COLW = [20.6, 20.6, 20.6, 21.4];
+  const ROWS = [27.6, 41.0, 54.4, 67.8, 81.3];
+  const ROWH = [11.8, 11.8, 11.8, 11.8, 13.5];
+  const KEY_DEFS = [
+    ['AC',0,0], ['/',1,0], ['*',2,0], ['BS',3,0],
+    ['7',0,1],  ['8',1,1], ['9',2,1], ['-',3,1],
+    ['4',0,2],  ['5',1,2], ['6',2,2], ['+',3,2],
+    ['1',0,3],  ['2',1,3], ['3',2,3],
+    ['0',0,4],  ['.',1,4], ['SEND',2,4],
+    ['=',3,3,true] // tall 2U key
+  ];
+  const keyEls = {};
+  let calcBuf = '22680', prevVal = null, op = null, fresh = true;
+
+  function fmtNum(s) {
+    if (s === '' || s === '-') return s || '0';
+    const [intP, decP] = String(s).split('.');
+    const withComma = intP.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return decP !== undefined ? `${withComma}.${decP}` : withComma;
+  }
+  function renderCalc() { draw7Seg(fmtNum(calcBuf)); }
+
+  function handleCalcKey(k) {
+    if (k === 'AC') { calcBuf = '0'; prevVal = null; op = null; fresh = true; }
+    else if (k === 'BS') { calcBuf = calcBuf.length > 1 ? calcBuf.slice(0, -1) : '0'; }
+    else if (k === 'SEND') {
+      const formatted = fmtNum(calcBuf);
+      if (chatSent) {
+        if (chatTyped && !chatTyped.textContent) {
+          chatTyped.textContent = 'Our service quote is $21,000 + 8% tax, for a total of ';
+        }
+        chatSent.textContent = `USD ${formatted}`;
+        if (chatDot) chatDot.textContent = '.';
+        chatSent.classList.add('is-hit');
+        chatComposer?.classList.add('is-active');
+        chatSendPill?.classList.add('is-hit');
+        setTimeout(() => {
+          chatSent.classList.remove('is-hit');
+          chatComposer?.classList.remove('is-active');
+          chatSendPill?.classList.remove('is-hit');
+        }, 700);
+      }
+      return;
+    } else if (['+','-','*','/'].includes(k)) {
+      prevVal = parseFloat(calcBuf) || 0; op = k; fresh = true;
+    } else if (k === '=') {
+      if (op && prevVal !== null) {
+        const cur = parseFloat(calcBuf) || 0;
+        let res = cur;
+        if (op === '+') res = prevVal + cur;
+        else if (op === '-') res = prevVal - cur;
+        else if (op === '*') res = prevVal * cur;
+        else if (op === '/') res = cur ? prevVal / cur : 0;
+        const rounded = Math.round(res * 100) / 100;
+        calcBuf = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+        prevVal = null; op = null; fresh = true;
+      }
+    } else {
+      if (fresh) { calcBuf = (k === '.' ? '0.' : k); fresh = false; }
+      else if (calcBuf.length < 9 && !(k === '.' && calcBuf.includes('.'))) { calcBuf += k; }
+    }
+    renderCalc();
+  }
+
+  function pressVisualKey(k, duration = 190) {
+    const el = keyEls[k];
+    if (el) {
+      el.classList.add('is-down');
+      setTimeout(() => el.classList.remove('is-down'), duration);
+    }
+    handleCalcKey(k);
+  }
+
+  if (calcLayer) {
+    KEY_DEFS.forEach(([k, c, r, tall]) => {
+      const left = COLS[c], width = COLW[c], top = ROWS[r], height = tall ? 27.0 : ROWH[r];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'calc-key-socket';
+      btn.style.cssText = `left:${left}%;top:${top}%;width:${width}%;height:${height}%;`;
+      btn.setAttribute('aria-label', `Calculator key ${k}`);
+      const cap = document.createElement('span');
+      cap.className = 'calc-key-cap';
+      // Align background texture pixel-exact to parent u-calc.webp
+      const bgW = (100 / width) * 100;
+      const bgH = (100 / height) * 100;
+      const posX = (left / (100 - width)) * 100;
+      const posY = (top / (100 - height)) * 100;
+      cap.style.backgroundSize = `${bgW.toFixed(3)}% ${bgH.toFixed(3)}%`;
+      cap.style.backgroundPosition = `${posX.toFixed(3)}% ${posY.toFixed(3)}%`;
+      btn.appendChild(cap);
+      btn.addEventListener('click', () => { stopCalcDemo(); pressVisualKey(k, 160); });
+      calcLayer.appendChild(btn);
+      keyEls[k] = btn;
+    });
+  }
+  renderCalc();
+
+  // Live chat quote typing + physical calculator keypresses (21000 * 1.08 = 22,680) + SEND into chat input
+  const CHAT_PREFIX = 'Our service quote is $21,000 + 8% tax, for a total of ';
+  const demoSeq = ['AC', '2', '1', '0', '0', '0', '*', '1', '.', '0', '8', '=', 'SEND'];
+  let demoTimers = [];
+  let calcAutoLoop = true;
+  function stopCalcDemo(disableLoop = true) {
+    if (disableLoop) calcAutoLoop = false;
+    demoTimers.forEach(clearTimeout);
+    demoTimers = [];
+  }
+  function runCalcDemo(loop = true) {
+    stopCalcDemo(false);
+    calcAutoLoop = loop;
+    if (reduced) {
+      if (chatTyped) chatTyped.textContent = CHAT_PREFIX;
+      if (chatSent) chatSent.textContent = 'USD 22,680';
+      if (chatDot) chatDot.textContent = '.';
+      calcBuf = '22680';
+      renderCalc();
+      return;
+    }
+    if (chatTyped) chatTyped.textContent = '';
+    if (chatSent) chatSent.textContent = '';
+    if (chatDot) chatDot.textContent = '';
+    chatComposer?.classList.add('is-active');
+
+    let delay = 140;
+    for (let i = 1; i <= CHAT_PREFIX.length; i++) {
+      const slice = CHAT_PREFIX.slice(0, i);
+      demoTimers.push(setTimeout(() => {
+        if (chatTyped) chatTyped.textContent = slice;
+      }, delay));
+      delay += CHAT_PREFIX[i - 1] === ' ' ? 10 : 16;
+    }
+
+    delay += 140;
+    demoSeq.forEach(k => {
+      demoTimers.push(setTimeout(() => pressVisualKey(k, 115), delay));
+      delay += k === '=' ? 240 : (k === 'AC' ? 120 : 120);
+    });
+
+    demoTimers.push(setTimeout(() => {
+      demoTimers = [];
+      if (calcAutoLoop && calcInView) runCalcDemo(true);
+    }, delay + 3200));
+  }
+  document.getElementById('calc-demo-btn')?.addEventListener('click', () => runCalcDemo(true));
+  let calcInView = false;
+  let calcStarted = false;
+  const calcObs = new IntersectionObserver(entries => {
+    calcInView = entries[0].isIntersecting;
+    if (calcInView && !calcStarted) {
+      calcStarted = true;
+      runCalcDemo(true);
+    } else if (calcInView && calcAutoLoop && demoTimers.length === 0) {
+      runCalcDemo(true);
+    }
+  }, { threshold: 0.35 });
+  const calcSec = document.getElementById('hw-calc-live');
+  if (calcSec) calcObs.observe(calcSec);
+
+  /* ── 9 · Audio Deck — Directly Draggable Metal Faders + Real-Time PC Audio & Mic VU ── */
+  const audioWrap = document.getElementById('hw-audio-live');
+  const vuCols = [0, 1, 2].map(c => {
+    const col = document.querySelector(`.hw-vu-col[data-col="${c}"]`);
+    if (!col) return [];
+    col.innerHTML = Array.from({ length: 10 }, () => '<i></i>').join('');
+    return [...col.children];
+  });
+  const dbEls = [0, 1, 2].map(i => document.getElementById(`db-${i}`));
+  const voiceRow = document.getElementById('ac-voice-row');
+  const audioStatus = document.getElementById('audio-status');
+  const sysBtn = document.getElementById('live-sys-btn');
+  const sysTxt = document.getElementById('live-sys-txt');
+  const micBtn = document.getElementById('live-mic-btn');
+  const micTxt = document.getElementById('live-mic-txt');
+
+  const faderVals = [82, 64, 46]; // 0..100
+  const faderEls = [0, 1, 2].map(i => document.getElementById(`fader-${i}`));
+
+  function positionFader(ch, pct) {
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    faderVals[ch] = clamped;
+    const knob = faderEls[ch];
+    if (knob) {
+      // top 8% = 100%, top 92% = 0% inside rail
+      const topPct = 92 - (clamped / 100) * 84;
+      knob.style.top = `${topPct.toFixed(1)}%`;
+      knob.setAttribute('aria-valuenow', String(clamped));
+    }
+  }
+  faderVals.forEach((v, ch) => positionFader(ch, v));
+
+  // Pointer & touch dragging on the 3 physical metal fader rails
+  document.querySelectorAll('.fader-rail').forEach(rail => {
+    const ch = parseInt(rail.dataset.ch, 10);
+    const knob = faderEls[ch];
+    const updateFromClientY = clientY => {
+      const rect = rail.getBoundingClientRect();
+      const rel = 1 - (clientY - rect.top) / Math.max(1, rect.height);
+      positionFader(ch, rel * 100);
+    };
+    rail.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      rail.setPointerCapture(e.pointerId);
+      knob?.classList.add('is-drag');
+      updateFromClientY(e.clientY);
+      const onMove = ev => updateFromClientY(ev.clientY);
+      const onUp = () => {
+        knob?.classList.remove('is-drag');
+        rail.removeEventListener('pointermove', onMove);
+        rail.removeEventListener('pointerup', onUp);
+        rail.removeEventListener('pointercancel', onUp);
+      };
+      rail.addEventListener('pointermove', onMove);
+      rail.addEventListener('pointerup', onUp);
+      rail.addEventListener('pointercancel', onUp);
+    });
+  });
+
+  let micMuted = false, allMuted = false;
+  let audioCtx = null, sysAnalyser = null, micAnalyser = null, sysStream = null, micStream = null;
+  function ensureAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  document.getElementById('hw-mic-mute')?.addEventListener('click', () => {
+    micMuted = !micMuted;
+    audioWrap?.classList.toggle('mic-muted', micMuted);
+    voiceRow?.classList.toggle('is-muted', micMuted);
+  });
+  document.getElementById('hw-all-mute')?.addEventListener('click', () => {
+    allMuted = !allMuted;
+    audioWrap?.classList.toggle('all-muted', allMuted);
+  });
+
+  sysBtn?.addEventListener('click', async () => {
+    if (sysStream) {
+      sysStream.getTracks().forEach(t => t.stop());
+      sysStream = null; sysAnalyser = null;
+      sysBtn.classList.remove('is-live');
+      if (sysTxt) sysTxt.textContent = 'PC Audio';
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+      const tracks = stream.getAudioTracks();
+      if (!tracks.length) {
+        stream.getTracks().forEach(t => t.stop());
+        return;
+      }
+      sysStream = stream;
+      const ctx = ensureAudioCtx();
+      const src = ctx.createMediaStreamSource(new MediaStream(tracks));
+      sysAnalyser = ctx.createAnalyser();
+      sysAnalyser.fftSize = 256; sysAnalyser.smoothingTimeConstant = 0.72;
+      src.connect(sysAnalyser);
+      sysBtn.classList.add('is-live');
+      if (sysTxt) sysTxt.textContent = 'PC Audio ●';
+      tracks[0].addEventListener('ended', () => {
+        sysStream = null; sysAnalyser = null;
+        sysBtn.classList.remove('is-live');
+        if (sysTxt) sysTxt.textContent = 'PC Audio';
+      });
+    } catch (_) {}
+  });
+
+  micBtn?.addEventListener('click', async () => {
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null; micAnalyser = null;
+      micBtn.classList.remove('is-live');
+      if (micTxt) micTxt.textContent = 'Mic Voice';
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micStream = stream;
+      const ctx = ensureAudioCtx();
+      const src = ctx.createMediaStreamSource(stream);
+      micAnalyser = ctx.createAnalyser();
+      micAnalyser.fftSize = 256; micAnalyser.smoothingTimeConstant = 0.68;
+      src.connect(micAnalyser);
+      micBtn.classList.add('is-live');
+      if (micTxt) micTxt.textContent = 'Mic Voice ●';
+    } catch (_) {}
+  });
+
+  function bandEnergy(analyser, s, e) {
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(data);
+    let sum = 0; const end = Math.min(e, data.length);
+    for (let i = s; i < end; i++) sum += data[i];
+    return sum / Math.max(1, end - s) / 255;
+  }
+
+  let vuPhase = 0;
+  function renderAudioVU() {
+    vuPhase += 0.085;
+    const lvls = [0, 0, 0];
+    if (!allMuted) {
+      const g0 = faderVals[0] / 100, g1 = faderVals[1] / 100, g2 = faderVals[2] / 100;
+      if (sysAnalyser) {
+        lvls[0] = Math.min(10, Math.round(bandEnergy(sysAnalyser, 1, 24) * 14 * g0));
+        lvls[1] = Math.min(10, Math.round(bandEnergy(sysAnalyser, 16, 64) * 15 * g1));
+      } else {
+        lvls[0] = g0 < 0.03 ? 0 : Math.min(10, Math.max(1, Math.round((6.6 + Math.sin(vuPhase) * 2.2 + Math.cos(vuPhase * 2.1) * 1.1) * g0)));
+        lvls[1] = g1 < 0.03 ? 0 : Math.min(10, Math.max(1, Math.round((6.4 + Math.sin(vuPhase * 1.35 + 1.4) * 2.3) * g1)));
+      }
+      if (!micMuted) {
+        if (micAnalyser) lvls[2] = Math.min(10, Math.round(bandEnergy(micAnalyser, 3, 42) * 16 * g2));
+        else if (sysAnalyser) lvls[2] = Math.min(10, Math.round(bandEnergy(sysAnalyser, 8, 30) * 13 * g2));
+        else lvls[2] = g2 < 0.03 ? 0 : Math.min(10, Math.max(1, Math.round((6.2 + Math.sin(vuPhase * 1.7 + 2.8) * 2.4) * g2)));
+      }
+    }
+    vuCols.forEach((bars, c) => {
+      const n = lvls[c];
+      bars.forEach((b, i) => {
+        const on = i < n;
+        b.classList.toggle('on', on);
+        b.classList.toggle('peak', on && i === n - 1 && n >= 7);
+      });
+      if (dbEls[c]) {
+        if (allMuted || (c === 2 && micMuted)) dbEls[c].textContent = 'MUTED';
+        else dbEls[c].textContent = `${faderVals[c]}%`;
+      }
+    });
+    requestAnimationFrame(renderAudioVU);
+  }
+  requestAnimationFrame(renderAudioVU);
+
+  /* ── 10 · Wrist Rest Lid Open ↔ Close Animation ── */
+  const wristStage = document.getElementById('wrist-anim-stage');
+  const wristBtn = document.getElementById('wrist-toggle-btn');
+  const wristTxt = document.getElementById('wrist-toggle-txt');
+  let wristOpen = true;
+  function setWrist(open) {
+    wristOpen = open;
+    wristStage?.classList.toggle('is-open', open);
+    wristBtn?.classList.toggle('is-closed', !open);
+    if (wristTxt) wristTxt.textContent = open ? 'Close lid' : 'Open lid';
+  }
+  const toggleWrist = () => setWrist(!wristOpen);
+  wristStage?.addEventListener('click', toggleWrist);
+  wristBtn?.addEventListener('click', toggleWrist);
+  // Gentle auto open ↔ close cycle every 3.8s
+  let wristAuto = setInterval(() => setWrist(!wristOpen), 3800);
+  wristStage?.addEventListener('pointerdown', () => { clearInterval(wristAuto); });
+  wristBtn?.addEventListener('pointerdown', () => { clearInterval(wristAuto); });
+
+  /* ── 11 · Interactive Fingerprint Sliding-Switch Widget (Click to Slide Switch & Telescope USB-C Plug) ── */
+  const fswBtn = document.getElementById('fido-switch-btn');
+  const fswCol = fswBtn?.closest('.fido-switch-col');
+  if (fswBtn) {
+    let fswOpen = false;
+    function setFsw(open) {
+      fswOpen = open;
+      fswBtn.classList.toggle('is-open', open);
+      fswCol?.classList.toggle('is-open', open);
+      fswBtn.setAttribute('aria-pressed', String(open));
+    }
+    fswBtn.addEventListener('click', () => setFsw(!fswOpen));
+    // Gentle one-time live preview peek when scrolled into view so visitors immediately discover the sliding switch
+    let peeked = false;
+    new IntersectionObserver(entries => {
+      if (peeked || !entries[0].isIntersecting) return;
+      peeked = true;
+      setTimeout(() => { if (!fswOpen) setFsw(true); }, 950);
+      setTimeout(() => { if (fswOpen) setFsw(false); }, 2550);
+    }, { threshold: 0.45 }).observe(fswBtn);
+  }
+
+  /* ── 11B · Host Keyboard: heading & body typed out one character at a time ── */
+  const hostFloat = document.querySelector('.host-float');
+  const lines = [...document.querySelectorAll('.type-line')];
+  if (hostFloat && lines.length) {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    async function typeLine(el, speed) {
+      const text = el.dataset.type || '';
+      const on = el.querySelector('.tl-on');
+      const off = el.querySelector('.tl-off');
+      for (let i = 1; i <= text.length; i++) {
+        on.textContent = text.slice(0, i);
+        off.textContent = text.slice(i);
+        await sleep(text[i - 1] === ' ' ? speed * 0.6 : speed);
+      }
+      el.classList.add('is-done');
+    }
+    let typed = false;
+    const typeObs = new IntersectionObserver(async entries => {
+      if (typed || !entries[0].isIntersecting) return;
+      typed = true;
+      typeObs.disconnect();
+      if (reduced) { lines.forEach(l => { l.querySelector('.tl-on').textContent = l.dataset.type; l.querySelector('.tl-off').textContent = ''; l.classList.add('is-done'); }); return; }
+      await sleep(150);
+      await typeLine(lines[0], 27);
+      await sleep(100);
+      if (lines[1]) await typeLine(lines[1], 10);
+    }, { threshold: 0.4 });
+    typeObs.observe(hostFloat);
+  }
+
+  /* ── 11C · Pure 90° Top-Down 60fps Code Animation (Constant 1.1U Scale · Smooth Motion · Zero PPT Slides) ── */
+  const faStage = document.getElementById('fido-anim');
+  const faDummy = document.getElementById('fa-dummy-wrap');
+  const faFido = document.getElementById('fa-fido-wrap');
+  const faPlug = document.getElementById('fa-plug-top');
+  const faBayRing = document.getElementById('fa-bay-ring');
+  const faPortRing = document.getElementById('fa-port-ring');
+
+  if (faStage && faDummy && faFido) {
+    // Exact coordinates in % of stage width/height (measured from V11_topdown_desk.png 1672x941):
+    // Both dummy & fingerprint key are STRICTLY locked to 9.211% x 15.303% (exact 1.1U bay size!)
+    const BAY = { x: 41.627, y: 8.502 };
+    const LAPTOP_FLUSH = { x: 65.969, y: 39.320 }; // Right edge = 65.969 + 9.211 = 75.180% (MacBook left edge!)
+    const LAPTOP_APPROACH = { x: 60.2, y: 39.320 }; // Aligned straight horizontally outside MacBook port
+
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const easeInCubic = t => t * t * t;
+    const seg = (t, a, b) => clamp01((t - a) / (b - a));
+
+    const LOOP = 9800;
+    const SPEED = 1.3;
+    let faStart = performance.now(), faVisible = true;
+    new IntersectionObserver(es => {
+      faVisible = es[0].isIntersecting;
+      if (faVisible) faStart = performance.now();
+    }, { threshold: 0.15 }).observe(faStage);
+
+    function placePiece(el, xPct, yPct, lift, opacity) {
+      // Translate relative to stage size in px (zero rounding jitter, exact 1:1 responsive scaling)
+      const sw = faStage.clientWidth;
+      const sh = faStage.clientHeight;
+      const px = (xPct / 100) * sw;
+      const py = (yPct / 100) * sh;
+      const sc = 1 + 0.115 * lift; // Subtle vertical elevation scale only when lifted off desk/bay
+      const shY = 3 + 22 * lift;
+      const shB = 5 + 20 * lift;
+      const shA = 0.55 + 0.35 * lift;
+      el.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      el.style.opacity = opacity.toFixed(3);
+      el.style.filter = `drop-shadow(0 ${shY.toFixed(1)}px ${shB.toFixed(1)}px rgba(0, 0, 0, ${shA.toFixed(2)}))`;
+    }
+
+    function renderTopDown(now) {
+      if (faVisible) {
+        const t = typeof window.__faT === 'number' ? window.__faT : (reduced ? 3400 : ((now - faStart) * SPEED) % LOOP);
+
+        // 1) Smoked charcoal dummy filler keycap: rests in bay -> lifts off top -> returns at end of loop
+        let dx = BAY.x, dy = BAY.y, dLift = 0, dOp = 1;
+        if (t < 950) {
+          dLift = 0; dOp = 1;
+        } else if (t < 1850) {
+          const u = easeInOut(seg(t, 950, 1850));
+          dLift = Math.min(1, u * 2.2);
+          dy = lerp(BAY.y, -22, u);
+          dx = lerp(BAY.x, BAY.x + 2.5, u);
+          dOp = 1 - seg(t, 1450, 1850);
+        } else if (t < 8750) {
+          dOp = 0; dy = -22;
+        } else if (t < 9550) {
+          const u = easeOut(seg(t, 8750, 9550));
+          dy = lerp(-22, BAY.y, u);
+          dLift = 1 - u;
+          dOp = seg(t, 8750, 9050);
+        } else {
+          dLift = 0; dOp = 1;
+        }
+        placePiece(faDummy, dx, dy, dLift, dOp);
+
+        // 2) Fingerprint key (strictly constant 1.1U size!):
+        //    enters above bay -> magnetic snap down into bay -> holds -> lifts -> glides to MacBook + slides USB-C plug out -> clicks flush into MacBook -> holds -> unplugs & exits
+        let fx = BAY.x, fy = -22, fLift = 1, fOp = 0, plugExt = 0;
+        let bayGlow = 0, portGlow = 0;
+
+        if (t < 1900) {
+          fOp = 0;
+        } else if (t < 2650) {
+          // Glides in cleanly over empty 3-pin bay
+          const u = easeOut(seg(t, 1900, 2650));
+          fx = lerp(BAY.x + 7, BAY.x, u);
+          fy = lerp(-18, BAY.y, u);
+          fLift = 1;
+          fOp = seg(t, 1900, 2200);
+        } else if (t < 2920) {
+          // Sudden magnetic snap straight down into bay!
+          const u = easeInCubic(seg(t, 2650, 2920));
+          fx = BAY.x; fy = BAY.y;
+          fLift = 1 - u;
+          fOp = 1;
+        } else if (t < 4350) {
+          // Seated dead-flush inside 1.1U keyboard bay
+          fx = BAY.x; fy = BAY.y; fLift = 0; fOp = 1;
+          bayGlow = t < 3650 ? Math.max(0, 1 - (t - 2920) / 730) : 0;
+        } else if (t < 4850) {
+          // Smooth vertical lift out of bay
+          const u = easeOut(seg(t, 4350, 4850));
+          fx = BAY.x; fy = BAY.y;
+          fLift = u; fOp = 1;
+        } else if (t < 6000) {
+          // Smooth curved glide across dark desk gap to align horizontally with MacBook USB-C port
+          // Mid-flight (5150..5750), bottom slider slides RIGHT and silver USB-C plug telescopes smoothly OUT!
+          const u = easeInOut(seg(t, 4850, 6000));
+          fx = lerp(BAY.x, LAPTOP_APPROACH.x, u);
+          fy = lerp(BAY.y, LAPTOP_APPROACH.y, u);
+          fLift = 1; fOp = 1;
+          plugExt = easeInOut(seg(t, 5150, 5780));
+        } else if (t < 6380) {
+          // Crisp straight horizontal plug-in into MacBook Pro vertical left edge!
+          const u = easeInCubic(seg(t, 6000, 6380));
+          fx = lerp(LAPTOP_APPROACH.x, LAPTOP_FLUSH.x, u);
+          fy = LAPTOP_FLUSH.y;
+          fLift = 1 - u;
+          fOp = 1;
+          plugExt = 1;
+        } else if (t < 8050) {
+          // Plugged dead-flush into MacBook Pro!
+          fx = LAPTOP_FLUSH.x; fy = LAPTOP_FLUSH.y;
+          fLift = 0; fOp = 1; plugExt = 1;
+          portGlow = t < 7200 ? Math.max(0, 1 - (t - 6380) / 820) : 0;
+        } else if (t < 8420) {
+          // Clean horizontal unplug leftward
+          const u = easeOut(seg(t, 8050, 8420));
+          fx = lerp(LAPTOP_FLUSH.x, LAPTOP_APPROACH.x, u);
+          fy = LAPTOP_FLUSH.y;
+          fLift = u; fOp = 1;
+          plugExt = 1 - easeInOut(seg(t, 8180, 8420));
+        } else if (t < 8880) {
+          // Smooth exit upward
+          const u = easeInOut(seg(t, 8420, 8880));
+          fx = LAPTOP_APPROACH.x;
+          fy = lerp(LAPTOP_FLUSH.y, -22, u);
+          fLift = 1;
+          fOp = 1 - seg(t, 8580, 8880);
+          plugExt = 0;
+        } else {
+          fOp = 0;
+        }
+
+        placePiece(faFido, fx, fy, fLift, fOp);
+        if (faPlug) {
+          // 0 = completely tucked behind fingerprint body (left: 50%), 1 = extended 96% out of right (3 o'clock) edge!
+          faPlug.style.transform = `translate3d(${(plugExt * 96).toFixed(1)}%, 0, 0)`;
+        }
+        if (faBayRing) faBayRing.style.opacity = bayGlow.toFixed(3);
+        if (faPortRing) faPortRing.style.opacity = portGlow.toFixed(3);
+      }
+      requestAnimationFrame(renderTopDown);
+    }
+    requestAnimationFrame(renderTopDown);
+  }
+
+  /* ── 12 · Waitlist Forms ── */
+  function wireWaitlist(formId, inputId, noteId) {
+    const form = document.getElementById(formId);
+    const input = document.getElementById(inputId);
+    const note = document.getElementById(noteId);
+    form?.addEventListener('submit', e => {
+      e.preventDefault();
+      const mail = input?.value.trim();
+      if (!mail) return;
+      try { localStorage.setItem('klyk75_waitlist_email', mail); } catch (_) {}
+      if (note) { note.hidden = false; note.textContent = `✓ Reserved for ${mail} · Batch 01`; note.classList.add('is-done'); }
+      input.value = '';
+    });
+  }
+  wireWaitlist('hero-waitlist-form', 'hero-email', 'hero-waitlist-note');
+  wireWaitlist('bottom-waitlist-form', 'bottom-email', 'bottom-waitlist-note');
+})();

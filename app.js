@@ -1455,11 +1455,12 @@
     sceneMoreWrap.setAttribute('aria-hidden', String(!open));
   });
 
-  /* ── 10B · Swipeable Tech Specs Module Deck (Touch Swipe + Mouse Drag + Tab & Dot Sync) ── */
+  /* ── 10B · Swipeable Tech Specs Module Deck (Product Fade Preview + Touch Swipe + Mouse Drag + Tab Sync) ── */
   const specsTabsWrap = document.getElementById('specs-tabs');
   const specsTrack = document.getElementById('specs-track');
   const specTabs = [...document.querySelectorAll('#specs-tabs .spec-tab')];
   const specDots = [...document.querySelectorAll('#specs-dots i')];
+  const specPrevs = [...document.querySelectorAll('#specs-preview .spec-prev-img')];
   if (specsTrack && specTabs.length) {
     let specActive = 0;
     let specLockUntil = 0;
@@ -1479,6 +1480,7 @@
         }
       });
       specDots.forEach((d, i) => d.classList.toggle('is-on', i === specActive));
+      specPrevs.forEach((img, i) => img.classList.toggle('is-on', i === specActive));
     }
     let specRaf = 0;
     function goToSpec(idx) {
@@ -1547,13 +1549,22 @@
     specsTrack.addEventListener('pointercancel', endSpecDrag);
   }
 
-  /* ── 11 · Smooth Animated FAQ Accordion ── */
+  /* ── 11 · Smooth Animated FAQ Accordion + Show More / Less Toggle ── */
   document.querySelectorAll('#faq-list .faq-q').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
       const open = item.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(open));
     });
+  });
+
+  const faqMoreBtn = document.getElementById('faq-more-btn');
+  const faqMoreWrap = document.getElementById('faq-more-wrap');
+  faqMoreBtn?.addEventListener('click', () => {
+    const open = faqMoreWrap.classList.toggle('is-open');
+    faqMoreBtn.setAttribute('aria-expanded', String(open));
+    faqMoreBtn.setAttribute('aria-label', open ? 'Show fewer FAQ questions' : 'Show all FAQ questions');
+    faqMoreWrap.setAttribute('aria-hidden', String(!open));
   });
 
 })();

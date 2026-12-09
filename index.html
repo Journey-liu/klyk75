@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209p" />
+  <link rel="stylesheet" href="styles.css?v=20261209q" />
 </head>
 <body>
 
@@ -418,7 +418,7 @@
           <article class="dc-card">
             <div class="dc-img"><img src="assets/macro/ai.webp" alt="CNC knurled dial with amber base ring and glass LCD keys" loading="lazy" draggable="false" /></div>
             <h3 class="dc-title">Knurled dial</h3>
-            <p class="dc-desc">Scrub, zoom or resize. Glows amber while AI&nbsp;listens.</p>
+            <p class="dc-desc">Rotate to scrub or zoom. Press to flip LCD key&nbsp;pages.</p>
           </article>
           <article class="dc-card">
             <div class="dc-img"><img src="assets/macro/audio-faders.webp" alt="Rectangular machined metal faders and smoked glass amber VU window" loading="lazy" draggable="false" /></div>
@@ -438,7 +438,7 @@
           <article class="dc-card">
             <div class="dc-img"><img src="assets/macro/fido-bay.webp" alt="Magnetic 1.1U bay with three gold contacts and the fingerprint key lifted above it" loading="lazy" draggable="false" /></div>
             <h3 class="dc-title">Magnetic 1.1U bay</h3>
-            <p class="dc-desc">Three gold pins charge the fingerprint key or 2.4G&nbsp;receiver.</p>
+            <p class="dc-desc">Three flush gold pins charge the magnetic 1.1U fingerprint&nbsp;key.</p>
           </article>
         </div>
 
@@ -558,7 +558,7 @@
 
           <div class="mod-copy reveal">
             <h3 class="mod-h" data-split-words>Custom LCD deck for every app</h3>
-            <p class="mod-desc">Six customizable glass LCD keys—edit every icon, label and macro per app, plus a metal dial and AI&nbsp;voice.</p>
+            <p class="mod-desc">Six customizable glass LCD keys—edit every icon, label and macro per app, with a press-to-flip dial and AI&nbsp;voice.</p>
 
             <!-- 6 Clickable App Presets (AI · Coding · Video · Photo · Office · UI Design) -->
             <div class="ai-app-tabs" id="ai-app-tabs" role="tablist" aria-label="Switch app deck presets">
@@ -726,7 +726,7 @@
         <div class="ghost-word" data-drift="1" aria-hidden="true">REST</div>
         <div class="mod-center-inner reveal">
           <h3 class="mod-h" data-split-words>Magnetic rest, hidden storage</h3>
-          <p class="mod-desc center">Expands sideways with every module. Stashes spare Mac keycaps, receiver and puller under a soft&#8209;touch&nbsp;lid.</p>
+          <p class="mod-desc center">Included with every keyboard and side module. Stashes spare Mac keycaps, 2.4G receiver and puller under a soft&#8209;touch&nbsp;lid.</p>
 
           <!-- Interactive Open / Close Lid Stage -->
           <div class="wrist-anim-stage is-open" id="wrist-anim-stage" role="button" tabindex="0" aria-label="Toggle wrist rest lid open or closed">
@@ -823,7 +823,7 @@
       <div class="pins-inner reveal">
         <div class="pins-head">
           <h2 class="mod-h" data-split-words>Flat walls, three gold pins.</h2>
-          <p class="mod-desc center">Flush contacts power on only when snapped—one USB-C cable charges every module. Each module also carries its own battery to work independently when&nbsp;detached.</p>
+          <p class="mod-desc center">Flush contacts charge every attached module when the keyboard is plugged into USB-C. Each module also carries its own battery to work independently when&nbsp;detached.</p>
         </div>
 
         <!-- Verified Zero-Defect Studio Macros: 3 Flush Gold Side Pins + 3 LEDs Above Up-Arrow & Hidden Single-Cable Tunnel -->
@@ -927,15 +927,25 @@
       </div>
     </section>
 
-    <!-- 8B · TECH SPECS (SWIPEABLE PER-MODULE SPEC DECK + FULL ASSEMBLED DIMENSIONS) -->
+    <!-- 8B · TECH SPECS (FADING PRODUCT PREVIEW + SWIPEABLE PER-MODULE SPEC DECK) -->
     <section class="specs-sec" id="specs">
       <div class="specs-inner reveal">
         <h2 class="mod-h specs-title" data-split-words>Tech Specs</h2>
 
+        <div class="specs-preview-stage" id="specs-preview" aria-hidden="true">
+          <img class="spec-prev-img is-wide is-on" data-spec-idx="0" src="assets/hero_v2/host.webp?v=amber2" alt="" loading="lazy" draggable="false" />
+          <img class="spec-prev-img is-bar"  data-spec-idx="1" src="assets/hero_v2/eink.webp" alt="" loading="lazy" draggable="false" />
+          <img class="spec-prev-img is-tall" data-spec-idx="2" src="assets/hero_v2/ai.webp" alt="" loading="lazy" draggable="false" />
+          <img class="spec-prev-img is-tall" data-spec-idx="3" src="assets/hero_v2/calc.webp?v=amber2" alt="" loading="lazy" draggable="false" />
+          <img class="spec-prev-img is-tall" data-spec-idx="4" src="assets/hero_v2/audio.webp" alt="" loading="lazy" draggable="false" />
+          <img class="spec-prev-img is-bar"  data-spec-idx="5" src="assets/hero_v2/wrist.webp" alt="" loading="lazy" draggable="false" />
+          <img class="spec-prev-img is-mini" data-spec-idx="6" src="assets/hero/fido.webp" alt="" loading="lazy" draggable="false" />
+        </div>
+
         <div class="specs-tabs" id="specs-tabs" role="tablist" aria-label="Select module specifications">
           <button type="button" class="spec-tab is-on" data-spec-idx="0" role="tab" aria-selected="true">75% Keyboard</button>
           <button type="button" class="spec-tab" data-spec-idx="1" role="tab" aria-selected="false">E-Ink Bar</button>
-          <button type="button" class="spec-tab" data-spec-idx="2" role="tab" aria-selected="false">AI Console</button>
+          <button type="button" class="spec-tab" data-spec-idx="2" role="tab" aria-selected="false">LCD Deck</button>
           <button type="button" class="spec-tab" data-spec-idx="3" role="tab" aria-selected="false">Calculator</button>
           <button type="button" class="spec-tab" data-spec-idx="4" role="tab" aria-selected="false">Audio Deck</button>
           <button type="button" class="spec-tab" data-spec-idx="5" role="tab" aria-selected="false">Wrist Rest</button>
@@ -943,17 +953,17 @@
         </div>
 
         <div class="specs-track" id="specs-track" aria-label="Swipe horizontally to view each module's specifications">
-          <!-- 01 · 75% Keyboard + Full Modular Dimensions -->
+          <!-- 75% Keyboard + Full Modular Dimensions -->
           <article class="spec-card" data-spec-idx="0">
             <div class="spec-card-head">
               <span class="spec-card-name">KLYK 75 Host Keyboard</span>
-              <span class="spec-card-tag mono">01 / 07</span>
             </div>
             <dl class="spec-rows">
-              <div><dt>Chassis &amp; Mount</dt><dd>CNC 6063 aluminum · Gasket mount · 5° wedge</dd></div>
-              <div><dt>Switches</dt><dd>Pre-lubed silent linear · 3/5-pin hot-swap MX</dd></div>
+              <div><dt>Chassis &amp; Mount</dt><dd>Gunmetal CNC 6063 aluminum · Gasket mount · 5° wedge (16–28 mm)</dd></div>
+              <div><dt>Switches</dt><dd>Pre-lubed silent linear · 5-pin hot-swap MX</dd></div>
               <div><dt>Keycaps &amp; Backlight</dt><dd>Quiet dye-sub PBT · White LED backlight</dd></div>
-              <div><dt>Layout</dt><dd>Standard US ANSI 75% · Mac &amp; Windows</dd></div>
+              <div><dt>Layout &amp; Firmware</dt><dd>US ANSI 75% · VIA / QMK · Mac &amp; Windows</dd></div>
+              <div><dt>In the Box</dt><dd>325 mm storage wrist rest · 2.4G receiver · Mac keycaps</dd></div>
               <div><dt>Connectivity</dt><dd>2.4G (&lt;2ms) · Bluetooth 5.3 · USB-C</dd></div>
               <div><dt>Battery Life</dt><dd>2–3 weeks (LED off) · 2–3 days (LED on)</dd></div>
               <div><dt>Keyboard Size</dt><dd class="mono">325 × 135 mm</dd></div>
@@ -961,95 +971,89 @@
             </dl>
           </article>
 
-          <!-- 02 · E-Ink Focus Bar -->
+          <!-- E-Ink Focus Bar -->
           <article class="spec-card" data-spec-idx="1">
             <div class="spec-card-head">
               <span class="spec-card-name">E-Ink Focus Bar</span>
-              <span class="spec-card-tag mono">02 / 07</span>
             </div>
             <dl class="spec-rows">
-              <div><dt>Dimensions</dt><dd class="mono">325 × 40 mm · 20° angled wedge</dd></div>
+              <div><dt>Dimensions</dt><dd class="mono">325 × 40 mm · 20° wedge (28–42 mm)</dd></div>
               <div><dt>Display</dt><dd>Glare-free monochrome paper E-Ink strip</dd></div>
               <div><dt>Features</dt><dd>App shortcuts · Focus timer · Calendar sync</dd></div>
-              <div><dt>Cable Channel</dt><dd>Hidden underside USB-C routing tunnel</dd></div>
+              <div><dt>Cable Channel</dt><dd>Center underside USB-C pass-through tunnel</dd></div>
               <div><dt>Connectivity</dt><dd>2.4G · Bluetooth 5.3 · USB-C</dd></div>
-              <div><dt>Power &amp; Battery</dt><dd>5V magnetic pins or USB-C · 2–4 weeks</dd></div>
+              <div><dt>Power &amp; Battery</dt><dd>5V magnetic charge (USB-C plugged) or USB-C · 2–4 weeks</dd></div>
             </dl>
           </article>
 
-          <!-- 03 · AI Stream Console -->
+          <!-- Custom LCD Deck (AI Stream Console) -->
           <article class="spec-card" data-spec-idx="2">
             <div class="spec-card-head">
-              <span class="spec-card-name">AI Stream Console</span>
-              <span class="spec-card-tag mono">03 / 07</span>
+              <span class="spec-card-name">Custom LCD Deck</span>
             </div>
             <dl class="spec-rows">
-              <div><dt>Dimensions</dt><dd class="mono">88 × 135 mm · 5° wedge</dd></div>
-              <div><dt>Controls</dt><dd>Knurled metal dial · 6 glass LCD keys · AI voice key</dd></div>
-              <div><dt>Compatibility</dt><dd>Claude, Cursor, Codex, ChatGPT, Ollama &amp; more</dd></div>
-              <div><dt>Placement</dt><dd>Snaps to left or right side, or works detached</dd></div>
-              <div><dt>Connectivity</dt><dd>2.4G · Bluetooth 5.3 · USB-C (zero subscription)</dd></div>
-              <div><dt>Power &amp; Battery</dt><dd>5V magnetic pins or USB-C · 1–2 days standalone</dd></div>
+              <div><dt>Dimensions</dt><dd class="mono">88 × 135 mm · 5° wedge (16–28 mm)</dd></div>
+              <div><dt>Controls</dt><dd>6 glass LCD keys · 3-mode dial (rotate / press-to-page / lock) · AI voice</dd></div>
+              <div><dt>App Support</dt><dd>Any app (Claude, VS Code, Premiere, Photoshop, Excel, Figma &amp; more)</dd></div>
+              <div><dt>Onboard Cache</dt><dd>16MB local Flash · Instant page swap · Auto-dim &amp; sleep</dd></div>
+              <div><dt>Included</dt><dd>Matching 88 × 75 mm magnetic side wrist rest</dd></div>
+              <div><dt>Connectivity &amp; Battery</dt><dd>2.4G · Bluetooth 5.3 · USB-C · 1–2 days standalone</dd></div>
             </dl>
           </article>
 
-          <!-- 04 · Wireless Calculator -->
+          <!-- Wireless Calculator -->
           <article class="spec-card" data-spec-idx="3">
             <div class="spec-card-head">
               <span class="spec-card-name">Wireless Calculator</span>
-              <span class="spec-card-tag mono">04 / 07</span>
             </div>
             <dl class="spec-rows">
-              <div><dt>Dimensions</dt><dd class="mono">88 × 135 mm · 5° wedge</dd></div>
-              <div><dt>Modes</dt><dd>Standalone calculator ↔ Wireless PC numpad</dd></div>
-              <div><dt>Display &amp; Key</dt><dd>Monochrome 7-segment LCD · Translucent SEND key</dd></div>
-              <div><dt>Placement</dt><dd>Snaps to left or right side, or works detached</dd></div>
+              <div><dt>Dimensions</dt><dd class="mono">88 × 135 mm · 5° wedge (16–28 mm)</dd></div>
+              <div><dt>Modes</dt><dd>PC numpad (default on wake, configurable) ↔ Standalone calculator</dd></div>
+              <div><dt>Display &amp; SEND Key</dt><dd>7-segment LCD · SEND types stored result in both modes</dd></div>
+              <div><dt>Included</dt><dd>Matching 88 × 75 mm magnetic side wrist rest</dd></div>
               <div><dt>Connectivity</dt><dd>2.4G · Bluetooth 5.3 · USB-C</dd></div>
-              <div><dt>Power &amp; Battery</dt><dd>5V magnetic pins or USB-C · 2–3 weeks</dd></div>
+              <div><dt>Power &amp; Battery</dt><dd>5V magnetic charge or USB-C · 2–3 weeks</dd></div>
             </dl>
           </article>
 
-          <!-- 05 · Audio Deck -->
+          <!-- Audio Deck -->
           <article class="spec-card" data-spec-idx="4">
             <div class="spec-card-head">
               <span class="spec-card-name">Audio Deck</span>
-              <span class="spec-card-tag mono">05 / 07</span>
             </div>
             <dl class="spec-rows">
-              <div><dt>Dimensions</dt><dd class="mono">88 × 135 mm · 5° wedge</dd></div>
-              <div><dt>Faders &amp; Meters</dt><dd>3 CNC metal faders (Main / App / Voice) · Amber VU</dd></div>
+              <div><dt>Dimensions</dt><dd class="mono">88 × 135 mm · 5° wedge (16–28 mm)</dd></div>
+              <div><dt>Faders &amp; Meters</dt><dd>3 CNC metal faders (Main / App / Voice) · Amber VU meters</dd></div>
+              <div><dt>Smart Pickup</dt><dd>Soft Takeover on APP fader—zero volume jumps on app switch</dd></div>
               <div><dt>Quick Keys</dt><dd>One-tap OUTPUT / INPUT switch · MIC &amp; ALL MUTE</dd></div>
-              <div><dt>Placement</dt><dd>Snaps to left or right side, or works detached</dd></div>
-              <div><dt>Connectivity</dt><dd>2.4G · Bluetooth 5.3 · USB-C</dd></div>
-              <div><dt>Power &amp; Battery</dt><dd>5V magnetic pins or USB-C · 1–2 weeks</dd></div>
+              <div><dt>Included</dt><dd>Matching 88 × 75 mm magnetic side wrist rest</dd></div>
+              <div><dt>Connectivity &amp; Battery</dt><dd>2.4G · Bluetooth 5.3 · USB-C · 1–2 weeks</dd></div>
             </dl>
           </article>
 
-          <!-- 06 · Magnetic Wrist Rest -->
+          <!-- Magnetic Storage Wrist Rest -->
           <article class="spec-card" data-spec-idx="5">
             <div class="spec-card-head">
               <span class="spec-card-name">Magnetic Storage Wrist Rest</span>
-              <span class="spec-card-tag mono">06 / 07</span>
             </div>
             <dl class="spec-rows">
-              <div><dt>Dimensions</dt><dd class="mono">325 × 75 mm main · 88 × 75 mm extensions</dd></div>
-              <div><dt>Slope Profile</dt><dd>9 mm front to 16 mm rear ergonomic taper</dd></div>
-              <div><dt>Top Cover</dt><dd>Soft-touch magnetic lift-off lid</dd></div>
-              <div><dt>Hidden Storage</dt><dd>2.4G receiver · USB-C adapter · Mac caps · Puller</dd></div>
+              <div><dt>Included Standard</dt><dd class="mono">325 × 75 mm with keyboard · 88 × 75 mm with every side module</dd></div>
+              <div><dt>Slope Profile</dt><dd>9 mm front to 16 mm rear flush taper</dd></div>
+              <div><dt>Top Cover</dt><dd>Soft-touch liquid silicone magnetic lift-off lid</dd></div>
+              <div><dt>Hidden Storage</dt><dd>2.4G receiver · USB-C adapter · 4 Mac keycaps · 2-in-1 puller</dd></div>
               <div><dt>Electronics</dt><dd>Zero electronics · Pure magnetic alignment</dd></div>
             </dl>
           </article>
 
-          <!-- 07 · 1.1U Fingerprint Key -->
+          <!-- 1.1U Fingerprint Key -->
           <article class="spec-card" data-spec-idx="6">
             <div class="spec-card-head">
               <span class="spec-card-name">1.1U Sapphire Fingerprint Key</span>
-              <span class="spec-card-tag mono">07 / 07</span>
             </div>
             <dl class="spec-rows">
               <div><dt>Dimensions</dt><dd class="mono">21 × 19 × 11.5 mm (1.1U keycap size)</dd></div>
-              <div><dt>Sensor</dt><dd>Sapphire glass capacitive biometric sensor</dd></div>
-              <div><dt>Interface</dt><dd>3-pin magnetic bay + slide-out portable USB-C</dd></div>
+              <div><dt>Sensor</dt><dd>Match-on-Chip sapphire capacitive biometric sensor</dd></div>
+              <div><dt>Interface</dt><dd>3-pin magnetic charging bay + slide-out portable USB-C</dd></div>
               <div><dt>Standards</dt><dd>Windows Hello &amp; FIDO2 passkey</dd></div>
               <div><dt>OS Support</dt><dd>Windows supported · Not supported on macOS / iOS</dd></div>
             </dl>
@@ -1062,7 +1066,7 @@
       </div>
     </section>
 
-    <!-- 9 · FAQ (SMOOTH ANIMATED ACCORDION) -->
+    <!-- 9 · FAQ (SMOOTH ANIMATED ACCORDION + COLLAPSIBLE MORE LIST) -->
     <section class="faq-sec" id="faq">
       <div class="faq-inner reveal">
         <h2 class="mod-h faq-title" data-split-words>FAQ</h2>
@@ -1083,7 +1087,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">One USB-C cable plugged into the main keyboard charges every attached module at 5V through the three flush gold magnetic pins, routing cleanly out the back through the E-Ink bar's underside channel. Every module also has its own USB-C port and Bluetooth 5.3, so even without the keyboard or receiver, you can still charge and connect any standalone module via Bluetooth or&nbsp;USB-C.</p>
+              <p class="faq-a">When the main keyboard is plugged into USB-C power, the three flush gold pins automatically charge every attached module at 5V—while running wirelessly, each module uses its own battery so the keyboard never drains. Every module also has its own USB-C port and Bluetooth 5.3, so standalone modules work and charge with any&nbsp;computer.</p>
             </div></div>
           </div>
 
@@ -1093,17 +1097,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Yes. You don't have to buy the full bundle upfront—start with the 75% keyboard alone and add any module individually whenever you want, or pick up standalone modules on their&nbsp;own.</p>
-            </div></div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Can the AI, Calculator, and Audio modules snap onto either side?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Yes. All side modules share symmetrical magnetic rails and flush contacts, so you can snap the AI Console, Calculator, or Audio Deck onto either the left or right side of the keyboard in any&nbsp;order.</p>
+              <p class="faq-a">Yes. Start with the 75% keyboard alone and add any module whenever you want—or pick up standalone modules on their own. The keyboard includes the 325 mm storage wrist rest, and every side module includes its matching 88 mm side wrist rest so any combo stays flush out of the&nbsp;box.</p>
             </div></div>
           </div>
 
@@ -1113,17 +1107,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Yes. One 2.4G micro receiver links the keyboard and all modules simultaneously at &lt;2ms latency. If you connect via Bluetooth without the receiver, snapped modules stay active through the keyboard, and detached modules can still connect directly to your computer via their own built-in Bluetooth&nbsp;5.3.</p>
-            </div></div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>How long does the battery last on a single charge?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">On a single charge, the 75% keyboard (backlight off), E-Ink bar, and Calculator run for roughly 2–3 weeks; the Audio Deck runs 1–2 weeks; and the AI Console with 6 backlit glass LCD keys lasts 1–2 days standalone. Snap modules onto the keyboard anytime to top them all up with one&nbsp;cable.</p>
+              <p class="faq-a">Yes. One 2.4G micro receiver links the keyboard and all modules simultaneously at &lt;2ms latency. Because magnetic contacts are power-only, if you prefer Bluetooth without the receiver, the keyboard and each module simply pair independently via their own built-in Bluetooth 5.3—never dropping out when moved or&nbsp;detached.</p>
             </div></div>
           </div>
 
@@ -1133,59 +1117,89 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Yes. The 75% host uses a CNC 6063 aluminum chassis, gasket mount, white LED backlight, quiet dye-sub PBT keycaps, and ships with one tuned pre-lubed silent linear switch. Its 3-pin &amp; 5-pin hot-swap MX sockets let you swap in any standard MX switch in&nbsp;minutes.</p>
+              <p class="faq-a">Yes. Launch Batch 01 ships in gunmetal CNC 6063 aluminum with gasket mount, white LED backlight, quiet dye-sub PBT keycaps, and one pre-lubed silent linear switch. Full 5-pin hot-swap MX sockets let you swap in any standard MX switch in&nbsp;minutes.</p>
             </div></div>
           </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Can I customize keymaps, LCD icons, and audio faders?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Yes. KLYK 75 supports driver-free web configuration and a companion desktop app to remap keys, upload custom icons to the 6 AI LCD keys, and bind Audio Deck faders to specific&nbsp;apps.</p>
-            </div></div>
-          </div>
+          <div class="faq-more-wrap" id="faq-more-wrap" aria-hidden="true">
+            <div class="faq-more-inner">
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Can I customize the 6 LCD keys for any app—and is there a subscription?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner">
+                  <p class="faq-a">Yes, with zero subscription. Every glass LCD key lets you customize its icon, label, and macro across Claude, VS Code, Premiere, Photoshop, Excel, Figma, Cursor, Ollama, or any shortcut. Press the top dial to flip pages manually or let it auto-switch with your active&nbsp;app.</p>
+                </div></div>
+              </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Does the AI Stream Console require a subscription?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">No. Zero subscription and zero vendor lock-in. Map the six glass LCD keys and voice button directly to Claude, Cursor, Codex, ChatGPT, Ollama, Antigravity, ComfyUI, or any custom&nbsp;shortcut.</p>
-            </div></div>
-          </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Can the LCD Deck, Calculator, and Audio modules snap onto either side?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner">
+                  <p class="faq-a">Yes. All three 88 mm side modules share symmetrical magnetic walls and flush contacts, so you can snap them onto either the left or right side of the keyboard in any&nbsp;order.</p>
+                </div></div>
+              </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Which keyboard layout is offered at launch (ANSI / ISO)?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Launch Batch 01 ships exclusively in the standard US ANSI 75% layout shown across this&nbsp;page.</p>
-            </div></div>
-          </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>How long does the battery last on a single charge?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner">
+                  <p class="faq-a">On a single charge, the 75% keyboard (LED off), E-Ink bar, and Calculator run roughly 2–3 weeks; the Audio Deck runs 1–2 weeks; and the LCD Deck lasts 1–2 days standalone with automatic dim and sleep. Plug USB-C into the keyboard anytime to top up all attached modules with one&nbsp;cable.</p>
+                </div></div>
+              </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Does it support both macOS and Windows?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Yes. Both layouts are supported natively, and spare Mac Cmd / Opt keycaps, the 2.4G dongle slot, and a keycap puller store inside the magnetic wrist&nbsp;rest.</p>
-            </div></div>
-          </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>What software configures keymaps, LCD keys, and audio faders?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner">
+                  <p class="faq-a">The 75% keyboard supports open VIA / QMK remapping. The LCD Deck, E-Ink bar, Audio Deck (including Soft Takeover on the APP fader), and Calculator wake mode are configured through KLYK Bridge—our lightweight, no-login app for Windows and&nbsp;macOS.</p>
+                </div></div>
+              </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Can I use the 1.1U fingerprint key on my laptop or Mac?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p class="faq-a">Yes on Windows laptops—lift it out of the keyboard's top-right magnetic bay and slide out the built-in USB-C plug for portable Windows Hello and FIDO2 passkey login. Note: the fingerprint module is not supported on macOS or&nbsp;iOS.</p>
-            </div></div>
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Which keyboard layout is offered at launch (ANSI / ISO)?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner">
+                  <p class="faq-a">Launch Batch 01 ships exclusively in gunmetal CNC aluminum with the standard US ANSI 75% layout shown across this&nbsp;page.</p>
+                </div></div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Does it support both macOS and Windows?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner">
+                  <p class="faq-a">Yes. Both macOS and Windows layouts are supported natively, and four spare Mac Cmd / Opt keycaps, the 2.4G dongle, USB-C adapter, and 2-in-1 puller come stored inside the included magnetic wrist&nbsp;rest.</p>
+                </div></div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Can I use the 1.1U fingerprint key on my laptop or Mac?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner">
+                  <p class="faq-a">Yes on Windows laptops—lift it out of the keyboard's top-right magnetic bay and slide out the built-in USB-C plug for portable Windows Hello and FIDO2 passkey login. Note: the fingerprint module is not supported on macOS or&nbsp;iOS.</p>
+                </div></div>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <div class="faq-more-ctrl">
+          <button type="button" class="scene-more-btn faq-more-btn" id="faq-more-btn" aria-expanded="false" aria-controls="faq-more-wrap" aria-label="Show all FAQ questions">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -1217,6 +1231,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261209p"></script>
+  <script src="app.js?v=20261209q"></script>
 </body>
 </html>

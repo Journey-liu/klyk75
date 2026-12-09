@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209n" />
+  <link rel="stylesheet" href="styles.css?v=20261209p" />
 </head>
 <body>
 
@@ -540,64 +540,67 @@
         </div>
       </section>
 
-      <!-- 03 · AI STREAM CONSOLE (AUTHENTIC UNIVERSAL 6 LCD KEYS + TACTILE PRESS + CLEAR EXPLANATION) -->
+      <!-- 03 · CUSTOMIZABLE LCD DECK (6 CLICKABLE APPS · LIVE REWRITABLE GLASS LCD KEYS · TEXT & VISUAL EFFECT STAGE) -->
       <section class="mod-band">
-        <div class="ghost-word" data-drift="-1" aria-hidden="true">SPEAK</div>
+        <div class="ghost-word" data-drift="-1" aria-hidden="true">DECK</div>
         <div class="mod-split">
           <div class="hw-ai-live reveal" id="hw-ai-live">
-            <img src="assets/cut/u-ai.webp" alt="AI Stream Console front view" loading="lazy" />
+            <img src="assets/cut/u-ai.webp" alt="Customizable LCD Deck module front view" loading="lazy" />
             <button type="button" class="ai-hw-trigger" id="ai-voice-btn" data-ai-key="voice" title="Tap orange AI voice key" aria-label="Trigger AI voice"></button>
-            <!-- Real Tactile Clickable Hotspots over the 6 Glass LCD Keys (Fixed Authentic Spec Legends) -->
-            <button type="button" class="ai-key-hit k1" data-ai-key="code" aria-label="Code key"><span></span></button>
-            <button type="button" class="ai-key-hit k2" data-ai-key="rewrite" aria-label="Rewrite key"><span></span></button>
-            <button type="button" class="ai-key-hit k3" data-ai-key="translate" aria-label="Translate key"><span></span></button>
-            <button type="button" class="ai-key-hit k4" data-ai-key="summary" aria-label="Summary key"><span></span></button>
-            <button type="button" class="ai-key-hit k5" data-ai-key="accept" aria-label="Accept key"><span></span></button>
-            <button type="button" class="ai-key-hit k6" data-ai-key="terminal" aria-label="Terminal key"><span></span></button>
+            <!-- 6 Live Customizable Glass LCD Keys (Dynamically Switch Icons & Labels per App!) -->
+            <button type="button" class="ai-key-hit k1" data-slot="0" aria-label="LCD key 1"><span class="ai-lcd-face"></span></button>
+            <button type="button" class="ai-key-hit k2" data-slot="1" aria-label="LCD key 2"><span class="ai-lcd-face"></span></button>
+            <button type="button" class="ai-key-hit k3" data-slot="2" aria-label="LCD key 3"><span class="ai-lcd-face"></span></button>
+            <button type="button" class="ai-key-hit k4" data-slot="3" aria-label="LCD key 4"><span class="ai-lcd-face"></span></button>
+            <button type="button" class="ai-key-hit k5" data-slot="4" aria-label="LCD key 5"><span class="ai-lcd-face"></span></button>
+            <button type="button" class="ai-key-hit k6" data-slot="5" aria-label="LCD key 6"><span class="ai-lcd-face"></span></button>
           </div>
 
           <div class="mod-copy reveal">
-            <h3 class="mod-h" data-split-words>Voice &amp; macro deck for any AI</h3>
-            <p class="mod-desc">Six customizable glass LCD keys and one-tap voice input. Works with any AI—zero&nbsp;subscription.</p>
+            <h3 class="mod-h" data-split-words>Custom LCD deck for every app</h3>
+            <p class="mod-desc">Six customizable glass LCD keys—edit every icon, label and macro per app, plus a metal dial and AI&nbsp;voice.</p>
 
-            <!-- Compatible AI Apps (Clean Static Icon Row — Does Not Fake Per-App Key Rewrites) -->
-            <div class="compat-icons-row">
-              <div class="compat-app">
+            <!-- 6 Clickable App Presets (AI · Coding · Video · Photo · Office · UI Design) -->
+            <div class="ai-app-tabs" id="ai-app-tabs" role="tablist" aria-label="Switch app deck presets">
+              <button type="button" class="ai-app-btn is-on" data-deck-app="claude" role="tab" aria-selected="true">
                 <span class="tab-ic ic-claude"><img src="assets/logos/claude.svg" alt="" draggable="false" /></span>
                 <span>Claude</span>
-              </div>
-              <div class="compat-app">
-                <span class="tab-ic ic-cursor"><img src="assets/logos/cursor.svg" alt="" draggable="false" /></span>
-                <span>Cursor</span>
-              </div>
-              <div class="compat-app">
-                <span class="tab-ic ic-gpt"><img src="assets/logos/chatgpt.svg" alt="" draggable="false" /></span>
-                <span>ChatGPT</span>
-              </div>
-              <div class="compat-app">
-                <span class="tab-ic ic-ollama"><img src="assets/logos/ollama.svg" alt="" draggable="false" /></span>
-                <span>Ollama</span>
-              </div>
-              <div class="compat-app">
-                <span class="tab-ic ic-antigravity"><img src="assets/logos/antigravity.svg" alt="" draggable="false" /></span>
-                <span>Antigravity</span>
-              </div>
-              <div class="compat-app">
-                <span class="tab-ic ic-comfyui"><img src="assets/logos/comfyui.svg" alt="" draggable="false" /></span>
-                <span>ComfyUI</span>
-              </div>
+              </button>
+              <button type="button" class="ai-app-btn" data-deck-app="vscode" role="tab" aria-selected="false">
+                <span class="tab-ic ic-vscode"><img src="assets/logos/vscode.svg" alt="" draggable="false" /></span>
+                <span>VS Code</span>
+              </button>
+              <button type="button" class="ai-app-btn" data-deck-app="premiere" role="tab" aria-selected="false">
+                <span class="tab-ic ic-pr"><img src="assets/logos/premiere.svg" alt="" draggable="false" /></span>
+                <span>Premiere</span>
+              </button>
+              <button type="button" class="ai-app-btn" data-deck-app="photoshop" role="tab" aria-selected="false">
+                <span class="tab-ic ic-ps"><img src="assets/logos/photoshop.svg" alt="" draggable="false" /></span>
+                <span>Photoshop</span>
+              </button>
+              <button type="button" class="ai-app-btn" data-deck-app="excel" role="tab" aria-selected="false">
+                <span class="tab-ic ic-excel"><img src="assets/logos/excel.svg" alt="" draggable="false" /></span>
+                <span>Excel</span>
+              </button>
+              <button type="button" class="ai-app-btn" data-deck-app="figma" role="tab" aria-selected="false">
+                <span class="tab-ic ic-figma"><img src="assets/logos/figma.svg" alt="" draggable="false" /></span>
+                <span>Figma</span>
+              </button>
             </div>
 
-            <!-- Live Interactive AI Workflow Dialog synced with the physical keys on the left -->
-            <div class="ai-demo-box" id="ai-demo-box" role="region" aria-live="polite" aria-label="Interactive AI key demonstration">
+            <!-- Live Interactive Output & Visual Effect Preview synced with the 6 LCD keys -->
+            <div class="ai-demo-box" id="ai-demo-box" role="region" aria-live="polite" aria-label="Interactive LCD key demonstration">
               <div class="ai-demo-bar">
                 <span class="ai-demo-key mono" id="ai-demo-key">AI Voice</span>
                 <span class="ai-demo-wave" id="ai-demo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
                 <span class="ai-demo-app mono" id="ai-demo-app">Claude</span>
               </div>
-              <div class="ai-demo-body">
-                <p class="ai-demo-in" id="ai-demo-in"></p>
-                <p class="ai-demo-out"><span id="ai-demo-out"></span><i class="ai-demo-caret" aria-hidden="true"></i></p>
+              <div class="ai-demo-body" id="ai-demo-body">
+                <div class="ai-text-stage" id="ai-text-stage">
+                  <p class="ai-demo-in" id="ai-demo-in"></p>
+                  <p class="ai-demo-out"><span id="ai-demo-out"></span><i class="ai-demo-caret" aria-hidden="true"></i></p>
+                </div>
+                <div class="ai-fx-stage" id="ai-fx-stage" hidden></div>
               </div>
             </div>
           </div>
@@ -1214,6 +1217,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261209n"></script>
+  <script src="app.js?v=20261209p"></script>
 </body>
 </html>

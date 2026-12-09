@@ -1231,9 +1231,15 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .mod-band.is-flip .mod-copy { order: 1; }
 .mod-copy { display: flex; flex-direction: column; align-items: flex-start; }
 
-/* 03 AI Stream Console (Authentic Fixed Spec Glass Keys + Real Click Feedback) */
-.hw-ai-live { position: relative; width: min(390px, 100%); margin: 0 auto; filter: drop-shadow(0 34px 48px rgba(0, 0, 0, 0.88)); }
-.hw-ai-live img { width: 100%; }
+/* 03 Customizable LCD Deck (6 Live Rewritable OLED Glass Keys + 6 Clickable Apps + Text/Visual Preview Stage) */
+.hw-ai-live {
+  position: relative;
+  width: min(390px, 100%);
+  margin: 0 auto;
+  container-type: inline-size;
+  filter: drop-shadow(0 34px 48px rgba(0, 0, 0, 0.88));
+}
+.hw-ai-live > img { width: 100%; }
 .ai-hw-trigger {
   position: absolute;
   left: 54%; top: 10%; width: 38%; height: 18%;
@@ -1246,39 +1252,114 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 }
 .ai-key-hit {
   position: absolute;
-  width: 38%; height: 18.6%;
-  border-radius: 8px;
+  width: 39.2%; height: 18.8%;
+  padding: 0;
+  border-radius: 9px;
   background: transparent;
-  transition: box-shadow 0.2s, transform 0.14s, background 0.2s;
+  transition: box-shadow 0.2s, transform 0.14s;
+}
+.ai-key-hit.k1 { left: 8.2%;  top: 31.6%; }
+.ai-key-hit.k2 { left: 52.8%; top: 31.6%; }
+.ai-key-hit.k3 { left: 8.2%;  top: 52.9%; }
+.ai-key-hit.k4 { left: 52.8%; top: 52.9%; }
+.ai-key-hit.k5 { left: 8.2%;  top: 74.3%; }
+.ai-key-hit.k6 { left: 52.8%; top: 74.3%; }
+
+/* Real OLED Glass Face seated pixel-exact inside the photographed silver-glass key bezel */
+.ai-lcd-face {
+  position: absolute;
+  inset: 9.2% 6.2% 9.8% 6.2%;
+  border-radius: 5.5px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.015) 34%, transparent 50%),
+    radial-gradient(ellipse 80% 70% at 50% 42%, #13151b 0%, #050608 86%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.4cqw;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.14s ease, filter 0.14s ease, background-color 0.2s;
+}
+.hw-ai-live.is-flip .ai-lcd-face {
+  opacity: 0.22;
+  filter: brightness(1.8);
+}
+.ai-lcd-ic {
+  width: 11.2cqw;
+  height: 11.2cqw;
+  display: block;
+  color: #f4f6fa;
+  transition: color 0.2s, transform 0.18s;
+}
+.ai-lcd-lbl {
+  font-family: var(--font-display);
+  font-size: 5.1cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+.ai-key-hit:hover .ai-lcd-face {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 50%),
+    radial-gradient(ellipse 80% 70% at 50% 42%, #1b1e26 0%, #08090d 86%);
 }
 .ai-key-hit.is-hit, .ai-key-hit:active {
-  transform: scale(0.95);
-  background: rgba(232, 86, 26, 0.12);
-  box-shadow: 0 0 18px rgba(232, 86, 26, 0.45), inset 0 0 0 1.8px rgba(232, 86, 26, 0.92), inset 0 4px 12px rgba(0, 0, 0, 0.65);
+  transform: scale(0.955);
+  box-shadow: 0 0 20px rgba(232, 86, 26, 0.48), inset 0 0 0 1.8px rgba(232, 86, 26, 0.92);
 }
-.ai-key-hit.k1 { left: 8.8%;  top: 32%; }
-.ai-key-hit.k2 { left: 53.4%; top: 32%; }
-.ai-key-hit.k3 { left: 8.8%;  top: 53.3%; }
-.ai-key-hit.k4 { left: 53.4%; top: 53.3%; }
-.ai-key-hit.k5 { left: 8.8%;  top: 74.6%; }
-.ai-key-hit.k6 { left: 53.4%; top: 74.6%; }
+.ai-key-hit.is-hit .ai-lcd-face {
+  background:
+    linear-gradient(180deg, rgba(255, 160, 100, 0.14) 0%, transparent 45%),
+    radial-gradient(ellipse 85% 75% at 50% 45%, #231610 0%, #090605 88%);
+}
+.ai-key-hit.is-hit .ai-lcd-ic { color: #ff9a62; }
 
-.compat-icons-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 28px;
-  padding: 20px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+/* 6 Clickable App Preset Buttons (AI · Coding · Video · Photo · Office · UI Design) */
+.ai-app-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
   width: 100%;
-  max-width: 480px;
+  max-width: 540px;
 }
+.ai-app-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.14s;
+}
+.ai-app-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.055);
+}
+.ai-app-btn.is-on {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgba(232, 86, 26, 0.15);
+  box-shadow: 0 0 18px rgba(232, 86, 26, 0.18);
+}
+.ai-app-btn:active { transform: scale(0.98); }
+.ic-pr { background: #14122b; }
 
-/* Live Interactive AI Workflow Dialog Box */
+/* Live Interactive Text & Visual Micro-UI Effect Preview Stage */
 .ai-demo-box {
   width: 100%;
-  max-width: 520px;
-  margin-top: 22px;
+  max-width: 540px;
+  margin-top: 18px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
@@ -1292,7 +1373,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 18px;
+  padding: 11px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.025);
 }
@@ -1304,6 +1385,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   border-radius: 5px;
   background: rgba(232, 86, 26, 0.2);
   border: 1px solid rgba(232, 86, 26, 0.55);
+  white-space: nowrap;
 }
 .ai-demo-wave {
   display: inline-flex;
@@ -1333,26 +1415,28 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .ai-demo-app {
   margin-left: auto;
   font-size: 19px;
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
 }
 .ai-demo-body {
-  padding: 16px 18px 18px;
-  min-height: 126px;
+  padding: 16px 18px;
+  min-height: 146px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
 }
+.ai-text-stage[hidden], .ai-fx-stage[hidden] { display: none; }
+.ai-text-stage { display: flex; flex-direction: column; gap: 8px; }
 .ai-demo-in {
   margin: 0;
   font-size: 19px;
-  line-height: 1.45;
+  line-height: 1.42;
   color: rgba(255, 255, 255, 0.52);
 }
 .ai-demo-out {
   margin: 0;
   font-size: 19px;
-  line-height: 1.48;
+  line-height: 1.46;
   color: rgba(255, 255, 255, 0.96);
 }
 .ai-demo-caret {
@@ -1364,6 +1448,185 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   background: var(--accent);
   animation: caretBlink 0.9s steps(1) infinite;
 }
+
+/* Rich App-Specific Visual Effects inside .ai-fx-stage */
+.ai-fx-stage { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.fx-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 19px;
+  color: rgba(255, 255, 255, 0.88);
+}
+.fx-tag {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+.fx-tag.is-green { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+.fx-tag.is-purple { background: rgba(162, 89, 255, 0.18); color: #d8b4fe; }
+.fx-tag.is-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.fx-tag.is-amber { background: rgba(232, 86, 26, 0.22); color: #fdba74; }
+
+/* Premiere NLE Timeline */
+.fx-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 10px;
+  border-radius: 7px;
+  background: #0c0d12;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.fx-track-row { display: flex; align-items: center; gap: 6px; height: 26px; }
+.fx-trk-lbl { width: 26px; font-family: var(--font-mono); font-size: 13px; color: rgba(255, 255, 255, 0.45); flex-shrink: 0; }
+.fx-clips { flex: 1; display: flex; align-items: stretch; gap: 4px; height: 100%; position: relative; }
+.fx-clip {
+  border-radius: 4px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 0.45s var(--ease);
+}
+.fx-clip-v { background: linear-gradient(90deg, #3b3f9e, #5955d6); border: 1px solid rgba(165, 160, 255, 0.45); }
+.fx-clip-v.is-grade { background: linear-gradient(90deg, #0f766e, #d97706); border-color: rgba(253, 186, 116, 0.7); }
+.fx-clip-a { background: linear-gradient(90deg, #115e59, #0f766e); border: 1px solid rgba(94, 234, 212, 0.4); }
+.fx-playhead {
+  position: absolute;
+  top: 0; bottom: 0; left: 52%;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(232, 86, 26, 0.9);
+  pointer-events: none;
+}
+.fx-marker-pin {
+  position: absolute;
+  top: 2px; left: calc(52% - 5px);
+  width: 10px; height: 10px;
+  background: #38bdf8;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px #38bdf8;
+}
+.fx-cut-flash { animation: fxCutPop 0.45s var(--ease); }
+@keyframes fxCutPop { 0% { filter: brightness(2.2); } 100% { filter: brightness(1); } }
+
+/* Progress Bar (Premiere / PS / Figma Export) */
+.fx-prog-wrap {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.fx-prog-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #fb923c);
+  transform-origin: left;
+  animation: fxProgGrow 0.65s var(--ease);
+}
+@keyframes fxProgGrow { from { transform: scaleX(0.08); } to { transform: scaleX(1); } }
+
+/* Photoshop Layers / Brush / Curves */
+.fx-layers { display: flex; flex-direction: column; gap: 6px; }
+.fx-layer-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 16px; color: rgba(255, 255, 255, 0.72);
+}
+.fx-layer-row.is-new {
+  background: rgba(49, 168, 255, 0.14);
+  border-color: rgba(49, 168, 255, 0.55);
+  color: #fff;
+  animation: fxSlideIn 0.35s var(--ease);
+}
+@keyframes fxSlideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.fx-thumb {
+  width: 22px; height: 18px; border-radius: 3px; flex-shrink: 0;
+  background: linear-gradient(135deg, #31a8ff, #1d4ed8);
+}
+.fx-thumb.is-mask { background: radial-gradient(circle, #fff 44%, #000 46%); border: 1px solid rgba(255, 255, 255, 0.35); }
+.fx-curves-svg { width: 100%; height: 64px; display: block; border-radius: 6px; background: #0b0d12; border: 1px solid rgba(255, 255, 255, 0.1); }
+.fx-brush-row { display: flex; align-items: center; gap: 16px; }
+.fx-brush-dot {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(49,168,255,0.45) 55%, transparent 74%);
+  border: 1.5px dashed rgba(255, 255, 255, 0.65);
+  animation: fxCutPop 0.4s var(--ease);
+}
+
+/* Excel Grid & Animated Bar Chart */
+.fx-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+.fx-grid span {
+  padding: 6px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+}
+.fx-grid span.is-hd { background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.5); }
+.fx-grid span.is-hi { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; font-weight: 600; animation: fxCutPop 0.45s var(--ease); }
+.fx-bars {
+  display: flex; align-items: flex-end; gap: 12px; height: 64px;
+  padding: 6px 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.fx-bars i {
+  flex: 1; display: block; border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #34d399, #059669);
+  transform-origin: bottom;
+  animation: fxBarRise 0.5s var(--ease);
+}
+.fx-bars i:last-child { background: linear-gradient(180deg, #fb923c, var(--accent)); }
+@keyframes fxBarRise { from { transform: scaleY(0.12); } to { transform: scaleY(1); } }
+
+/* Figma Auto Layout / Component / Prototype Canvas */
+.fx-canvas {
+  position: relative;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 12px;
+  border-radius: 7px;
+  background: #0c0d12;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.fx-canvas.is-comp { border-color: #a259ff; box-shadow: inset 0 0 0 1px rgba(162, 89, 255, 0.4); }
+.fx-canvas.is-frame { border: 1.5px dashed #38bdf8; }
+.fx-card-mini {
+  flex: 1; height: 36px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 13px; color: rgba(255, 255, 255, 0.85);
+  animation: fxSnapIn 0.42s var(--ease);
+}
+.fx-card-mini.is-accent { border-color: rgba(232, 86, 26, 0.7); background: rgba(232, 86, 26, 0.16); color: #fff; }
+@keyframes fxSnapIn { from { transform: translateY(6px) scale(0.95); opacity: 0.5; } to { transform: translateY(0) scale(1); opacity: 1; } }
+.fx-gap-badge {
+  font-family: var(--font-mono); font-size: 12px; color: #f472b6;
+  padding: 1px 4px; border-radius: 3px; background: rgba(244, 114, 182, 0.16);
+}
+.fx-proto-arrow { color: #38bdf8; font-family: var(--font-mono); font-size: 16px; font-weight: 700; }
 .compat-app {
   display: inline-flex;
   align-items: center;
@@ -2769,29 +3032,45 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
     top: 4%;
   }
 
-  /* 03 · AI Console Effect Dialog + 3×2 Centered App Grid */
-  .ai-demo-box {
+  /* 03 · Custom LCD Deck: Hardware (3) -> Clickable 3×2 App Tabs (4) -> Live Preview Box (5) */
+  .ai-app-tabs {
     order: 4;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
     width: 100%;
     max-width: 100%;
-    margin: 0 0 12px;
+    margin: 0 0 11px;
+  }
+  .ai-app-btn {
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 12.5px;
+    justify-content: center;
+    border-radius: 7px;
+  }
+  .ai-app-btn .tab-ic { width: 20px; height: 20px; border-radius: 5px; }
+  .ai-app-btn .tab-ic img { width: 13px; height: 13px; }
+  .ai-demo-box {
+    order: 5;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
     border-radius: 8px;
   }
   .ai-demo-bar { padding: 8px 12px; gap: 8px; }
   .ai-demo-key { font-size: 12.5px; padding: 2px 8px; }
   .ai-demo-app { font-size: 12.5px; }
-  .ai-demo-body { padding: 11px 12px 12px; min-height: 82px; gap: 5px; }
+  .ai-demo-body { padding: 11px 12px 12px; min-height: 104px; }
   .ai-demo-in, .ai-demo-out { font-size: 13.5px; line-height: 1.42; }
-  .compat-icons-row {
-    order: 5;
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: center;
-    gap: 9px 14px;
-    padding: 12px 0;
-    max-width: 100%;
-  }
-  .compat-app { gap: 6px; font-size: 12.5px; justify-content: flex-start; }
+  .fx-cap { font-size: 13px; }
+  .fx-tag { font-size: 11px; padding: 2px 6px; }
+  .fx-grid { font-size: 12px; }
+  .fx-grid span { padding: 4px 6px; }
+  .fx-layer-row { font-size: 12.5px; padding: 5px 8px; }
+  .fx-clip { font-size: 11px; padding: 0 6px; }
+  .fx-card-mini { height: 30px; font-size: 11px; }
+  .fx-bars { height: 48px; }
+  .fx-curves-svg { height: 50px; }
 
   /* 04 · Calculator Live Quote Box */
   .chat-quote { order: 4; max-width: 100%; }

@@ -440,123 +440,338 @@
     if (emzFill) emzFill.style.width = pct;
   }, 1000);
 
-  /* ── 7 · AI Stream Console (Synced Physical Keys ↔ Live Interactive AI Workflow Dialog) ── */
+  /* ── 7 · Customizable LCD Deck (6 Clickable Apps · Live Rewritable Glass LCD Keys · Text & Visual Effect Stage) ── */
   const aiHardware = document.getElementById('hw-ai-live');
-  const aiDemoBox = document.getElementById('ai-demo-box');
-  const aiDemoKey = document.getElementById('ai-demo-key');
-  const aiDemoApp = document.getElementById('ai-demo-app');
-  const aiDemoIn  = document.getElementById('ai-demo-in');
-  const aiDemoOut = document.getElementById('ai-demo-out');
-  const aiKeyBtns = [...document.querySelectorAll('#hw-ai-live [data-ai-key]')];
+  const aiVoiceBtn = document.getElementById('ai-voice-btn');
+  const aiSlotBtns = [...document.querySelectorAll('#hw-ai-live [data-slot]')];
+  const aiAppTabs  = [...document.querySelectorAll('#ai-app-tabs .ai-app-btn')];
+  const aiDemoBox  = document.getElementById('ai-demo-box');
+  const aiDemoKey  = document.getElementById('ai-demo-key');
+  const aiDemoApp  = document.getElementById('ai-demo-app');
+  const aiTextStage = document.getElementById('ai-text-stage');
+  const aiFxStage   = document.getElementById('ai-fx-stage');
+  const aiDemoIn   = document.getElementById('ai-demo-in');
+  const aiDemoOut  = document.getElementById('ai-demo-out');
 
-  const aiScenarios = [
-    {
-      key: 'voice',
-      label: 'AI Voice',
-      app: 'Claude',
-      voice: true,
-      input: '"Refactor auth middleware and add retry logic"',
-      output: 'Updated auth.ts with exponential backoff · 3 tests passing.',
-    },
-    {
-      key: 'code',
-      label: '</> Code',
-      app: 'Cursor',
-      input: 'Selected 42 lines in syncClient.ts',
-      output: 'Converted callbacks to typed async/await with error guards.',
-    },
-    {
-      key: 'rewrite',
-      label: '✦ Rewrite',
-      app: 'ChatGPT',
-      input: '"Just checking in to see if launch assets are done…"',
-      output: '"Are Friday\'s Kickstarter launch assets ready to ship?"',
-    },
-    {
-      key: 'translate',
-      label: 'A↔文 Translate',
-      app: 'Claude',
-      input: '"Snap modules on to share power wirelessly."',
-      output: '"磁吸拼接即享一线共享供电，拆分后无线照常工作。"',
-    },
-    {
-      key: 'summary',
-      label: '☰ Summary',
-      app: 'Ollama',
-      input: 'Design review notes · 1,240 words',
-      output: '• 6 magnetic modules locked  • One 2.4G dongle  • Batch 01 ready',
-    },
-    {
-      key: 'accept',
-      label: '✓ Accept',
-      app: 'Antigravity',
-      input: 'Pending diff · +18 / -6 lines in checkout.tsx',
-      output: 'Applied cleanly to workspace and saved.',
-    },
-    {
-      key: 'terminal',
-      label: '>_ Terminal',
-      app: 'Cursor',
-      input: '$ npm test -- --run',
-      output: '14 passed (0.4s) · Zero errors.',
-    },
-  ];
+  const LCD_ICONS = {
+    code:      '<path d="M8 7L3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    sparkle:   '<path d="M12 3l2.1 6.2L20.5 12l-6.4 2.8L12 21l-2.1-6.2L3.5 12l6.4-2.8z"/>',
+    translate: '<path d="M4 6h10M9 4v2m-3 0c0 4.5 3 8 7 10m-1-10c-1 3.8-4 7.2-8 9.2M14 19l3.2-8 3.2 8m-5.4-2.5h4.4"/>',
+    summary:   '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"/>',
+    check:     '<path d="M4.5 12.5l5 5 10-11"/>',
+    terminal:  '<path d="M4.5 7l5.5 5-5.5 5M12.5 17h7"/>',
+    play:      '<polygon points="6,4.5 19.5,12 6,19.5" fill="currentColor" stroke="none"/>',
+    bug:       '<rect x="8" y="8" width="8" height="10" rx="4"/><path d="M9.5 8V6.5a2.5 2.5 0 015 0V8M4 11h4M16 11h4M4.5 16H8M16 16h3.5"/>',
+    git:       '<circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="10" r="2.2"/><path d="M7 8.2v7.6M17 12.2c0 3.5-3.5 4.8-10 4.8"/>',
+    search:    '<circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2L20 20"/>',
+    split:     '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15"/>',
+    razor:     '<circle cx="6.5" cy="7" r="2.3"/><circle cx="6.5" cy="17" r="2.3"/><path d="M8.5 8.2L19.5 16M8.5 15.8L19.5 8"/>',
+    ripple:    '<path d="M12 4v16M4 12h5.5M7 9.5L9.5 12 7 14.5M20 12h-5.5M17 9.5L14.5 12 17 14.5"/>',
+    marker:    '<path d="M6.5 4.5h11v10.5L12 19.5 6.5 15z"/>',
+    color:     '<circle cx="12" cy="8.5" r="4.2"/><circle cx="8.5" cy="14.8" r="4.2"/><circle cx="15.5" cy="14.8" r="4.2"/>',
+    wave:      '<path d="M4 12v0M7.5 8v8M11 5v14M14.5 7v10M18 10v4M21 12v0"/>',
+    exportIc:  '<path d="M12 15V4.5M8 8.5L12 4.5l4 4M4.5 14.5v3.5a2 2 0 002 2h11a2 2 0 002-2v-3.5"/>',
+    layers:    '<polygon points="12,4 20.5,8.5 12,13 3.5,8.5"/><path d="M3.5 13l8.5 4.5 8.5-4.5M3.5 17l8.5 4.5 8.5-4.5"/>',
+    brush:     '<path d="M18.5 4.5l-7.5 7.5a3.5 3.5 0 01-2.5 5.8c-1.8 0-3-1-3.5-2 1.2 0 2-.8 2-2a3 3 0 013-3l7.5-7.5z"/>',
+    mask:      '<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3.8"/>',
+    curves:    '<path d="M4.5 19.5h15M4.5 19.5v-15M5.5 18.5C9.5 18.5 11 12 13 9.5S16.5 5.5 19 5.5"/>',
+    wand:      '<path d="M4.5 19.5L15 9M14 4.5l.8 2.2 2.2.8-2.2.8L14 10.5l-.8-2.2-2.2-.8 2.2-.8z"/>',
+    sigma:     '<path d="M17.5 5.5H6.5l6 6.5-6 6.5h11"/>',
+    filter:    '<path d="M4 5.5h16l-6.2 7.2V19l-3.6-1.8v-4.5z"/>',
+    chart:     '<path d="M4.5 19.5h15M7 19.5v-6M12 19.5v-11M17 19.5v-8"/>',
+    pivot:     '<rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 9.5h16M10 9.5v10"/>',
+    dollar:    '<path d="M12 3.5v17M15.8 7.5c0-1.6-1.7-2.7-3.8-2.7s-3.8 1.1-3.8 2.7c0 3.6 7.6 1.8 7.6 5.8 0 1.8-1.7 3-3.8 3s-3.8-1.2-3.8-3"/>',
+    freeze:    '<path d="M12 3.5v17M4.5 8l15 8M19.5 8l-15 8"/>',
+    autolay:   '<rect x="4" y="5" width="4.5" height="14" rx="1"/><rect x="10" y="5" width="4.5" height="14" rx="1"/><rect x="16" y="5" width="4.5" height="14" rx="1"/>',
+    comp:      '<polygon points="12,3.5 15.2,6.7 12,9.9 8.8,6.7"/><polygon points="12,14.1 15.2,17.3 12,20.5 8.8,17.3"/><polygon points="6.7,8.8 9.9,12 6.7,15.2 3.5,12"/><polygon points="17.3,8.8 20.5,12 17.3,15.2 14.1,12"/>',
+    frame:     '<path d="M8 3.5v17M16 3.5v17M3.5 8h17M3.5 16h17"/>',
+    align:     '<path d="M12 3.5v17"/><rect x="6" y="6.5" width="12" height="4" rx="1"/><rect x="8" y="13.5" width="8" height="4" rx="1"/>',
+    proto:     '<circle cx="6.5" cy="12" r="2.5"/><path d="M9 12h9.5M15 8.5L18.5 12 15 15.5"/>',
+  };
+  const lcdSvg = name => `<svg class="ai-lcd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LCD_ICONS[name] || LCD_ICONS.sparkle}</svg>`;
 
-  if (aiDemoBox && aiDemoKey && aiDemoOut && aiKeyBtns.length) {
-    let aiIdx = 0;
+  const DECK_APPS = {
+    claude: {
+      name: 'Claude',
+      voice: {
+        label: 'AI Voice',
+        mode: 'text',
+        input: '"Refactor auth middleware and add retry logic"',
+        output: 'Updated auth.ts with exponential backoff · 3 tests passing.',
+      },
+      keys: [
+        { icon: 'code', label: 'Code', mode: 'text', input: 'Selected 42 lines in syncClient.ts', output: 'Converted callbacks to typed async/await with error guards.' },
+        { icon: 'sparkle', label: 'Rewrite', mode: 'text', input: '"Just checking in if launch assets are done…"', output: '"Are Friday\'s Kickstarter launch assets ready to ship?"' },
+        { icon: 'translate', label: 'Translate', mode: 'text', input: '"Snap modules on to share power wirelessly."', output: '"磁吸拼接即享一线共享供电，拆分后无线照常工作。"' },
+        { icon: 'summary', label: 'Summary', mode: 'text', input: 'Design review notes · 1,240 words', output: '• 6 magnetic modules  • One 2.4G dongle  • Batch 01 ready' },
+        { icon: 'check', label: 'Accept', mode: 'text', input: 'Pending diff · +18 / -6 lines in checkout.tsx', output: 'Applied cleanly to workspace and saved.' },
+        { icon: 'terminal', label: 'Terminal', mode: 'text', input: '$ npm test -- --run', output: '14 passed (0.4s) · Zero errors.' },
+      ],
+    },
+    vscode: {
+      name: 'VS Code',
+      voice: {
+        label: 'AI Voice',
+        mode: 'text',
+        input: '"Explain why 2.4G reconnects after sleep"',
+        output: 'USB selective suspend dropped HID polling—added wake guard.',
+      },
+      keys: [
+        { icon: 'code', label: 'Format', mode: 'text', input: 'Prettier · syncDriver.ts', output: 'Formatted 218 lines · 0 lint warnings.' },
+        { icon: 'play', label: 'Run', mode: 'text', input: '$ vitest run src/hid.spec.ts', output: '✓ 18 tests passed in 0.31s · Latency 1.4ms.' },
+        { icon: 'bug', label: 'Debug', mode: 'text', input: 'Breakpoint hit · hid.ts:84', output: 'device.battery = 96% · pogoState = "LOCKED"' },
+        { icon: 'git', label: 'Commit', mode: 'text', input: 'git commit -m "feat: 2.4G multi-sync"', output: '[main 4f91a2c] 3 files changed · Pushed cleanly.' },
+        { icon: 'search', label: 'Search', mode: 'text', input: '⌘⇧F  "pogoPinVoltage"', output: '6 matches across firmware/power.c & docs/spec.md' },
+        { icon: 'split', label: 'Split', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Side-by-side Diff</span><span class="fx-tag is-blue">2 Panes</span></div>
+          <div class="fx-canvas"><div class="fx-card-mini">sync.ts</div><div class="fx-card-mini is-accent">sync.test.ts</div></div>` },
+      ],
+    },
+    premiere: {
+      name: 'Premiere',
+      voice: {
+        label: 'AI Voice',
+        mode: 'text',
+        input: '"Cut dead air and add markers on every beat"',
+        output: 'Trimmed 14 silent pauses · Placed 8 beat markers on V1.',
+      },
+      keys: [
+        { icon: 'razor', label: 'Razor', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Split at Playhead</span><span class="fx-tag is-amber">00:14:08</span></div>
+          <div class="fx-timeline fx-cut-flash">
+            <div class="fx-track-row"><span class="fx-trk-lbl">V1</span><div class="fx-clips"><div class="fx-clip fx-clip-v" style="flex:1.05">Hero_8K_A</div><div class="fx-clip fx-clip-v" style="flex:0.95">Hero_8K_B</div></div></div>
+            <div class="fx-track-row"><span class="fx-trk-lbl">A1</span><div class="fx-clips"><div class="fx-clip fx-clip-a" style="flex:1">VO_Master.wav</div></div></div>
+            <span class="fx-playhead"></span>
+          </div>` },
+        { icon: 'ripple', label: 'Ripple', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Ripple Delete Gap</span><span class="fx-tag is-green">-01:12 Closed</span></div>
+          <div class="fx-timeline">
+            <div class="fx-track-row"><span class="fx-trk-lbl">V1</span><div class="fx-clips" style="gap:2px"><div class="fx-clip fx-clip-v" style="flex:1">Intro_Cut</div><div class="fx-clip fx-clip-v" style="flex:1.2">Module_Snap</div></div></div>
+            <div class="fx-track-row"><span class="fx-trk-lbl">A1</span><div class="fx-clips"><div class="fx-clip fx-clip-a" style="flex:1">Sync_Beat.wav</div></div></div>
+          </div>` },
+        { icon: 'marker', label: 'Marker', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Beat Marker Dropped</span><span class="fx-tag is-blue">#04 · Drop</span></div>
+          <div class="fx-timeline">
+            <div class="fx-track-row"><span class="fx-trk-lbl">V1</span><div class="fx-clips"><div class="fx-clip fx-clip-v" style="flex:1">KLYK75_Launch_Cut.mp4</div></div></div>
+            <span class="fx-playhead"></span><span class="fx-marker-pin"></span>
+          </div>` },
+        { icon: 'color', label: 'Color', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Lumetri Preset Applied</span><span class="fx-tag is-amber">Teal &amp; Amber</span></div>
+          <div class="fx-timeline">
+            <div class="fx-track-row"><span class="fx-trk-lbl">V1</span><div class="fx-clips"><div class="fx-clip fx-clip-v is-grade" style="flex:1">Hero_8K · +14% Contrast</div></div></div>
+          </div>` },
+        { icon: 'wave', label: 'Audio', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Loudness Normalized</span><span class="fx-tag is-green">-14 LUFS</span></div>
+          <div class="fx-bars"><i style="height:45%"></i><i style="height:78%"></i><i style="height:64%"></i><i style="height:92%"></i><i style="height:56%"></i><i style="height:72%"></i></div>` },
+        { icon: 'exportIc', label: 'Export', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>H.264 · 4K 60fps</span><span class="fx-tag is-green">100% Done ✓</span></div>
+          <div class="fx-prog-wrap"><div class="fx-prog-fill"></div></div>` },
+      ],
+    },
+    photoshop: {
+      name: 'Photoshop',
+      voice: {
+        label: 'AI Voice',
+        mode: 'text',
+        input: '"Extend dark slate desk backdrop by 20% left"',
+        output: 'Generative Fill blended slate texture seamlessly.',
+      },
+      keys: [
+        { icon: 'layers', label: 'Layer', mode: 'fx', fx: () => `
+          <div class="fx-layers">
+            <div class="fx-layer-row is-new"><span class="fx-thumb"></span><span>Layer 4 · Rim Glow</span><span class="fx-tag is-blue" style="margin-left:auto">Screen</span></div>
+            <div class="fx-layer-row"><span class="fx-thumb" style="background:#262932"></span><span>KLYK_75_Host_8K</span></div>
+          </div>` },
+        { icon: 'brush', label: 'Brush', mode: 'fx', fx: () => `
+          <div class="fx-brush-row">
+            <span class="fx-brush-dot"></span>
+            <div style="flex:1"><div class="fx-cap"><span>Soft Round</span><span class="fx-tag is-blue">42px · 80%</span></div><div style="margin-top:6px;font-size:14px;color:rgba(255,255,255,.55)">Turn metal dial to resize live</div></div>
+          </div>` },
+        { icon: 'mask', label: 'Mask', mode: 'fx', fx: () => `
+          <div class="fx-layers">
+            <div class="fx-layer-row is-new"><span class="fx-thumb is-mask"></span><span>Alpha Layer Mask</span><span class="fx-tag is-green" style="margin-left:auto">Active</span></div>
+          </div>` },
+        { icon: 'curves', label: 'Curves', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>S-Curve Contrast</span><span class="fx-tag is-blue">+12 / -6</span></div>
+          <svg class="fx-curves-svg" viewBox="0 0 260 64" fill="none"><line x1="0" y1="64" x2="260" y2="0" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 4"/><path d="M0 64 C 75 62, 110 26, 175 14 S 230 2, 260 0" stroke="#31a8ff" stroke-width="2.5"/></svg>` },
+        { icon: 'wand', label: 'Cutout', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Subject Isolated</span><span class="fx-tag is-green">BG Removed ✓</span></div>
+          <div class="fx-canvas is-frame"><div class="fx-card-mini is-accent">KLYK_75_Cutout.png</div></div>` },
+        { icon: 'exportIc', label: 'Export', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Hero_8K.webp · 95%</span><span class="fx-tag is-green">Saved ✓</span></div>
+          <div class="fx-prog-wrap"><div class="fx-prog-fill"></div></div>` },
+      ],
+    },
+    excel: {
+      name: 'Excel',
+      voice: {
+        label: 'AI Voice',
+        mode: 'text',
+        input: '"Highlight any SKU with margin below 35%"',
+        output: 'Applied conditional rule across D2:D24 · 2 rows flagged.',
+      },
+      keys: [
+        { icon: 'sigma', label: 'AutoSum', mode: 'fx', fx: () => `
+          <div class="fx-grid">
+            <span class="is-hd">Item</span><span class="is-hd">Qty</span><span class="is-hd">Total</span>
+            <span>Batch 01</span><span>240</span><span>$48,600</span>
+            <span class="is-hi">=SUM()</span><span class="is-hi">240</span><span class="is-hi">$48,600</span>
+          </div>` },
+        { icon: 'chart', label: 'Chart', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Q1–Q4 Revenue</span><span class="fx-tag is-green">+42% QoQ</span></div>
+          <div class="fx-bars"><i style="height:36%"></i><i style="height:54%"></i><i style="height:72%"></i><i style="height:98%"></i></div>` },
+        { icon: 'filter', label: 'Filter', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Active Filter</span><span class="fx-tag is-green">US · Early Bird</span></div>
+          <div class="fx-grid"><span>Host + AI</span><span>184</span><span class="is-hi">Top #1</span></div>` },
+        { icon: 'pivot', label: 'Pivot', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Module Attach Rate</span><span class="fx-tag is-green">+34% Avg</span></div>
+          <div class="fx-grid"><span>E-Ink Bar</span><span>78%</span><span class="is-hi">High</span></div>` },
+        { icon: 'dollar', label: 'Currency', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Format Applied</span><span class="fx-tag is-green">USD $#,##0.00</span></div>
+          <div class="fx-grid"><span>12480</span><span>→</span><span class="is-hi">$12,480.00</span></div>` },
+        { icon: 'freeze', label: 'Freeze', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Top Row Locked</span><span class="fx-tag is-blue">Row 1 Frozen</span></div>
+          <div class="fx-grid"><span class="is-hi">SKU</span><span class="is-hi">Unit</span><span class="is-hi">Margin</span></div>` },
+      ],
+    },
+    figma: {
+      name: 'Figma',
+      voice: {
+        label: 'AI Voice',
+        mode: 'text',
+        input: '"Generate dark mode tokens for mobile cards"',
+        output: 'Created 8 surface & border variables in Theme / Dark.',
+      },
+      keys: [
+        { icon: 'autolay', label: 'Auto Lay', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Auto Layout Applied</span><span class="fx-tag is-purple">Gap 12px</span></div>
+          <div class="fx-canvas"><div class="fx-card-mini">A</div><span class="fx-gap-badge">12</span><div class="fx-card-mini is-accent">B</div><span class="fx-gap-badge">12</span><div class="fx-card-mini">C</div></div>` },
+        { icon: 'comp', label: 'Comp', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Master Component</span><span class="fx-tag is-purple">❖ Card / Dark</span></div>
+          <div class="fx-canvas is-comp"><div class="fx-card-mini is-accent">❖ Button / Primary</div></div>` },
+        { icon: 'frame', label: 'Frame', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Frame Wrapped</span><span class="fx-tag is-blue"># 390 × 844</span></div>
+          <div class="fx-canvas is-frame"><div class="fx-card-mini">iPhone 15 · Hero</div></div>` },
+        { icon: 'align', label: 'Align', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Centered Axis</span><span class="fx-tag is-amber">X = 0px</span></div>
+          <div class="fx-canvas"><div class="fx-card-mini is-accent" style="flex:0 0 62%">Aligned Center</div></div>` },
+        { icon: 'proto', label: 'Proto', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>Interaction Linked</span><span class="fx-tag is-blue">On Click</span></div>
+          <div class="fx-canvas"><div class="fx-card-mini">Sign Up</div><span class="fx-proto-arrow">→</span><div class="fx-card-mini is-accent">Survey Modal</div></div>` },
+        { icon: 'exportIc', label: 'Export', mode: 'fx', fx: () => `
+          <div class="fx-cap"><span>klyk-logo.svg · 2×</span><span class="fx-tag is-green">Exported ✓</span></div>
+          <div class="fx-prog-wrap"><div class="fx-prog-fill"></div></div>` },
+      ],
+    },
+  };
+
+  if (aiDemoBox && aiDemoKey && aiSlotBtns.length) {
+    let curAppKey = 'claude';
+    let curSlot = 0; // 0..5 or 'voice'
     let aiTypeTimer = null;
     let aiAutoTimer = null;
     let aiInView = false;
 
-    function playAiScenario(index, isManual = false) {
-      aiIdx = (index + aiScenarios.length) % aiScenarios.length;
-      const sc = aiScenarios[aiIdx];
+    function renderDeckFaces(appKey, animateFlip = true) {
+      const preset = DECK_APPS[appKey];
+      if (!preset) return;
+      if (animateFlip && aiHardware && !reduced) {
+        aiHardware.classList.add('is-flip');
+        setTimeout(() => aiHardware.classList.remove('is-flip'), 150);
+      }
+      aiSlotBtns.forEach((btn, i) => {
+        const k = preset.keys[i];
+        const face = btn.querySelector('.ai-lcd-face');
+        if (face && k) {
+          face.innerHTML = `${lcdSvg(k.icon)}<span class="ai-lcd-lbl">${k.label}</span>`;
+          btn.setAttribute('aria-label', `${preset.name} ${k.label} key`);
+        }
+      });
+    }
+
+    function playDeckSlot(slot, isManual = false) {
+      const preset = DECK_APPS[curAppKey];
+      if (!preset) return;
+      curSlot = slot;
       clearInterval(aiTypeTimer);
       clearTimeout(aiAutoTimer);
 
-      // Highlight & physically depress matching button on the left hardware photo
-      aiKeyBtns.forEach(b => b.classList.toggle('is-hit', b.dataset.aiKey === sc.key));
-      aiDemoBox.classList.toggle('is-voice', Boolean(sc.voice));
-      aiDemoKey.textContent = sc.label;
-      if (aiDemoApp) aiDemoApp.textContent = sc.app;
-      if (aiDemoIn) aiDemoIn.textContent = sc.input;
+      const isVoice = slot === 'voice';
+      const item = isVoice ? preset.voice : preset.keys[slot];
+      if (!item) return;
 
-      if (reduced) {
-        aiDemoOut.textContent = sc.output;
-      } else {
-        aiDemoOut.textContent = '';
-        let pos = 0;
-        const chars = [...sc.output];
-        aiTypeTimer = setInterval(() => {
-          pos += 2;
-          aiDemoOut.textContent = chars.slice(0, pos).join('');
-          if (pos >= chars.length) {
-            clearInterval(aiTypeTimer);
-            aiTypeTimer = null;
-          }
-        }, 20);
+      aiVoiceBtn?.classList.toggle('is-hit', isVoice);
+      aiSlotBtns.forEach((b, i) => b.classList.toggle('is-hit', !isVoice && i === slot));
+      aiDemoBox.classList.toggle('is-voice', isVoice);
+      aiDemoKey.textContent = item.label;
+      if (aiDemoApp) aiDemoApp.textContent = preset.name;
+
+      if (item.mode === 'fx' && aiFxStage && aiTextStage) {
+        aiTextStage.hidden = true;
+        aiFxStage.hidden = false;
+        aiFxStage.innerHTML = item.fx();
+      } else if (aiTextStage && aiFxStage) {
+        aiFxStage.hidden = true;
+        aiTextStage.hidden = false;
+        if (aiDemoIn) aiDemoIn.textContent = item.input || '';
+        if (reduced) {
+          if (aiDemoOut) aiDemoOut.textContent = item.output || '';
+        } else {
+          if (aiDemoOut) aiDemoOut.textContent = '';
+          let pos = 0;
+          const chars = [...(item.output || '')];
+          aiTypeTimer = setInterval(() => {
+            pos += 2;
+            if (aiDemoOut) aiDemoOut.textContent = chars.slice(0, pos).join('');
+            if (pos >= chars.length) {
+              clearInterval(aiTypeTimer);
+              aiTypeTimer = null;
+            }
+          }, 18);
+        }
       }
 
       if (aiInView) {
-        aiAutoTimer = setTimeout(() => playAiScenario(aiIdx + 1, false), isManual ? 7500 : 3800);
+        aiAutoTimer = setTimeout(() => {
+          const next = curSlot === 'voice' ? 0 : (curSlot + 1) % 6;
+          playDeckSlot(next, false);
+        }, isManual ? 7500 : 3600);
       }
     }
 
-    aiKeyBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const found = aiScenarios.findIndex(s => s.key === btn.dataset.aiKey);
-        if (found >= 0) playAiScenario(found, true);
+    function selectDeckApp(appKey, isManual = false) {
+      if (!DECK_APPS[appKey]) return;
+      curAppKey = appKey;
+      aiAppTabs.forEach(btn => {
+        const on = btn.dataset.deckApp === appKey;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-selected', String(on));
       });
-    });
-    aiDemoBox.addEventListener('click', () => playAiScenario(aiIdx + 1, true));
+      renderDeckFaces(appKey, isManual);
+      playDeckSlot(0, isManual);
+    }
 
-    // Start live auto-demo when Module 03 scrolls into view
-    playAiScenario(0, false);
+    aiAppTabs.forEach(btn => {
+      btn.addEventListener('click', () => selectDeckApp(btn.dataset.deckApp, true));
+    });
+    aiSlotBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => playDeckSlot(i, true));
+    });
+    aiVoiceBtn?.addEventListener('click', () => playDeckSlot('voice', true));
+    aiDemoBox.addEventListener('click', () => {
+      const next = curSlot === 'voice' ? 0 : (curSlot + 1) % 6;
+      playDeckSlot(next, true);
+    });
+
+    selectDeckApp('claude', false);
     new IntersectionObserver(entries => {
       aiInView = entries[0].isIntersecting;
       clearTimeout(aiAutoTimer);
       if (aiInView) {
-        aiAutoTimer = setTimeout(() => playAiScenario(aiIdx + 1, false), 3200);
+        aiAutoTimer = setTimeout(() => {
+          const next = curSlot === 'voice' ? 0 : (curSlot + 1) % 6;
+          playDeckSlot(next, false);
+        }, 3000);
       }
     }, { threshold: 0.2 }).observe(aiHardware || aiDemoBox);
   }

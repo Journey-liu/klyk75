@@ -1123,7 +1123,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   padding: clamp(115px, 15vh, 185px) clamp(20px, 5vw, 72px);
   overflow: hidden;
 }
-.mod-band .ghost-word { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.mod-band .ghost-word { top: var(--gw-top, 50%); left: 50%; transform: translate(-50%, -50%); }
 
 .mod-h {
   margin: 0 0 16px;

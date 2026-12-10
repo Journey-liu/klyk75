@@ -358,15 +358,16 @@
   onScrollFrame();
 
   const ghostWords = [...document.querySelectorAll('.ghost-word[data-gw-target]')];
-  function alignMobileGhostWords() {
+  function alignGhostWords() {
     const isMob = window.innerWidth <= 768;
     ghostWords.forEach(gw => {
-      if (!isMob) {
+      const sel = isMob ? gw.dataset.gwTarget : gw.dataset.gwDesktopTarget;
+      if (!sel) {
         gw.style.removeProperty('--gw-top');
         return;
       }
       const sec = gw.parentElement;
-      const target = sec?.querySelector(gw.dataset.gwTarget);
+      const target = sec?.querySelector(sel);
       if (!sec || !target) return;
       // Walk offsetTop relative to sec so CSS transform (e.g. .reveal translateY(24px)) never skews centering
       let y = 0, el = target;
@@ -379,17 +380,19 @@
       gw.style.setProperty('--gw-top', `${Math.round(y + h * 0.5)}px`);
     });
   }
-  alignMobileGhostWords();
-  window.addEventListener('resize', alignMobileGhostWords, { passive: true });
-  window.addEventListener('load', alignMobileGhostWords);
-  document.fonts?.ready?.then(alignMobileGhostWords);
+  alignGhostWords();
+  window.addEventListener('resize', alignGhostWords, { passive: true });
+  window.addEventListener('load', alignGhostWords);
+  document.fonts?.ready?.then(alignGhostWords);
   if (typeof ResizeObserver !== 'undefined') {
-    const gwRo = new ResizeObserver(alignMobileGhostWords);
+    const gwRo = new ResizeObserver(alignGhostWords);
     ghostWords.forEach(gw => {
       const sec = gw.parentElement;
-      const target = sec?.querySelector(gw.dataset.gwTarget);
+      const tMob = sec?.querySelector(gw.dataset.gwTarget);
+      const tDesk = gw.dataset.gwDesktopTarget ? sec?.querySelector(gw.dataset.gwDesktopTarget) : null;
       if (sec) gwRo.observe(sec);
-      if (target) gwRo.observe(target);
+      if (tMob) gwRo.observe(tMob);
+      if (tDesk && tDesk !== tMob) gwRo.observe(tDesk);
     });
   }
 

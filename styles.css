@@ -650,8 +650,9 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 }
 .ghost-word {
   position: absolute;
+  z-index: 0;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(7rem, 22vw, 20rem);
   letter-spacing: -0.05em;
   line-height: 0.85;
@@ -1280,11 +1281,19 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   gap: 3.4cqw;
   pointer-events: none;
   overflow: hidden;
-  transition: opacity 0.14s ease, filter 0.14s ease, background-color 0.2s;
+  transition: background-color 0.2s, box-shadow 0.22s ease;
 }
+/* Keep OLED glass 100% opaque at all times (never expose underlying photo); animate inner content only */
 .hw-ai-live.is-flip .ai-lcd-face {
-  opacity: 0.22;
-  filter: brightness(1.8);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.14);
+}
+@keyframes lcdContentIn {
+  0%   { opacity: 0; transform: translateY(3.5px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hw-ai-live.is-flip .ai-lcd-ic,
+.hw-ai-live.is-flip .ai-lcd-lbl {
+  animation: lcdContentIn 0.26s var(--ease) both;
 }
 .ai-lcd-ic {
   width: 11.2cqw;
@@ -1845,15 +1854,21 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .btn-outline.is-live { border-color: var(--green); color: var(--green); background: rgba(52, 211, 153, 0.1); }
 .audio-hint { margin: 14px 0 0; font-size: 19px; color: var(--muted); }
 
-/* 06 Wrist Rest Smooth Open ↔ Close Lid Stage */
+/* 06 Wrist Rest Symmetrical Center Split (Closed in Center -> Lid Glides Up + Tray Glides Down) */
 .wrist-anim-stage {
   position: relative;
   width: min(880px, 100%);
-  padding-top: 112px;
+  padding: 76px 0;
   margin: 10px 0 24px;
   cursor: pointer;
 }
-.wrist-tray-pic { display: block; width: 100%; }
+.wrist-tray-pic {
+  display: block;
+  width: 100%;
+  transform: translateY(0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
 .wrist-tray-base {
   width: 100%;
   filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.88));
@@ -1861,18 +1876,22 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .wrist-lid-cover {
   position: absolute;
   left: 18.41%;
-  bottom: 0;
+  top: 76px;
   width: 63.11%;
-  height: calc(100% - 112px);
+  height: calc(100% - 152px);
   object-fit: fill;
   border-radius: 4px;
   transform: translateY(0) scale(1);
   filter: none;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 .wrist-anim-stage.is-open .wrist-lid-cover {
-  transform: translateY(-108%) scale(1.015);
+  transform: translateY(-56%) scale(1.012);
   filter: none;
+}
+.wrist-anim-stage.is-open .wrist-tray-pic {
+  transform: translateY(56%);
 }
 .wrist-ctrl-row { margin-bottom: 32px; }
 
@@ -2368,8 +2387,8 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   .fido-verify-line { justify-content: center; }
   .bare-app-icons-row { justify-content: center; }
   .fido-laptop-inset { margin-left: auto; margin-right: auto; }
-  .wrist-anim-stage { padding-top: 64px; }
-  .wrist-lid-cover { height: calc(100% - 64px); }
+  .wrist-anim-stage { padding: 58px 0; }
+  .wrist-lid-cover { top: 58px; height: calc(100% - 116px); }
   .scene-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .scene-grid-more { margin-top: 16px; }
   .sc-span-7, .sc-span-5 { grid-column: auto; }
@@ -2869,7 +2888,19 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   .waitlist-meta { margin: 8px 0 0; font-size: 13px; }
 
   /* Global Mobile Typography, Buttons & Section Rhythm */
-  .ghost-word { font-size: clamp(4.2rem, 19vw, 6.2rem); color: rgba(255, 255, 255, 0.085); }
+  .ghost-word {
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 0.82;
+    color: rgba(255, 255, 255, 0.115);
+    top: var(--gw-top, 50%) !important;
+    left: 50%;
+    transform: translate(-50%, -50%) !important;
+  }
+  .ghost-word.gw-3 { font-size: clamp(8.4rem, 45vw, 11.4rem); }
+  .ghost-word.gw-4 { font-size: clamp(6.6rem, 34.5vw, 9.2rem); }
+  .ghost-word.gw-5 { font-size: clamp(5.4rem, 28vw, 7.6rem); }
+  .ghost-word.gw-6 { font-size: clamp(4.7rem, 24.5vw, 6.6rem); }
   .scrub-headline {
     font-size: clamp(22px, 6vw, 27px);
     line-height: 1.15;
@@ -3152,18 +3183,19 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
     gap: 10px;
   }
 
-  /* 06 · Wrist Rest (Main Tray Only — 1.58× Bigger & Crystal Clear on Mobile) */
+  /* 06 · Wrist Rest (Main Tray Only — Centered Closed -> Symmetrical Up/Down Split) */
   .wrist-anim-stage {
     order: 3;
     width: 100%;
     max-width: 346px;
-    padding-top: 78px;
+    padding: 48px 0;
     margin: 2px auto 14px;
   }
   .wrist-lid-cover {
     left: 0;
+    top: 48px;
     width: 100%;
-    height: calc(100% - 78px);
+    height: calc(100% - 96px);
   }
   .wrist-ctrl-row { order: 4; margin-bottom: 16px; }
   .mod-center-inner .icon-feature-row { order: 5; }
@@ -3186,7 +3218,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
     margin: 12px auto 0;
     width: min(216px, 60vw);
   }
-  .fido-anim { margin: 14px auto 0; border-radius: 8px; }
+  .fido-anim { position: relative; z-index: 2; margin: 14px auto 0; border-radius: 8px; }
 
   /* 6B · FLAT WALLS, THREE GOLD PINS */
   .pins-sec { padding: 38px 14px; }

@@ -340,8 +340,7 @@
     updateDcNav();
   }
 
-  /* ── 5 · Unified Scroll Frame ── */
-  const driftWords = [...document.querySelectorAll('[data-drift]')];
+  /* ── 5 · Unified Scroll Frame & Mobile Hardware-Centered Ghost Words (Zero Horizontal Drift) ── */
   let rafId = 0;
   function onScrollFrame() {
     rafId = 0;
@@ -352,19 +351,47 @@
       const lit = Math.round(prog * chars.length);
       for (let i = 0; i < chars.length; i++) chars[i].classList.toggle('is-on', i < lit);
     });
-    if (!reduced) {
-      driftWords.forEach(w => {
-        const dir = parseFloat(w.dataset.drift || 1);
-        const r = w.parentElement.getBoundingClientRect();
-        const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
-        w.style.transform = `translate(-50%, -50%) translateX(${(norm * 60 * dir).toFixed(1)}px)`;
-      });
-    }
   }
   window.addEventListener('scroll', () => {
     if (!rafId) rafId = requestAnimationFrame(onScrollFrame);
   }, { passive: true });
   onScrollFrame();
+
+  const ghostWords = [...document.querySelectorAll('.ghost-word[data-gw-target]')];
+  function alignMobileGhostWords() {
+    const isMob = window.innerWidth <= 768;
+    ghostWords.forEach(gw => {
+      if (!isMob) {
+        gw.style.removeProperty('--gw-top');
+        return;
+      }
+      const sec = gw.parentElement;
+      const target = sec?.querySelector(gw.dataset.gwTarget);
+      if (!sec || !target) return;
+      // Walk offsetTop relative to sec so CSS transform (e.g. .reveal translateY(24px)) never skews centering
+      let y = 0, el = target;
+      while (el && el !== sec) {
+        y += el.offsetTop;
+        el = el.offsetParent;
+      }
+      const h = target.offsetHeight;
+      if (!h) return;
+      gw.style.setProperty('--gw-top', `${Math.round(y + h * 0.5)}px`);
+    });
+  }
+  alignMobileGhostWords();
+  window.addEventListener('resize', alignMobileGhostWords, { passive: true });
+  window.addEventListener('load', alignMobileGhostWords);
+  document.fonts?.ready?.then(alignMobileGhostWords);
+  if (typeof ResizeObserver !== 'undefined') {
+    const gwRo = new ResizeObserver(alignMobileGhostWords);
+    ghostWords.forEach(gw => {
+      const sec = gw.parentElement;
+      const target = sec?.querySelector(gw.dataset.gwTarget);
+      if (sec) gwRo.observe(sec);
+      if (target) gwRo.observe(target);
+    });
+  }
 
   /* ── 6 · E-Ink Bar (Real Current Local Time + 100% Transparent Buttons) ── */
   const einkOrder = ['ps', 'fig', 'vs', 'nt'];
@@ -670,15 +697,12 @@
     let curSlot = 0; // 0..5 or 'voice'
     let aiTypeTimer = null;
     let aiAutoTimer = null;
+    let aiFlipTimer = null;
     let aiInView = false;
 
     function renderDeckFaces(appKey, animateFlip = true) {
       const preset = DECK_APPS[appKey];
       if (!preset) return;
-      if (animateFlip && aiHardware && !reduced) {
-        aiHardware.classList.add('is-flip');
-        setTimeout(() => aiHardware.classList.remove('is-flip'), 150);
-      }
       aiSlotBtns.forEach((btn, i) => {
         const k = preset.keys[i];
         const face = btn.querySelector('.ai-lcd-face');
@@ -687,6 +711,13 @@
           btn.setAttribute('aria-label', `${preset.name} ${k.label} key`);
         }
       });
+      if (animateFlip && aiHardware && !reduced) {
+        clearTimeout(aiFlipTimer);
+        aiHardware.classList.remove('is-flip');
+        void aiHardware.offsetWidth;
+        aiHardware.classList.add('is-flip');
+        aiFlipTimer = setTimeout(() => aiHardware.classList.remove('is-flip'), 280);
+      }
     }
 
     function playDeckSlot(slot, isManual = false) {
@@ -1162,11 +1193,11 @@
   }
   requestAnimationFrame(renderAudioVU);
 
-  /* ── 10 · Wrist Rest Lid Open ↔ Close Animation ── */
+  /* ── 10 · Wrist Rest Symmetrical Center Split (Closed Centered -> Click Splits Lid Up + Tray Down) ── */
   const wristStage = document.getElementById('wrist-anim-stage');
   const wristBtn = document.getElementById('wrist-toggle-btn');
   const wristTxt = document.getElementById('wrist-toggle-txt');
-  let wristOpen = true;
+  let wristOpen = false;
   function setWrist(open) {
     wristOpen = open;
     wristStage?.classList.toggle('is-open', open);
@@ -1176,10 +1207,6 @@
   const toggleWrist = () => setWrist(!wristOpen);
   wristStage?.addEventListener('click', toggleWrist);
   wristBtn?.addEventListener('click', toggleWrist);
-  // Gentle auto open ↔ close cycle every 3.8s
-  let wristAuto = setInterval(() => setWrist(!wristOpen), 3800);
-  wristStage?.addEventListener('pointerdown', () => { clearInterval(wristAuto); });
-  wristBtn?.addEventListener('pointerdown', () => { clearInterval(wristAuto); });
 
   /* ── 11 · Interactive Fingerprint Sliding-Switch Widget (Click to Slide Switch & Telescope USB-C Plug) ── */
   const fswBtn = document.getElementById('fido-switch-btn');

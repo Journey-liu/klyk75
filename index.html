@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/logos/klyk-apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209q" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261210b" />
 </head>
 <body>
 
@@ -146,7 +146,7 @@
 
     <!-- 2 · UNIFIED STATEMENT + APP STRIP + LOOPING MAGNETIC ASSEMBLY -->
     <section class="snap-sec" id="snap">
-      <div class="ghost-word snap-bg-word" id="snap-word" aria-hidden="true">SNAP</div>
+      <div class="ghost-word snap-bg-word gw-4" id="snap-word" data-gw-target="#snap-board" aria-hidden="true">SNAP</div>
 
       <div class="snap-inner">
         <p class="scrub-headline snap-headline" data-scrub>
@@ -450,7 +450,7 @@
 
       <!-- 01 · 75% HOST (With Clean Geometric Spec Icons) -->
       <section class="mod-band mod-center">
-        <div class="ghost-word" data-drift="-1" aria-hidden="true">TYPE</div>
+        <div class="ghost-word gw-4" data-gw-target=".host-float" aria-hidden="true">TYPE</div>
         <div class="mod-center-inner reveal">
           <h3 class="mod-h type-line" id="host-type-h" data-type="Machined aluminum keyboard"><span class="tl-on"></span><span class="tl-off">Machined aluminum keyboard</span><i class="tl-caret" aria-hidden="true"></i></h3>
           <p class="mod-desc center type-line" id="host-type-p" data-type="CNC aluminum, hot-swap switches, quiet PBT keys, and a magnetic 1.1U bay."><span class="tl-on"></span><span class="tl-off">CNC aluminum, hot-swap switches, quiet PBT keys, and a magnetic 1.1U bay.</span></p>
@@ -483,7 +483,7 @@
 
       <!-- 02 · E-INK FOCUS BAR (LIVE LOCAL CLOCK + 100% TRANSPARENT HARDWARE BUTTONS) -->
       <section class="mod-band mod-center">
-        <div class="ghost-word" data-drift="1" aria-hidden="true">FOCUS</div>
+        <div class="ghost-word gw-5" data-gw-target=".hw-eink-live" aria-hidden="true">FOCUS</div>
         <div class="mod-center-inner reveal">
           <h3 class="mod-h" data-split-words>Glare-free E-Ink bar</h3>
           <p class="mod-desc center">App shortcuts, focus timer and calendar—always readable above your&nbsp;F-row.</p>
@@ -542,7 +542,7 @@
 
       <!-- 03 · CUSTOMIZABLE LCD DECK (6 CLICKABLE APPS · LIVE REWRITABLE GLASS LCD KEYS · TEXT & VISUAL EFFECT STAGE) -->
       <section class="mod-band">
-        <div class="ghost-word" data-drift="-1" aria-hidden="true">DECK</div>
+        <div class="ghost-word gw-4" data-gw-target=".hw-ai-live" aria-hidden="true">DECK</div>
         <div class="mod-split">
           <div class="hw-ai-live reveal" id="hw-ai-live">
             <img src="assets/cut/u-ai.webp" alt="Customizable LCD Deck module front view" loading="lazy" />
@@ -609,7 +609,7 @@
 
       <!-- 04 · WIRELESS CALCULATOR (EXACT 7-SEGMENT LCD FONT + REAL PHYSICAL KEY PRESS-DOWN / SPRING-UP!) -->
       <section class="mod-band is-flip">
-        <div class="ghost-word" data-drift="1" aria-hidden="true">COUNT</div>
+        <div class="ghost-word gw-5" data-gw-target=".hw-calc-live" aria-hidden="true">COUNT</div>
         <div class="mod-split">
           <div class="hw-calc-live reveal" id="hw-calc-live">
             <img src="assets/cut/u-calc.webp?v=amber" alt="Wireless mechanical calculator numpad front view" loading="lazy" />
@@ -652,7 +652,7 @@
 
       <!-- 05 · AUDIO DECK (DIRECTLY DRAGGABLE RECTANGULAR METAL FADERS + REAL-TIME PC AUDIO & MIC VU!) -->
       <section class="mod-band">
-        <div class="ghost-word" data-drift="-1" aria-hidden="true">MIX</div>
+        <div class="ghost-word gw-3" data-gw-target=".hw-audio-live" aria-hidden="true">MIX</div>
         <div class="mod-split">
           <div class="hw-audio-live reveal" id="hw-audio-live">
             <img src="assets/cut/u-audio-slots.webp" alt="Professional Audio Deck front view with interactive metal faders" loading="lazy" />
@@ -723,13 +723,13 @@
 
       <!-- 06 · MAGNETIC STORAGE WRIST REST (SMOOTH LID OPEN ↔ CLOSE ANIMATION + GEOMETRIC ICONS) -->
       <section class="mod-band mod-center">
-        <div class="ghost-word" data-drift="1" aria-hidden="true">REST</div>
+        <div class="ghost-word gw-4" data-gw-target=".wrist-anim-stage" aria-hidden="true">REST</div>
         <div class="mod-center-inner reveal">
           <h3 class="mod-h" data-split-words>Magnetic rest, hidden storage</h3>
           <p class="mod-desc center">Included with every keyboard and side module. Stashes spare Mac keycaps, 2.4G receiver and puller under a soft&#8209;touch&nbsp;lid.</p>
 
-          <!-- Interactive Open / Close Lid Stage -->
-          <div class="wrist-anim-stage is-open" id="wrist-anim-stage" role="button" tabindex="0" aria-label="Toggle wrist rest lid open or closed">
+          <!-- Interactive Open / Close Lid Stage (Starts Centered Closed -> Splits Symmetrically Up & Down) -->
+          <div class="wrist-anim-stage" id="wrist-anim-stage" role="button" tabindex="0" aria-label="Toggle wrist rest lid open or closed">
             <picture class="wrist-tray-pic">
               <source media="(max-width: 768px)" srcset="assets/cut/wrist-open-main.webp" />
               <img class="wrist-tray-base" src="assets/cut/wrist-open.webp" alt="3-piece magnetic wrist rest storage tray" loading="lazy" />
@@ -738,9 +738,9 @@
           </div>
 
           <div class="wrist-ctrl-row">
-            <button type="button" class="btn-action" id="wrist-toggle-btn">
+            <button type="button" class="btn-action is-closed" id="wrist-toggle-btn">
               <svg viewBox="0 0 18 18" fill="none"><path d="M4.5 7.5L9 12l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="wrist-toggle-txt">Close lid</span>
+              <span id="wrist-toggle-txt">Open lid</span>
             </button>
           </div>
 
@@ -763,7 +763,7 @@
 
       <!-- 07 · 1.1U SAPPHIRE FINGERPRINT KEY (PRIMARY 3D RENDER CENTERPIECE + SECONDARY LAPTOP USB-C CONTEXT) -->
       <section class="mod-band">
-        <div class="ghost-word" data-drift="-1" aria-hidden="true">UNLOCK</div>
+        <div class="ghost-word gw-6" data-gw-target=".fido-switch-widget" aria-hidden="true">UNLOCK</div>
         <div class="mod-split mod-split-fido">
           <div class="fido-switch-col reveal">
             <button type="button" class="fido-switch-widget" id="fido-switch-btn" aria-pressed="false" aria-label="Slide switch to extend or retract USB-C plug">
@@ -1231,6 +1231,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261209q"></script>
+  <script src="app.js?v=20261210b"></script>
 </body>
 </html>

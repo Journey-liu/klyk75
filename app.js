@@ -863,11 +863,11 @@
     segSvg.innerHTML = out;
   }
 
-  // Build 19 physical depressible keys over u-calc.webp (exact % coordinates from grid_calc.jpg)
-  const COLS = [5.5, 28.0, 50.4, 73.0];
-  const COLW = [20.6, 20.6, 20.6, 21.4];
-  const ROWS = [27.6, 41.0, 54.4, 67.8, 81.3];
-  const ROWH = [11.8, 11.8, 11.8, 11.8, 13.5];
+  // Build 19 physical depressible keys over 3D-locked u-calc.webp (exact % coordinates projected from KLYK75.blend)
+  const COLS = [5.76, 28.02, 50.28, 72.55];
+  const COLW = [21.69, 21.69, 21.69, 21.69];
+  const ROWS = [27.90, 41.54, 55.17, 68.81, 82.44];
+  const ROWH = [13.92, 13.85, 13.85, 13.91, 13.91];
   const KEY_DEFS = [
     ['AC',0,0], ['/',1,0], ['*',2,0], ['BS',3,0],
     ['7',0,1],  ['8',1,1], ['9',2,1], ['-',3,1],
@@ -940,7 +940,7 @@
 
   if (calcLayer) {
     KEY_DEFS.forEach(([k, c, r, tall]) => {
-      const left = COLS[c], width = COLW[c], top = ROWS[r], height = tall ? 27.0 : ROWH[r];
+      const left = COLS[c], width = COLW[c], top = ROWS[r], height = tall ? 27.55 : ROWH[r];
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'calc-key-socket';

@@ -82,8 +82,11 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 40px clamp(20px, 4vw, 60px) 22px;
-  background: radial-gradient(ellipse 68% 24% at 50% 0%, #15161a 0%, #000000 100%);
+  padding: 28px clamp(20px, 4vw, 60px) 22px;
+  background:
+    radial-gradient(ellipse 36% 32% at 24% 42%, rgba(255, 224, 190, 0.055) 0%, transparent 70%),
+    radial-gradient(ellipse 68% 54% at 50% 52%, rgba(92, 106, 134, 0.24) 0%, rgba(36, 42, 54, 0.14) 44%, rgba(12, 14, 19, 0.06) 68%, #000000 88%),
+    radial-gradient(ellipse 68% 24% at 50% 0%, #1a1d24 0%, #000000 100%);
   overflow: hidden;
 }
 .hero-head {
@@ -429,42 +432,42 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   filter: brightness(1.05) contrast(1.03) drop-shadow(8px 34px 40px rgba(0, 0, 0, 0.68));
 }
 
-/* ── HERO V3 (Exact KV_A2 Exploded Open Constellation · Independent Async Float · Zero Click Spread) ── */
+/* ── HERO V3 (3D-Locked Exploded Open Constellation · Independent Async Float · Zero Click Spread) ── */
 .hero-cluster.hero-v3 {
-  width: min(1160px, 95vw, calc(57vh * 2.006));
-  aspect-ratio: 2257 / 1125;
+  width: min(1160px, 95vw, calc(53vh * 1.98));
+  aspect-ratio: 2240 / 1140;
   cursor: default;
 }
 .hero-cluster.hero-v3 .hl-occ { display: none; }
 .hero-cluster.hero-v3 .hl-bob {
-  filter: brightness(1.01) contrast(1.02) drop-shadow(0 26px 34px rgba(0, 0, 0, 0.72));
+  filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.88)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
 }
 .hero-cluster.hero-v3 .hl-eink {
-  left: 21.27%; top: 3.02%; width: 47.59%; z-index: 2;
+  left: 23.0%; top: 0.4%; width: 45.6%; z-index: 2;
   --dur: 6.4s; --del: -2.1s; --amp: -7px;
 }
 .hero-cluster.hero-v3 .hl-ai {
-  left: 1.06%; top: 19.20%; width: 18.61%; z-index: 3;
+  left: 0.3%; top: 18.2%; width: 17.5%; z-index: 3;
   --dur: 4.8s; --del: -0.9s; --amp: -8.5px;
 }
 .hero-cluster.hero-v3 .hl-host {
-  left: 15.15%; top: 21.33%; width: 51.88%; z-index: 4;
+  left: 17.4%; top: 19.0%; width: 46.6%; z-index: 4;
   --dur: 5.7s; --del: -3.2s; --amp: -6px;
 }
 .hero-cluster.hero-v3 .hl-calc {
-  left: 63.40%; top: 28.80%; width: 19.45%; z-index: 3;
+  left: 64.0%; top: 26.2%; width: 17.5%; z-index: 3;
   --dur: 5.2s; --del: -4.1s; --amp: -8px;
 }
 .hero-cluster.hero-v3 .hl-audio {
-  left: 79.53%; top: 31.29%; width: 19.41%; z-index: 5;
+  left: 81.9%; top: 29.0%; width: 17.5%; z-index: 5;
   --dur: 4.3s; --del: -1.5s; --amp: -9.5px;
 }
 .hero-cluster.hero-v3 .hl-wrist {
-  left: 11.21%; top: 62.04%; width: 49.62%; z-index: 4;
+  left: 11.8%; top: 60.4%; width: 45.4%; z-index: 4;
   --dur: 6.9s; --del: -2.7s; --amp: -6.5px;
 }
 .hero-cluster.hero-v3 .hl-wrist-side {
-  left: 59.86%; top: 71.56%; width: 16.93%; z-index: 5;
+  left: 59.6%; top: 69.8%; width: 16.0%; z-index: 5;
   --dur: 5.0s; --del: -0.4s; --amp: -8px;
 }
 
@@ -984,8 +987,8 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   animation: chargePulse 2.6s ease-in-out infinite;
 }
 .pins-charge-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
-.pcb-eink { left: 26%; top: 19%; }
-.pcb-side { left: 82.6%; top: 30%; animation-delay: -0.9s; }
+.pcb-eink { left: 24.5%; top: 25.6%; }
+.pcb-side { left: 82.2%; top: 50.3%; animation-delay: -0.9s; }
 @keyframes chargePulse {
   0%, 100% { opacity: 0.86; box-shadow: 0 0 14px rgba(102, 212, 255, 0.25), inset 0 0 6px rgba(127, 208, 255, 0.12); }
   50%      { opacity: 1;    box-shadow: 0 0 24px rgba(127, 208, 255, 0.56), inset 0 0 10px rgba(127, 208, 255, 0.24); }
@@ -1177,7 +1180,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .eink-mobile-zoom { display: none; }
 .eink-screen-live {
   position: absolute;
-  left: 12.2%; top: 8.5%; width: 75.6%; height: 83%;
+  left: 12.31%; top: 9.22%; width: 75.38%; height: 82.01%;
   border-radius: 4px;
   background: #e4e3d9;
   color: #161614;
@@ -1243,7 +1246,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .hw-ai-live > img { width: 100%; }
 .ai-hw-trigger {
   position: absolute;
-  left: 54%; top: 10%; width: 38%; height: 18%;
+  left: 55.2%; top: 10.9%; width: 36.0%; height: 17.15%;
   border-radius: 8px;
   transition: transform 0.14s, box-shadow 0.2s;
 }
@@ -1253,23 +1256,23 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 }
 .ai-key-hit {
   position: absolute;
-  width: 39.2%; height: 18.8%;
+  width: 43.52%; height: 20.35%;
   padding: 0;
   border-radius: 9px;
   background: transparent;
   transition: box-shadow 0.2s, transform 0.14s;
 }
-.ai-key-hit.k1 { left: 8.2%;  top: 31.6%; }
-.ai-key-hit.k2 { left: 52.8%; top: 31.6%; }
-.ai-key-hit.k3 { left: 8.2%;  top: 52.9%; }
-.ai-key-hit.k4 { left: 52.8%; top: 52.9%; }
-.ai-key-hit.k5 { left: 8.2%;  top: 74.3%; }
-.ai-key-hit.k6 { left: 52.8%; top: 74.3%; }
+.ai-key-hit.k1 { left: 5.63%;  top: 31.35%; }
+.ai-key-hit.k2 { left: 50.86%; top: 31.35%; }
+.ai-key-hit.k3 { left: 5.63%;  top: 52.77%; }
+.ai-key-hit.k4 { left: 50.86%; top: 52.77%; }
+.ai-key-hit.k5 { left: 5.63%;  top: 74.19%; }
+.ai-key-hit.k6 { left: 50.86%; top: 74.19%; }
 
-/* Real OLED Glass Face seated pixel-exact inside the photographed silver-glass key bezel */
+/* Real OLED Glass Face seated pixel-exact inside the 3D silver-glass key bezel */
 .ai-lcd-face {
   position: absolute;
-  inset: 9.2% 6.2% 9.8% 6.2%;
+  inset: 5.6% 3.9%;
   border-radius: 5.5px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.015) 34%, transparent 50%),
@@ -1660,7 +1663,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 
 .calc-lcd-frame {
   position: absolute;
-  left: 8.6%; top: 5.7%; width: 82.8%; height: 13.7%;
+  left: 8.57%; top: 5.65%; width: 82.85%; height: 13.95%;
   background: linear-gradient(180deg, #cfd4c7 0%, #dbe0d4 100%);
   border-radius: 3px;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
@@ -1694,7 +1697,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .calc-key-cap {
   position: absolute;
   inset: 0;
-  background-image: url("assets/cut/u-calc.webp?v=amber");
+  background-image: url("assets/cut/u-calc.webp?v=studio2026");
   background-repeat: no-repeat;
   border-radius: 6px;
   transition: transform 0.09s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.09s;
@@ -1793,19 +1796,19 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 /* 05 Audio Deck — Directly Draggable Rectangular Metal Faders + Real-Time VU */
 .hw-audio-live { position: relative; width: min(390px, 100%); margin: 0 auto; filter: drop-shadow(0 34px 48px rgba(0, 0, 0, 0.88)); touch-action: pan-x; }
 .hw-audio-live > img { width: 100%; }
-.hw-vu-window { position: absolute; left: 11.8%; top: 4.5%; width: 76.4%; height: 16.5%; background: rgba(9, 8, 7, 0.92); pointer-events: none; }
-.hw-vu-col { position: absolute; top: 12%; bottom: 12%; width: 8.6%; display: flex; flex-direction: column-reverse; gap: 3px; }
-.hw-vu-col[data-col="0"] { left: 13.8%; }
-.hw-vu-col[data-col="1"] { left: 46.8%; }
-.hw-vu-col[data-col="2"] { left: 79.4%; }
+.hw-vu-window { position: absolute; left: 8.0%; top: 3.5%; width: 84.0%; height: 18.2%; border-radius: 6px; background: rgba(14, 12, 11, 0.94); pointer-events: none; }
+.hw-vu-col { position: absolute; top: 10.4%; bottom: 10.4%; width: 6.8%; display: flex; flex-direction: column-reverse; gap: 3px; }
+.hw-vu-col[data-col="0"] { left: 16.9%; }
+.hw-vu-col[data-col="1"] { left: 46.7%; }
+.hw-vu-col[data-col="2"] { left: 76.4%; }
 .hw-vu-col i { flex: 1; border-radius: 1px; background: rgba(255, 165, 65, 0.11); transition: background 0.08s linear, box-shadow 0.08s linear; }
 .hw-vu-col i.on { background: linear-gradient(90deg, #ff9922, #ffcf70, #ff9922); box-shadow: 0 0 8px rgba(255, 160, 48, 0.75); }
 .hw-vu-col i.on.peak { background: #fff1c9; box-shadow: 0 0 12px rgba(255, 224, 150, 0.95); }
 
 .fader-rail {
   position: absolute;
-  top: 26.2%;
-  height: 29.8%;
+  top: 25.65%;
+  height: 31.86%;
   width: 15%;
   transform: translateX(-50%);
   cursor: ns-resize;
@@ -1814,7 +1817,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .fader-knob {
   position: absolute;
   left: 50%;
-  width: 82%;
+  width: 78%;
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 7px 9px rgba(0, 0, 0, 0.82));
   cursor: grab;
@@ -1826,9 +1829,9 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 }
 .fader-knob img { width: 100%; pointer-events: none; }
 
-.audio-hw-btn { position: absolute; top: 80.5%; height: 14.5%; width: 41.5%; border-radius: 6px; }
-.btn-mic-mute { left: 7.2%; }
-.btn-all-mute { left: 51.3%; }
+.audio-hw-btn { position: absolute; top: 81.05%; height: 15.32%; width: 43.71%; border-radius: 6px; }
+.btn-mic-mute { left: 6.01%; }
+.btn-all-mute { left: 50.28%; }
 .btn-mic-mute:hover { box-shadow: inset 0 0 0 2px rgba(248, 113, 113, 0.8); }
 .btn-all-mute:hover { box-shadow: inset 0 0 0 2px rgba(251, 146, 60, 0.85); }
 .hw-audio-live.mic-muted .btn-mic-mute { box-shadow: 0 0 24px rgba(239, 68, 68, 0.75); }
@@ -1875,9 +1878,9 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 }
 .wrist-lid-cover {
   position: absolute;
-  left: 18.41%;
+  left: 18.012%;
   top: 76px;
-  width: 63.11%;
+  width: 63.976%;
   height: calc(100% - 152px);
   object-fit: fill;
   border-radius: 4px;
@@ -2440,7 +2443,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 }
 .hero-kv-stage { padding: 0; }
 .hero-cluster { width: min(1020px, 94vw, calc(61vh * 1.463)); }
-.hero-cluster.hero-v3 { width: min(1160px, 95vw, calc(57vh * 2.006)); }
+.hero-cluster.hero-v3 { width: min(1160px, 95vw, calc(53vh * 1.98)); }
 
 /* ════ V9 · Real app logos inside tiles ════ */
 .app-ic, .tab-ic { background: #15161a !important; }
@@ -2536,17 +2539,38 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
-.fsw-plug {
-  z-index: 1;
-  transform: translate3d(-36%, 20.7%, 0);
-  opacity: 0;
-  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+.fsw-body { z-index: 1; }
+.fsw-plug-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* Exact 3D Holdout oval socket aperture traced from KLYK75.blend — zero CORS, infinite sharpness */
+  clip-path: polygon(
+    100% 40%,
+    78.68% 44.72%,
+    74.13% 43.26%,
+    71.32% 48.28%,
+    68.60% 53.29%,
+    66.78% 57.05%,
+    66.03% 59.56%,
+    65.62% 62.07%,
+    65.45% 63.95%,
+    65.54% 65.20%,
+    65.70% 65.83%,
+    74.00% 68.90%,
+    100% 79%
+  );
 }
-.fsw-body { z-index: 2; }
-.fsw-knob { z-index: 3; transform: translate3d(-10.25%, 5.9%, 0); }
+.fsw-plug {
+  transform: translate3d(-20.09%, -6.90%, 0);
+  opacity: 1;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fsw-knob { z-index: 3; transform: translate3d(-12.75%, -4.87%, 0); }
 
 /* Extended USB-C state: ribbed switch slides RIGHT, silver USB-C plug telescopes smoothly OUT! */
-.fido-switch-widget.is-open .fsw-plug { transform: translate3d(0%, 0%, 0); opacity: 1; }
+.fido-switch-widget.is-open .fsw-plug { transform: translate3d(0%, 0%, 0); }
 .fido-switch-widget.is-open .fsw-knob { transform: translate3d(0%, 0%, 0); }
 
 .fsw-caption {
@@ -2831,19 +2855,19 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   /* Portrait 4-tier floating constellation at 100% canonical real-world scale (+50% larger Host on phones!) */
   .hero-cluster.hero-v3 {
     width: min(370px, 100%);
-    aspect-ratio: 360 / 374;
+    aspect-ratio: 360 / 390;
     margin: 0 auto;
   }
   .hero-cluster.hero-v3 .hl-bob {
-    filter: brightness(1.01) contrast(1.02) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.72));
+    filter: brightness(1.02) contrast(1.02) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.72));
   }
-  .hero-cluster.hero-v3 .hl-eink       { left: 16.0%; top: 0.5%;  width: 67.87%; z-index: 2; --amp: -4px; }
-  .hero-cluster.hero-v3 .hl-host       { left: 12.0%; top: 14.0%; width: 74.00%; z-index: 4; --amp: -4px; }
-  .hero-cluster.hero-v3 .hl-wrist      { left: 4.5%;  top: 45.2%; width: 70.78%; z-index: 3; --amp: -4px; }
-  .hero-cluster.hero-v3 .hl-wrist-side { left: 73.5%; top: 50.5%; width: 24.14%; z-index: 4; --amp: -4.5px; }
-  .hero-cluster.hero-v3 .hl-ai         { left: 3.5%;  top: 67.5%; width: 26.54%; z-index: 5; --amp: -5px; }
-  .hero-cluster.hero-v3 .hl-calc       { left: 35.8%; top: 68.5%; width: 27.74%; z-index: 5; --amp: -4.5px; }
-  .hero-cluster.hero-v3 .hl-audio      { left: 69.0%; top: 69.2%; width: 27.68%; z-index: 6; --amp: -5.5px; }
+  .hero-cluster.hero-v3 .hl-eink       { left: 17.0%; top: 0.0%;  width: 66.0%; z-index: 2; --amp: -4px; }
+  .hero-cluster.hero-v3 .hl-host       { left: 12.5%; top: 15.0%; width: 73.0%; z-index: 4; --amp: -4px; }
+  .hero-cluster.hero-v3 .hl-wrist      { left: 4.5%;  top: 47.0%; width: 69.0%; z-index: 3; --amp: -4px; }
+  .hero-cluster.hero-v3 .hl-wrist-side { left: 73.5%; top: 51.5%; width: 23.5%; z-index: 4; --amp: -4.5px; }
+  .hero-cluster.hero-v3 .hl-ai         { left: 3.5%;  top: 68.5%; width: 26.5%; z-index: 5; --amp: -5px; }
+  .hero-cluster.hero-v3 .hl-calc       { left: 36.2%; top: 69.5%; width: 26.5%; z-index: 5; --amp: -4.5px; }
+  .hero-cluster.hero-v3 .hl-audio      { left: 69.5%; top: 70.2%; width: 26.5%; z-index: 6; --amp: -5.5px; }
 
   /* 3 · Compact Waitlist Form with Crisp Gap Between Input & Button */
   .hero-waitlist { max-width: 100%; }
@@ -3192,7 +3216,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
     margin: 2px auto 14px;
   }
   .wrist-lid-cover {
-    left: 0;
+    left: 0%;
     top: 48px;
     width: 100%;
     height: calc(100% - 96px);

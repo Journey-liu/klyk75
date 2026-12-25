@@ -432,10 +432,10 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   filter: brightness(1.05) contrast(1.03) drop-shadow(8px 34px 40px rgba(0, 0, 0, 0.68));
 }
 
-/* ── HERO V3 (3D-Locked Exploded Open Constellation · Independent Async Float · Zero Click Spread) ── */
+/* ── HERO V3 (3D-Locked Front-Facing 28° Exploded Constellation · Independent Async Float) ── */
 .hero-cluster.hero-v3 {
-  width: min(1160px, 95vw, calc(53vh * 1.98));
-  aspect-ratio: 2240 / 1140;
+  width: min(1240px, 95vw, calc(56vh * 2.24));
+  aspect-ratio: 2240 / 1000;
   cursor: default;
 }
 .hero-cluster.hero-v3 .hl-occ { display: none; }
@@ -443,31 +443,31 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.88)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
 }
 .hero-cluster.hero-v3 .hl-eink {
-  left: 23.0%; top: 0.4%; width: 45.6%; z-index: 2;
+  left: 20.6%; top: 3.2%; width: 46.8%; z-index: 2;
   --dur: 6.4s; --del: -2.1s; --amp: -7px;
 }
 .hero-cluster.hero-v3 .hl-ai {
-  left: 0.3%; top: 18.2%; width: 17.5%; z-index: 3;
+  left: 0.9%; top: 24.4%; width: 17.0%; z-index: 3;
   --dur: 4.8s; --del: -0.9s; --amp: -8.5px;
 }
 .hero-cluster.hero-v3 .hl-host {
-  left: 17.4%; top: 19.0%; width: 46.6%; z-index: 4;
+  left: 18.3%; top: 25.4%; width: 47.6%; z-index: 4;
   --dur: 5.7s; --del: -3.2s; --amp: -6px;
 }
 .hero-cluster.hero-v3 .hl-calc {
-  left: 64.0%; top: 26.2%; width: 17.5%; z-index: 3;
+  left: 65.8%; top: 29.8%; width: 17.0%; z-index: 3;
   --dur: 5.2s; --del: -4.1s; --amp: -8px;
 }
 .hero-cluster.hero-v3 .hl-audio {
-  left: 81.9%; top: 34.8%; width: 17.5%; z-index: 5;
+  left: 82.6%; top: 36.6%; width: 17.0%; z-index: 5;
   --dur: 4.3s; --del: -1.5s; --amp: -9.5px;
 }
 .hero-cluster.hero-v3 .hl-wrist {
-  left: 11.8%; top: 57.8%; width: 45.4%; z-index: 4;
+  left: 15.2%; top: 64.8%; width: 46.6%; z-index: 4;
   --dur: 6.9s; --del: -2.7s; --amp: -6.5px;
 }
 .hero-cluster.hero-v3 .hl-wrist-side {
-  left: 59.6%; top: 66.5%; width: 16.0%; z-index: 5;
+  left: 62.6%; top: 69.6%; width: 14.6%; z-index: 5;
   --dur: 5.0s; --del: -0.4s; --amp: -8px;
 }
 
@@ -2443,7 +2443,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 }
 .hero-kv-stage { padding: 0; }
 .hero-cluster { width: min(1020px, 94vw, calc(61vh * 1.463)); }
-.hero-cluster.hero-v3 { width: min(1160px, 95vw, calc(53vh * 1.98)); }
+.hero-cluster.hero-v3 { width: min(1240px, 95vw, calc(56vh * 2.24)); }
 
 /* ════ V9 · Real app logos inside tiles ════ */
 .app-ic, .tab-ic { background: #15161a !important; }
@@ -2852,22 +2852,22 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
     width: 100%;
     padding: 2px 0;
   }
-  /* Portrait 4-tier floating constellation at 100% canonical real-world scale (+50% larger Host on phones!) */
+  /* Portrait 4-tier floating constellation at 28-deg front-facing angle */
   .hero-cluster.hero-v3 {
     width: min(370px, 100%);
-    aspect-ratio: 360 / 390;
+    aspect-ratio: 360 / 330;
     margin: 0 auto;
   }
   .hero-cluster.hero-v3 .hl-bob {
     filter: brightness(1.02) contrast(1.02) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.72));
   }
-  .hero-cluster.hero-v3 .hl-eink       { left: 17.0%; top: 0.0%;  width: 66.0%; z-index: 2; --amp: -4px; }
-  .hero-cluster.hero-v3 .hl-host       { left: 12.5%; top: 15.0%; width: 73.0%; z-index: 4; --amp: -4px; }
-  .hero-cluster.hero-v3 .hl-wrist      { left: 4.5%;  top: 47.0%; width: 69.0%; z-index: 3; --amp: -4px; }
-  .hero-cluster.hero-v3 .hl-wrist-side { left: 73.5%; top: 51.5%; width: 23.5%; z-index: 4; --amp: -4.5px; }
-  .hero-cluster.hero-v3 .hl-ai         { left: 3.5%;  top: 68.5%; width: 26.5%; z-index: 5; --amp: -5px; }
-  .hero-cluster.hero-v3 .hl-calc       { left: 36.2%; top: 69.5%; width: 26.5%; z-index: 5; --amp: -4.5px; }
-  .hero-cluster.hero-v3 .hl-audio      { left: 69.5%; top: 70.2%; width: 26.5%; z-index: 6; --amp: -5.5px; }
+  .hero-cluster.hero-v3 .hl-eink       { left: 16.0%; top: 1.0%;  width: 68.0%; z-index: 2; --amp: -4px; }
+  .hero-cluster.hero-v3 .hl-host       { left: 11.5%; top: 18.0%; width: 77.0%; z-index: 4; --amp: -4px; }
+  .hero-cluster.hero-v3 .hl-wrist      { left: 5.0%;  top: 47.0%; width: 70.0%; z-index: 3; --amp: -4px; }
+  .hero-cluster.hero-v3 .hl-wrist-side { left: 75.5%; top: 47.5%; width: 21.5%; z-index: 4; --amp: -4.5px; }
+  .hero-cluster.hero-v3 .hl-ai         { left: 3.5%;  top: 66.5%; width: 27.5%; z-index: 5; --amp: -5px; }
+  .hero-cluster.hero-v3 .hl-calc       { left: 36.2%; top: 67.5%; width: 27.5%; z-index: 5; --amp: -4.5px; }
+  .hero-cluster.hero-v3 .hl-audio      { left: 69.0%; top: 69.5%; width: 27.5%; z-index: 6; --amp: -5.5px; }
 
   /* 3 · Compact Waitlist Form with Crisp Gap Between Input & Button */
   .hero-waitlist { max-width: 100%; }

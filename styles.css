@@ -459,15 +459,15 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
   --dur: 5.2s; --del: -4.1s; --amp: -8px;
 }
 .hero-cluster.hero-v3 .hl-audio {
-  left: 81.9%; top: 29.0%; width: 17.5%; z-index: 5;
+  left: 81.9%; top: 34.8%; width: 17.5%; z-index: 5;
   --dur: 4.3s; --del: -1.5s; --amp: -9.5px;
 }
 .hero-cluster.hero-v3 .hl-wrist {
-  left: 11.8%; top: 60.4%; width: 45.4%; z-index: 4;
+  left: 11.8%; top: 57.8%; width: 45.4%; z-index: 4;
   --dur: 6.9s; --del: -2.7s; --amp: -6.5px;
 }
 .hero-cluster.hero-v3 .hl-wrist-side {
-  left: 59.6%; top: 69.8%; width: 16.0%; z-index: 5;
+  left: 59.6%; top: 66.5%; width: 16.0%; z-index: 5;
   --dur: 5.0s; --del: -0.4s; --amp: -8px;
 }
 
@@ -1697,7 +1697,7 @@ section[id], .arch-block[id], #modules { scroll-margin-top: 76px; }
 .calc-key-cap {
   position: absolute;
   inset: 0;
-  background-image: url("assets/cut/u-calc.webp?v=studio2026");
+  background-image: url("assets/cut/u-calc.webp?v=photo2026");
   background-repeat: no-repeat;
   border-radius: 6px;
   transition: transform 0.09s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.09s;
